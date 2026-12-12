@@ -191,7 +191,7 @@ Otros ajustes: varios distractores «reforzados» de A ya existen en el caso (se
 - [x] **NEW_003_TOURETTE · P1** · `tasks[0].expected_answer`
   - Actual: Tics motores y vocales presentes, aunque no necesariamente concurrentes, por más de 1 año sin remisión >3 meses
   - Propuesta: Tics motores y vocales por >1 año
-  - ⚠ Texto ajustado por CACB: se quitó «sin remisión >3 meses» (cláusula del DSM-IV; el DSM-5-TR solo pide >1 año). Tourette exige tics motores Y vocales.
+  - ⚠ Texto ajustado por CACB: se quitó «sin remisión >3 meses» (cláusula del DSM-IV; el DSM-5-TR solo pide >1 año). Tourette exige tics motores Y vocales. Ratio tras el cambio: 0.62 (33/53): la correcta pasa a ser la más corta. Se acepta porque la cláusula DSM-IV era incorrecta; anotado para ronda futura.
   - Firma clínica: ok (CACB)  Comentario: ____
 - [-] **NEW_003_TOURETTE · P1** · `tasks[0].distractors`
   - Actual: (elegir distractor a sustituir)
@@ -642,3 +642,27 @@ Otros ajustes: varios distractores «reforzados» de A ya existen en el caso (se
   - Propuesta: Es un especificador válido del TOC, pero describe una comorbilidad con tics, no el nivel de insight del paciente.
   - ⚠ Va después de la fila anterior; si se rechaza esa, rechazar también esta.
   - Firma clínica: rechazar (CACB)  Comentario: ____
+
+---
+
+## Notas finales de la revisión CACB
+
+### Ratios residuales (informativo, no bloquean)
+Tras las 87 filas en «ok», seis casos siguen por encima de 1.3×: EDU_11_PSIC 2.11, EDU_21_ANSIEDAD_GAD 1.96, EDU_20_TALLER 1.64, REAL_GEN_PTSD_001_A 1.57, EDU_17_SEXUAL 1.36 y REAL_GEN_BIP_001_A 1.32. Y tres dejan la correcta como la opción más corta: NEW_002_LEWY 0.54, REAL_GEN_ASD_003_A 0.60 y NEW_003_TOURETTE 0.62. Ninguno es un problema clínico; quedan para una ronda de endurecimiento psicométrico.
+
+### Pendientes para una ronda futura
+- `REAL_GEN_ASD_001_A`: la pregunta pide «el primer dominio» y hay dos respuestas defendibles (reciprocidad socioemocional y comunicación no verbal). Reescribir para pedir un criterio específico.
+- `REAL_GEN_DELIR_002_A`: reescribir el enunciado sin nombrar la causa (infección urinaria).
+- `REAL_GEN_SEX_001_A`: si se retoma el distractor «Deseo hipoactivo persistente», redactar antes su why-not.
+- `CLIN_007_TOC_INSIGHT`: reescribir con opciones del mismo dominio (bueno o regular, pobre, ausente o delirante) y retirar «Insight sobrevalorado».
+- `EDU_11_PSIC` P2: redactar `rationale` propio.
+- `NEW_008_SCHIZOAFFECTIVE`: redactar un título nuevo (el propuesto contradecía el DSM-5).
+- `NEW_003_TOURETTE` y `NEW_007_AGORAPHOBIA`: equilibrar longitudes respecto al distractor más largo.
+
+### Verificación con Consensus (búsqueda en literatura revisada por pares)
+Son fuentes secundarias: ninguna sustituye al manual DSM-5-TR. Para un currículo publicado, añadir la cita formal del manual.
+
+- **Tourette (NEW_003).** Se confirma que la cláusula «sin un periodo libre de tics mayor de 3 meses consecutivos» era del DSM-IV-TR y se omitió en el DSM-5 para los trastornos de tics crónicos (guías europeas ESSTS 2021, doi:10.1007/s00787-021-01842-2; Roessner et al., doi:10.1007/s00787-010-0143-3). Los criterios actuales piden más de 1 año desde el inicio (Sarchioto et al., 2024, doi:10.1002/mds.29868). La fila `NEW_003` queda correcta tal cual. Matiz: según Sarchioto et al., el DSM-5-TR exige para Tourette al menos un tic vocal y dos motores.
+- **Especificadores del TOC (CLIN_007).** El DSM-5 incluye tres de insight (bueno o regular, pobre, ausente o creencias delirantes) y, por separado, el especificador «relacionado con tics» (Stein et al., 2019, doi:10.1038/s41572-019-0102-3; Brander et al., doi:10.1038/s41380-019-0532-z). «Insight sobrevalorado» no figura entre ellos, y «tic-related» es de otra dimensión: coincide con lo decidido al rechazar ambas filas de F.
+- **Catatonia (EDU_20).** La guía de la British Association for Psychopharmacology indica que los antagonistas D2 pueden empeorar la catatonia y desencadenar SNM, y que en la catatonia maligna se suspendan (Rogers et al., 2023, doi:10.1177/02698811231158232). El tratamiento de primera línea son las benzodiacepinas (lorazepam) y/o la TEC (Rogers et al., doi:10.7861/clinmed.2023-0113). Matiz para el texto firmado: la evidencia dice «pueden empeorar», no «empeoran»; en algunos pacientes con esquizofrenia los antipsicóticos son útiles (Hirjak et al., 2024, doi:10.1038/s41572-024-00534-w). El why-not de «Mejoría inmediata del cuadro» dice «los antipsicóticos la empeoran o precipitan SNM»: conviene suavizarlo a «pueden empeorarla o precipitar SNM». No se cambió porque la fila está firmada.
+- **Respuesta a benzodiacepinas.** Un metaanálisis reciente da una respuesta global del 77 % (dentro del rango «66–100 %» citado en la revisión del Bloque 1) y una remisión del 55 % (Bot et al., doi:10.1111/acps.70102): conviene no presentar el rango como tasa de remisión.
