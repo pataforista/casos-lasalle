@@ -2,7 +2,7 @@
 
 **No se ha modificado `data/cases_v1.json`.** Cada cambio lleva una casilla para firmar, ajustar o rechazar. Versión en hoja de cálculo: `docs/propuestas_revision.csv`.
 
-Total: 110 cambios (A 25 · B 41 · C 24 · D 17 · E 3). 34 llevan un aviso de verificación (⚠).
+Total: 111 cambios (A 25 · B 41 · C 24 · D 17 · E 3 · F 1). 35 llevan un aviso de verificación (⚠).
 
 ## Avisos de verificación contra los datos reales
 
@@ -514,4 +514,14 @@ Otros ajustes: varios distractores «reforzados» de A ya existen en el caso (se
   - Actual: Identifique el paradigma integrador dominante en la práctica psiquiátrica actual descrito en el texto.
   - Propuesta: Un paciente con esquizofrenia recibe antipsicótico, psicoeducación familiar y apoyo laboral. ¿Qué paradigma de la psiquiatría contemporánea refleja este abordaje? [Mantener «Modelo biomédico y psicosocial basado en evidencia».]
   - ⚠ Distractores actuales (modelo sobrenatural, institucionalización asilar, psicodinámico puro) son poco plausibles. Revisar `explanation` que cita «el texto».
+  - Firma clínica: ____  Comentario: ____
+
+---
+
+## F. Otros (categoría DSM-5 inexistente)
+
+- [ ] **CLIN_007_TOC_INSIGHT · P1** · `tasks[0].distractors + why_not`
+  - Actual: «Insight sobrevalorado» — why-not actual: 'Insight sobrevalorado' no es una categoría reconocida en el especificador DSM-5 para TOC; los niveles válidos son bueno/regular, pobre, y ausencia (convicción delirante). Este distractor evalúa que el estudiante conozca la taxonomía correcta del especificador.
+  - Propuesta: Sustituir por «Con trastorno de tics relacionado» (especificador DSM-5 real del TOC) y reescribir su why-not: «Es un especificador válido del TOC, pero describe una comorbilidad con tics, no el nivel de insight del paciente.»
+  - ⚠ Aporte del CSV recibido. El sustituto es real pero pertenece a otra dimensión (comorbilidad, no nivel de insight): un alumno lo descarta sin razonar, el mismo defecto de distractor de relleno. Alternativa: dejar la pregunta con 3 opciones, si el motor lo admite.
   - Firma clínica: ____  Comentario: ____
