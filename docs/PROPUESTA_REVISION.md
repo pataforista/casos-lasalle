@@ -1,8 +1,10 @@
-# Propuesta de revisión para firma clínica
+# Propuesta de revisión para firma clínica — Revisión CACB
+
+**Revisor: CACB.** La columna `revisor` del CSV lo trae precargado; las casillas de decisión están vacías: ninguna fila está aprobada.
 
 **No se ha modificado `data/cases_v1.json`.** Cada cambio lleva una casilla para firmar, ajustar o rechazar. Versión en hoja de cálculo: `docs/propuestas_revision.csv`.
 
-Total: 111 cambios (A 25 · B 41 · C 24 · D 17 · E 3 · F 1). 35 llevan un aviso de verificación (⚠).
+Total: 133 cambios (A 45 · B 41 · C 25 · D 17 · E 3 · F 2). 62 llevan un aviso de verificación (⚠).
 
 ## Avisos de verificación contra los datos reales
 
@@ -21,290 +23,395 @@ Otros ajustes: varios distractores «reforzados» de A ya existen en el caso (se
 
 ## A. Sesgo de longitud (correcta ≥2× el mejor distractor)
 
-- [ ] **REAL_GEN_BIP_001_A · P1** · `respuesta correcta + 1 distractor`
-  - Actual: Ánimo elevado, expansivo o irritable (con aumento de energía)  [61 car.; ratio 3.21]
-  - Propuesta: Correcta: «Ánimo elevado o irritable» (25) · Distractor reforzado: «Aumento de actividad dirigida a metas» (37) · ratio resultante 0.68
+- [ ] **REAL_GEN_BIP_001_A · P1** · `tasks[0].expected_answer`
+  - Actual: Ánimo elevado, expansivo o irritable (con aumento de energía)
+  - Propuesta: Ánimo elevado o irritable
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_11_PSIC · P1** · `respuesta correcta + 1 distractor`
-  - Actual: Ideas delirantes de referencia y alucinaciones auditivas  [56 car.; ratio 3.11]
-  - Propuesta: Correcta: «Delirios de referencia y alucinaciones» (38) · Distractor reforzado: «Afecto restringido y aislamiento» (32) · ratio resultante 1.19
+- [ ] **REAL_GEN_BIP_001_A · P1** · `tasks[0].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Aumento de actividad dirigida a metas
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Ecolalia»). Mientras diga «(elegir…)», el script salta la fila.
   - Firma clínica: ____  Comentario: ____
-- [ ] **REAL_GEN_ASD_003_A · P1** · `respuesta correcta + 1 distractor`
-  - Actual: Déficit en la comunicación social (evita el contacto visual, no responde a su nombre) y patrones de comportamiento restringidos y repetitivos (interés por el ventilador, alteración por cambios de ruta).  [202 car.; ratio 2.97]
-  - Propuesta: Correcta: «Déficits sociales y conductas repetitivas» (41) · Distractor reforzado: «Déficit sensorial y alteración del lenguaje» (43) · ratio resultante 0.60
+- [ ] **EDU_11_PSIC · P1** · `tasks[0].expected_answer`
+  - Actual: Ideas delirantes de referencia y alucinaciones auditivas
+  - Propuesta: Delirios de referencia y alucinaciones
   - Firma clínica: ____  Comentario: ____
-- [ ] **CLIN_017_EFECTOS_ADVERSOS_ISRS · P1** · `respuesta correcta + 1 distractor`
-  - Actual: Informar que náuseas y cefalea son transitorias (1-2 semanas); la disfunción sexual puede persistir y manejarse específicamente; mantener dosis  [143 car.; ratio 2.75]
-  - Propuesta: Correcta: «Náuseas/cefalea transitorias; disfunción sexual puede persistir» (63) · Distractor reforzado: «Suspender ISRS y cambiar a tricíclico» (37) · ratio resultante 1.21
+- [ ] **EDU_11_PSIC · P1** · `tasks[0].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Afecto restringido y aislamiento
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Deterioro escolar»). Mientras diga «(elegir…)», el script salta la fila.
+  - Firma clínica: ____  Comentario: ____
+- [ ] **REAL_GEN_ASD_003_A · P1** · `tasks[0].expected_answer`
+  - Actual: Déficit en la comunicación social (evita el contacto visual, no responde a su nombre) y patrones de comportamiento restringidos y repetitivos (interés por el ventilador, alteración por cambios de ruta).
+  - Propuesta: Déficits sociales y conductas repetitivas
+  - Firma clínica: ____  Comentario: ____
+- [ ] **REAL_GEN_ASD_003_A · P1** · `tasks[0].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Déficit sensorial y alteración del lenguaje
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Presenta síntomas de TDAH, no de TEA.»). Mientras diga «(elegir…)», el script salta la fila.
+  - Firma clínica: ____  Comentario: ____
+- [ ] **CLIN_017_EFECTOS_ADVERSOS_ISRS · P1** · `tasks[0].expected_answer`
+  - Actual: Informar que náuseas y cefalea son transitorias (1-2 semanas); la disfunción sexual puede persistir y manejarse específicamente; mantener dosis
+  - Propuesta: Náuseas/cefalea transitorias; disfunción sexual puede persistir
   - ⚠ Ya existe un distractor casi igual («Suspender sertralina inmediatamente…» y «Cambiar a un antidepresivo tricíclico»): conviene aclarar cuál se sustituye.
   - Firma clínica: ____  Comentario: ____
-- [ ] **CLIN_003_ANOREXIA · P1** · `respuesta correcta + 1 distractor`
-  - Actual: Distorsión de la imagen corporal (alteración en la percepción del peso)  [71 car.; ratio 2.73]
-  - Propuesta: Correcta: «Distorsión de la imagen corporal» (32) · Distractor reforzado: «Miedo intenso a ganar peso» (26) · ratio resultante 1.23
+- [ ] **CLIN_017_EFECTOS_ADVERSOS_ISRS · P1** · `tasks[0].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Suspender ISRS y cambiar a tricíclico
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Cambiar a un antidepresivo tricíclico»). Mientras diga «(elegir…)», el script salta la fila.
+  - Firma clínica: ____  Comentario: ____
+- [ ] **CLIN_003_ANOREXIA · P1** · `tasks[0].expected_answer`
+  - Actual: Distorsión de la imagen corporal (alteración en la percepción del peso)
+  - Propuesta: Distorsión de la imagen corporal
   - ⚠ «Miedo intenso a ganar peso» ya es distractor actual. Además es un criterio DSM-5 de anorexia: comprobar que el enunciado lo excluye sin ambigüedad.
   - Firma clínica: ____  Comentario: ____
-- [ ] **NEW_002_LEWY · P1** · `respuesta correcta + 1 distractor`
-  - Actual: Demencia con cuerpos de Lewy; la extrema sensibilidad a los antipsicóticos D2 (parkinsonismo severo o síndrome neuroléptico maligno)  [132 car.; ratio 2.54]
-  - Propuesta: Correcta: «Demencia con cuerpos de Lewy» (28) · Distractor reforzado: «Demencia vascular por sensibilidad a antipsicóticos» (51) · ratio resultante 0.54
+- [ ] **CLIN_003_ANOREXIA · P1** · `tasks[0].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Miedo intenso a ganar peso
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Amenorrea»). Mientras diga «(elegir…)», el script salta la fila.
   - Firma clínica: ____  Comentario: ____
-- [ ] **NEW_004_OPIOID_OVERDOSE · P1** · `respuesta correcta + 1 distractor`
-  - Actual: Naloxona IV/IM; vigilar recurrencia de la depresión respiratoria por vida media más corta que muchos opioides (dosis repetidas o infusión)  [138 car.; ratio 2.51]
-  - Propuesta: Correcta: «Naloxona IV/IM con vigilancia por vida media corta» (50) · Distractor reforzado: «Flumazenil por depresión respiratoria» (37) · ratio resultante 0.91
+- [ ] **NEW_002_LEWY · P1** · `tasks[0].expected_answer`
+  - Actual: Demencia con cuerpos de Lewy; la extrema sensibilidad a los antipsicóticos D2 (parkinsonismo severo o síndrome neuroléptico maligno)
+  - Propuesta: Demencia con cuerpos de Lewy
+  - Firma clínica: ____  Comentario: ____
+- [ ] **NEW_002_LEWY · P1** · `tasks[0].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Demencia vascular por sensibilidad a antipsicóticos
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Delirium por infección; la fiebre»). Mientras diga «(elegir…)», el script salta la fila.
+  - Firma clínica: ____  Comentario: ____
+- [ ] **NEW_004_OPIOID_OVERDOSE · P1** · `tasks[0].expected_answer`
+  - Actual: Naloxona IV/IM; vigilar recurrencia de la depresión respiratoria por vida media más corta que muchos opioides (dosis repetidas o infusión)
+  - Propuesta: Naloxona IV/IM con vigilancia por vida media corta
   - ⚠ Ya existe un distractor con flumazenil («Flumazenil IV; evita la resedación…»).
   - Firma clínica: ____  Comentario: ____
-- [ ] **NEW_001_BDD · P1** · `respuesta correcta + 1 distractor`
-  - Actual: La capacidad de reconocer, al menos en algún momento, que la preocupación por el defecto es excesiva (insight)  [110 car.; ratio 2.44]
-  - Propuesta: Correcta: «Reconocer que la preocupación es excesiva (insight)» (51) · Distractor reforzado: «Convicción delirante sobre el defecto» (37) · ratio resultante 1.13
+- [ ] **NEW_004_OPIOID_OVERDOSE · P1** · `tasks[0].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Flumazenil por depresión respiratoria
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Haloperidol IM; controla la agitación»). Mientras diga «(elegir…)», el script salta la fila.
+  - Firma clínica: ____  Comentario: ____
+- [ ] **NEW_001_BDD · P1** · `tasks[0].expected_answer`
+  - Actual: La capacidad de reconocer, al menos en algún momento, que la preocupación por el defecto es excesiva (insight)
+  - Propuesta: Reconocer que la preocupación es excesiva (insight)
   - ⚠ Ya existe «Convicción delirante fija e inamovible».
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_21_ANSIEDAD_GAD · P2** · `respuesta correcta + 1 distractor`
-  - Actual: Preocupación (worry) difícil de controlar y persistente  [55 car.; ratio 2.39]
-  - Propuesta: Correcta: «Preocupación persistente difícil de controlar» (45) · Distractor reforzado: «Miedo a perder el control» (25) · ratio resultante 1.80
-  - ⚠ ratio >1.3 tras el cambio. 
+- [ ] **NEW_001_BDD · P1** · `tasks[0].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Convicción delirante sobre el defecto
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Falsificación intencional del síntoma»). Mientras diga «(elegir…)», el script salta la fila.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_18_TCA · P1** · `respuesta correcta + 1 distractor`
-  - Actual: Bradicardia severa (<45 lpm) e inestabilidad hemodinámica  [57 car.; ratio 2.38]
-  - Propuesta: Correcta: «Bradicardia severa e inestabilidad» (34) · Distractor reforzado: «Hipotermia e inestabilidad hemodinámica» (39) · ratio resultante 0.87
+- [ ] **EDU_21_ANSIEDAD_GAD · P2** · `tasks[1].expected_answer`
+  - Actual: Preocupación (worry) difícil de controlar y persistente
+  - Propuesta: Preocupación persistente difícil de controlar
+  - ⚠ Ratio >1.3 tras el cambio (1.80). 
+  - Firma clínica: ____  Comentario: ____
+- [ ] **EDU_21_ANSIEDAD_GAD · P2** · `tasks[1].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Miedo a perder el control
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Compulsiones»). Mientras diga «(elegir…)», el script salta la fila.
+  - Firma clínica: ____  Comentario: ____
+- [ ] **EDU_18_TCA · P1** · `tasks[0].expected_answer`
+  - Actual: Bradicardia severa (<45 lpm) e inestabilidad hemodinámica
+  - Propuesta: Bradicardia severa e inestabilidad
   - ⚠ Se pierde el umbral numérico (<45 lpm): decidir si el criterio de ingreso debe conservar la cifra.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_17_SEXUAL · P1** · `respuesta correcta + 1 distractor`
-  - Actual: Efecto adverso serotoninérgico (estimulación 5-HT2)  [51 car.; ratio 2.32]
-  - Propuesta: Correcta: «Efecto adverso serotoninérgico» (30) · Distractor reforzado: «Hipogonadismo por hiperprolactinemia» (36) · ratio resultante 0.83
+- [ ] **EDU_18_TCA · P1** · `tasks[0].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Hipotermia e inestabilidad hemodinámica
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Presencia de lanugo»). Mientras diga «(elegir…)», el script salta la fila.
   - Firma clínica: ____  Comentario: ____
-- [ ] **REAL_GEN_PTSD_002_A · P1** · `respuesta correcta + 1 distractor`
-  - Actual: Dificultad para regular la respuesta emocional (disregulación)  [62 car.; ratio 2.30]
-  - Propuesta: Correcta: «Disregulación emocional» (23) · Distractor reforzado: «Respuesta de sobresalto exagerada» (33) · ratio resultante 0.70
+- [ ] **EDU_17_SEXUAL · P1** · `tasks[0].expected_answer`
+  - Actual: Efecto adverso serotoninérgico (estimulación 5-HT2)
+  - Propuesta: Efecto adverso serotoninérgico
+  - Firma clínica: ____  Comentario: ____
+- [ ] **EDU_17_SEXUAL · P1** · `tasks[0].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Hipogonadismo por hiperprolactinemia
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Simulación»). Mientras diga «(elegir…)», el script salta la fila.
+  - Firma clínica: ____  Comentario: ____
+- [ ] **REAL_GEN_PTSD_002_A · P1** · `tasks[0].expected_answer`
+  - Actual: Dificultad para regular la respuesta emocional (disregulación)
+  - Propuesta: Disregulación emocional
   - ⚠ El sobresalto exagerado es un síntoma real de TEPT (hiperactivación): verificar que la pregunta (falla prefrontal sobre amígdala) lo descarta con claridad.
   - Firma clínica: ____  Comentario: ____
-- [ ] **REAL_GEN_ASD_001_A · P1** · `respuesta correcta + 1 distractor`
-  - Actual: Dificultades persistentes en la reciprocidad socioemocional  [59 car.; ratio 2.27]
-  - Propuesta: Correcta: «Déficit en reciprocidad socioemocional» (38) · Distractor reforzado: «Déficit en comunicación no verbal» (33) · ratio resultante 1.15
+- [ ] **REAL_GEN_PTSD_002_A · P1** · `tasks[0].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Respuesta de sobresalto exagerada
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Euforia persistente»). Mientras diga «(elegir…)», el script salta la fila.
+  - Firma clínica: ____  Comentario: ____
+- [ ] **REAL_GEN_ASD_001_A · P1** · `tasks[0].expected_answer`
+  - Actual: Dificultades persistentes en la reciprocidad socioemocional
+  - Propuesta: Déficit en reciprocidad socioemocional
   - ⚠ «Comunicación no verbal» es otro ítem del criterio A1–A3 del TEA y la pregunta pide «el primer dominio»: riesgo de dos respuestas defendibles.
   - Firma clínica: ____  Comentario: ____
-- [ ] **REAL_GEN_PTSD_001_A · P1** · `respuesta correcta + 1 distractor`
-  - Actual: Recuerdos angustiosos recurrentes (flashbacks)  [46 car.; ratio 2.19]
-  - Propuesta: Correcta: «Recuerdos intrusivos o flashbacks» (33) · Distractor reforzado: «Evitación de recordatorios del trauma» (37) · ratio resultante 0.89
+- [ ] **REAL_GEN_ASD_001_A · P1** · `tasks[0].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Déficit en comunicación no verbal
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Logorrea»). Mientras diga «(elegir…)», el script salta la fila.
+  - Firma clínica: ____  Comentario: ____
+- [ ] **REAL_GEN_PTSD_001_A · P1** · `tasks[0].expected_answer`
+  - Actual: Recuerdos angustiosos recurrentes (flashbacks)
+  - Propuesta: Recuerdos intrusivos o flashbacks
   - ⚠ Correcto como distractor (otro clúster), siempre que el enunciado diga «Intrusión».
   - Firma clínica: ____  Comentario: ____
-- [ ] **NEW_007_AGORAPHOBIA · P1** · `respuesta correcta + 1 distractor`
-  - Actual: Miedo a situaciones de las que escapar sería difícil o donde no se recibiría ayuda si aparecen síntomas incapacitantes  [118 car.; ratio 2.19]
-  - Propuesta: Correcta: «Miedo a lugares sin escape o ayuda» (34) · Distractor reforzado: «Miedo a ser evaluado negativamente» (34) · ratio resultante 0.63
+- [ ] **REAL_GEN_PTSD_001_A · P1** · `tasks[0].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Evitación de recordatorios del trauma
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Verborrea»). Mientras diga «(elegir…)», el script salta la fila.
+  - Firma clínica: ____  Comentario: ____
+- [ ] **NEW_007_AGORAPHOBIA · P1** · `tasks[0].expected_answer`
+  - Actual: Miedo a situaciones de las que escapar sería difícil o donde no se recibiría ayuda si aparecen síntomas incapacitantes
+  - Propuesta: Miedo a lugares sin escape o ayuda
   - ⚠ Ya existe «Miedo a la evaluación negativa…» como distractor. La versión corta pierde «2 o más situaciones»: confirmar que no importa.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_20_TALLER · P2** · `respuesta correcta + 1 distractor`
-  - Actual: Empeoramiento y precipitación de Síndrome Neuroléptico Maligno  [62 car.; ratio 2.21]
-  - Propuesta: Correcta: «Precipitación de Síndrome Neuroléptico Maligno» (46) · Distractor reforzado: «Sedación prolongada por benzodiacepinas» (39) · ratio resultante 1.18
+- [ ] **NEW_007_AGORAPHOBIA · P1** · `tasks[0].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Miedo a ser evaluado negativamente
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Miedo a una enfermedad grave específica»). Mientras diga «(elegir…)», el script salta la fila.
+  - Firma clínica: ____  Comentario: ____
+- [ ] **EDU_20_TALLER · P2** · `tasks[1].expected_answer`
+  - Actual: Empeoramiento y precipitación de Síndrome Neuroléptico Maligno
+  - Propuesta: Precipitación de Síndrome Neuroléptico Maligno
   - ⚠ Se pierde «empeoramiento» de la catatonia.
   - Firma clínica: ____  Comentario: ____
-- [ ] **REAL_GEN_SEX_001_A · P1** · `respuesta correcta + 1 distractor`
-  - Actual: Dificultades en la respuesta sexual o el placer  [47 car.; ratio 2.14]
-  - Propuesta: Correcta: «Dificultad en la respuesta sexual o el placer» (45) · Distractor reforzado: «Deseo hipoactivo persistente» (28) · ratio resultante 1.61
-  - ⚠ ratio >1.3 tras el cambio. Deseo hipoactivo es un subtipo, defendible como correcto para quien lea literal. Redactar el why-not explícito (ver abajo) y valorar «Disfunción eréctil» en su lugar.
+- [ ] **EDU_20_TALLER · P2** · `tasks[1].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Sedación prolongada por benzodiacepinas
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Aumento de peso»). Mientras diga «(elegir…)», el script salta la fila.
   - Firma clínica: ____  Comentario: ____
-- [ ] **NEW_003_TOURETTE · P1** · `respuesta correcta + 1 distractor`
-  - Actual: Tics motores y vocales presentes, aunque no necesariamente concurrentes, por más de 1 año sin remisión >3 meses  [111 car.; ratio 2.09]
-  - Propuesta: Correcta: «Tics motores y vocales por >1 año, sin remisión >3 meses» (56) · Distractor reforzado: «Tics motores y vocales por >1 mes» (33) · ratio resultante 1.06
+- [ ] **REAL_GEN_SEX_001_A · P1** · `tasks[0].expected_answer`
+  - Actual: Dificultades en la respuesta sexual o el placer
+  - Propuesta: Dificultad en la respuesta sexual o el placer
+  - ⚠ Ratio >1.3 tras el cambio (1.61). Deseo hipoactivo es un subtipo, defendible como correcto para quien lea literal. Redactar el why-not explícito (ver abajo) y valorar «Disfunción eréctil» en su lugar.
+  - Firma clínica: ____  Comentario: ____
+- [ ] **REAL_GEN_SEX_001_A · P1** · `tasks[0].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Deseo hipoactivo persistente
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Compulsiones»). Mientras diga «(elegir…)», el script salta la fila.
+  - Firma clínica: ____  Comentario: ____
+- [ ] **NEW_003_TOURETTE · P1** · `tasks[0].expected_answer`
+  - Actual: Tics motores y vocales presentes, aunque no necesariamente concurrentes, por más de 1 año sin remisión >3 meses
+  - Propuesta: Tics motores y vocales por >1 año, sin remisión >3 meses
   - ⚠ ERROR CLÍNICO en la propuesta original («y/o»): Tourette exige tics motores Y al menos un tic vocal; con «y/o» el enunciado describiría también el trastorno de tics motores persistente. Aquí se corrigió a «y»; verificar «sin remisión >3 meses» frente al criterio DSM-5 (no más de 3 meses libres de tics consecutivos).
   - Firma clínica: ____  Comentario: ____
-- [ ] **CLIN_004_BULIMIA · P1** · `respuesta correcta + 1 distractor`
-  - Actual: Peso corporal normal o superior al mínimo esperado  [50 car.; ratio 2.08]
-  - Propuesta: Correcta: «Peso no significativamente bajo» (31) · Distractor reforzado: «Presencia de atracones y vómitos» (32) · ratio resultante 0.97
+- [ ] **NEW_003_TOURETTE · P1** · `tasks[0].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Tics motores y vocales por >1 mes
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Tics motores únicamente, por más de 3 meses»). Mientras diga «(elegir…)», el script salta la fila.
+  - Firma clínica: ____  Comentario: ____
+- [ ] **CLIN_004_BULIMIA · P1** · `tasks[0].expected_answer`
+  - Actual: Peso corporal normal o superior al mínimo esperado
+  - Propuesta: Peso no significativamente bajo
   - ⚠ Ya existe «Presencia de atracones»; los atracones y el vómito también ocurren en el subtipo purgativo de anorexia, así que como distractor es válido solo si el enunciado pide el rasgo que diferencia de anorexia.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_16_URGENCIAS · P2** · `respuesta correcta + 1 distractor`
-  - Actual: Clonus e hiperreflexia (neuromuscular hiperactivo)  [50 car.; ratio 2.08]
-  - Propuesta: Correcta: «Clonus e hiperreflexia» (22) · Distractor reforzado: «Rigidez muscular con hiporreflexia» (34) · ratio resultante 0.65
+- [ ] **CLIN_004_BULIMIA · P1** · `tasks[0].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Presencia de atracones y vómitos
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Presencia de atracones»). Mientras diga «(elegir…)», el script salta la fila.
+  - Firma clínica: ____  Comentario: ____
+- [ ] **EDU_16_URGENCIAS · P2** · `tasks[1].expected_answer`
+  - Actual: Clonus e hiperreflexia (neuromuscular hiperactivo)
+  - Propuesta: Clonus e hiperreflexia
   - ⚠ Ya existen «Rigidez en tubo de plomo» e «Hiporreflexia» como distractores: casi duplica.
   - Firma clínica: ____  Comentario: ____
-- [ ] **REAL_GEN_SCH_001_A · P1** · `respuesta correcta + distractores`
-  - Actual: Delirios, alucinaciones y/o habla desorganizada  [ratio 1.96]
-  - Propuesta: (pendiente: ajuste mínimo, sin redactar)
+- [ ] **EDU_16_URGENCIAS · P2** · `tasks[1].distractors`
+  - Actual: (elegir distractor a sustituir)
+  - Propuesta: Rigidez muscular con hiporreflexia
+  - ⚠ El firmante debe escribir en valor_actual el distractor exacto que se sustituye (sugerido: «Hiporreflexia»). Mientras diga «(elegir…)», el script salta la fila.
   - Firma clínica: ____  Comentario: ____
-- [ ] **REAL_GEN_DEP_001_A · P1** · `respuesta correcta + distractores`
-  - Actual: Estado de ánimo deprimido o anhedonia  [ratio 1.95]
+- [ ] **REAL_GEN_SCH_001_A · P1** · `tasks[0].expected_answer`
+  - Actual: Delirios, alucinaciones y/o habla desorganizada
   - Propuesta: (pendiente: ajuste mínimo, sin redactar)
+  - ⚠ ratio 1.96
   - Firma clínica: ____  Comentario: ____
-- [ ] **NEW_005_SOMATIC_SYMPTOM · P1** · `respuesta correcta + distractores`
-  - Actual: El foco está en el malestar y deterioro causados por el síntoma físico en sí, no en el miedo a una enfermedad subyacente  [ratio 1.97]
+- [ ] **REAL_GEN_DEP_001_A · P1** · `tasks[0].expected_answer`
+  - Actual: Estado de ánimo deprimido o anhedonia
   - Propuesta: (pendiente: ajuste mínimo, sin redactar)
+  - ⚠ ratio 1.95
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_01_HIST · P1** · `respuesta correcta + distractores`
-  - Actual: Ideas de autorreferencia con suspicacia  [ratio 1.86]
+- [ ] **NEW_005_SOMATIC_SYMPTOM · P1** · `tasks[0].expected_answer`
+  - Actual: El foco está en el malestar y deterioro causados por el síntoma físico en sí, no en el miedo a una enfermedad subyacente
   - Propuesta: (pendiente: ajuste mínimo, sin redactar)
+  - ⚠ ratio 1.97
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_21_ANSIEDAD_GAD · P1** · `respuesta correcta + distractores`
-  - Actual: Trastorno de Ansiedad Generalizada (TAG)  [ratio 1.90]
+- [ ] **EDU_01_HIST · P1** · `tasks[0].expected_answer`
+  - Actual: Ideas de autorreferencia con suspicacia
   - Propuesta: (pendiente: ajuste mínimo, sin redactar)
+  - ⚠ ratio 1.86
+  - Firma clínica: ____  Comentario: ____
+- [ ] **EDU_21_ANSIEDAD_GAD · P1** · `tasks[0].expected_answer`
+  - Actual: Trastorno de Ansiedad Generalizada (TAG)
+  - Propuesta: (pendiente: ajuste mínimo, sin redactar)
+  - ⚠ ratio 1.90
   - Firma clínica: ____  Comentario: ____
 
 ---
 
 ## B. Why-not faltantes (41 distractores, 16 preguntas)
 
-- [ ] **EDU_01_HIST · P2** · `explanation.why_not`
-  - Actual: «Electroencefalograma (EEG) de rutina»: (sin explicación)
-  - Propuesta: {"option":"Electroencefalograma (EEG) de rutina","reason":"Descartaría epilepsia o encefalitis, pero sin focalidad, fiebre ni crisis no está indicado como estudio inicial; su rendimiento en un primer episodio psicótico sin focalidad es bajo."}
+- [ ] **EDU_01_HIST · P2** · `explanation.why_not` · opción «Electroencefalograma (EEG) de rutina»
+  - Actual: (sin explicación)
+  - Propuesta: Descartaría epilepsia o encefalitis, pero sin focalidad, fiebre ni crisis no está indicado como estudio inicial; su rendimiento en un primer episodio psicótico sin focalidad es bajo.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_03_AFECTO · P2** · `explanation.why_not`
-  - Actual: «Despertar precoz»: (sin explicación)
-  - Propuesta: {"option":"Despertar precoz","reason":"Es un rasgo melancólico, no atípico; en el atípico se espera hipersomnia, no insomnio terminal."}
+- [ ] **EDU_03_AFECTO · P2** · `explanation.why_not` · opción «Despertar precoz»
+  - Actual: (sin explicación)
+  - Propuesta: Es un rasgo melancólico, no atípico; en el atípico se espera hipersomnia, no insomnio terminal.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_03_AFECTO · P2** · `explanation.why_not`
-  - Actual: «Variación diurna matutina»: (sin explicación)
-  - Propuesta: {"option":"Variación diurna matutina","reason":"Típica de la melancolía; el atípico se asocia a reactividad del ánimo, no a empeoramiento matutino."}
+- [ ] **EDU_03_AFECTO · P2** · `explanation.why_not` · opción «Variación diurna matutina»
+  - Actual: (sin explicación)
+  - Propuesta: Típica de la melancolía; el atípico se asocia a reactividad del ánimo, no a empeoramiento matutino.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_03_AFECTO · P2** · `explanation.why_not`
-  - Actual: «Anhedonia absoluta»: (sin explicación)
-  - Propuesta: {"option":"Anhedonia absoluta","reason":"Es un rasgo de la melancolía (anhedonia pervasiva); no caracteriza al especificador atípico, que conserva reactividad del ánimo."}
+- [ ] **EDU_03_AFECTO · P2** · `explanation.why_not` · opción «Anhedonia absoluta»
+  - Actual: (sin explicación)
+  - Propuesta: Es un rasgo de la melancolía (anhedonia pervasiva); no caracteriza al especificador atípico, que conserva reactividad del ánimo.
   - ⚠ Se retocó la redacción original («criterio cardinal compartido») porque la anhedonia es rasgo de la melancolía, no cardinal compartido.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_04_ANSIEDAD · P2** · `explanation.why_not`
-  - Actual: «Resonancia magnética»: (sin explicación)
-  - Propuesta: {"option":"Resonancia magnética","reason":"Descartaría causas estructurales, pero la sospecha es tirotóxica (bocio, exoftalmos, fiebre); la RM no evalúa función tiroidea."}
+- [ ] **EDU_04_ANSIEDAD · P2** · `explanation.why_not` · opción «Resonancia magnética»
+  - Actual: (sin explicación)
+  - Propuesta: Descartaría causas estructurales, pero la sospecha es tirotóxica (bocio, exoftalmos, fiebre); la RM no evalúa función tiroidea.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_04_ANSIEDAD · P2** · `explanation.why_not`
-  - Actual: «Electroencefalograma»: (sin explicación)
-  - Propuesta: {"option":"Electroencefalograma","reason":"Útil si hubiera crisis comiciales; en un cuadro con signos tiroideos no es la primera prueba."}
+- [ ] **EDU_04_ANSIEDAD · P2** · `explanation.why_not` · opción «Electroencefalograma»
+  - Actual: (sin explicación)
+  - Propuesta: Útil si hubiera crisis comiciales; en un cuadro con signos tiroideos no es la primera prueba.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_05_TEPT · P2** · `explanation.why_not`
-  - Actual: «Fobia específica»: (sin explicación)
-  - Propuesta: {"option":"Fobia específica","reason":"Implica miedo focalizado a un objeto o situación concreta, no un cuadro postraumático con intrusión, evitación e hiperalerta."}
+- [ ] **EDU_05_TEPT · P2** · `explanation.why_not` · opción «Fobia específica»
+  - Actual: (sin explicación)
+  - Propuesta: Implica miedo focalizado a un objeto o situación concreta, no un cuadro postraumático con intrusión, evitación e hiperalerta.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_06_NEURO · P2** · `explanation.why_not`
-  - Actual: «Conflicto laboral reciente»: (sin explicación)
-  - Propuesta: {"option":"Conflicto laboral reciente","reason":"Puede precipitar una descompensación, pero no establece el origen del neurodesarrollo ni la presencia de los déficits desde la infancia."}
+- [ ] **EDU_06_NEURO · P2** · `explanation.why_not` · opción «Conflicto laboral reciente»
+  - Actual: (sin explicación)
+  - Propuesta: Puede precipitar una descompensación, pero no establece el origen del neurodesarrollo ni la presencia de los déficits desde la infancia.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_06_NEURO · P2** · `explanation.why_not`
-  - Actual: «Respuesta a ISRS»: (sin explicación)
-  - Propuesta: {"option":"Respuesta a ISRS","reason":"Los ISRS pueden mejorar síntomas asociados, pero la respuesta farmacológica no es criterio diagnóstico."}
+- [ ] **EDU_06_NEURO · P2** · `explanation.why_not` · opción «Respuesta a ISRS»
+  - Actual: (sin explicación)
+  - Propuesta: Los ISRS pueden mejorar síntomas asociados, pero la respuesta farmacológica no es criterio diagnóstico.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_06_NEURO · P2** · `explanation.why_not`
-  - Actual: «Puntaje alto en escala de tamizaje aislada»: (sin explicación)
-  - Propuesta: {"option":"Puntaje alto en escala de tamizaje aislada","reason":"Un tamizaje positivo no es diagnóstico; requiere confirmación con la historia del desarrollo."}
+- [ ] **EDU_06_NEURO · P2** · `explanation.why_not` · opción «Puntaje alto en escala de tamizaje aislada»
+  - Actual: (sin explicación)
+  - Propuesta: Un tamizaje positivo no es diagnóstico; requiere confirmación con la historia del desarrollo.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_07_TDAH · P2** · `explanation.why_not`
-  - Actual: «Quejas de memoria»: (sin explicación)
-  - Propuesta: {"option":"Quejas de memoria","reason":"Son inespecíficas y frecuentes en depresión, ansiedad y TDAH; no distinguen de bipolaridad."}
+- [ ] **EDU_07_TDAH · P2** · `explanation.why_not` · opción «Quejas de memoria»
+  - Actual: (sin explicación)
+  - Propuesta: Son inespecíficas y frecuentes en depresión, ansiedad y TDAH; no distinguen de bipolaridad.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_07_TDAH · P2** · `explanation.why_not`
-  - Actual: «Inquietud motora»: (sin explicación)
-  - Propuesta: {"option":"Inquietud motora","reason":"Está presente en TDAH y en manía; tampoco discrimina por sí sola."}
+- [ ] **EDU_07_TDAH · P2** · `explanation.why_not` · opción «Inquietud motora»
+  - Actual: (sin explicación)
+  - Propuesta: Está presente en TDAH y en manía; tampoco discrimina por sí sola.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_08_IMPULSOS · P2** · `explanation.why_not`
-  - Actual: «Ignorar el riesgo por la presencia de culpa»: (sin explicación)
-  - Propuesta: {"option":"Ignorar el riesgo por la presencia de culpa","reason":"La culpa posterior no elimina el riesgo de una nueva agresión; la seguridad no depende de la emoción posterior."}
+- [ ] **EDU_08_IMPULSOS · P2** · `explanation.why_not` · opción «Ignorar el riesgo por la presencia de culpa»
+  - Actual: (sin explicación)
+  - Propuesta: La culpa posterior no elimina el riesgo de una nueva agresión; la seguridad no depende de la emoción posterior.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_08_IMPULSOS · P2** · `explanation.why_not`
-  - Actual: «Sedación forzada preventiva»: (sin explicación)
-  - Propuesta: {"option":"Sedación forzada preventiva","reason":"No hay indicación de sedación fuera de la crisis; genera efectos adversos y no previene el episodio."}
+- [ ] **EDU_08_IMPULSOS · P2** · `explanation.why_not` · opción «Sedación forzada preventiva»
+  - Actual: (sin explicación)
+  - Propuesta: No hay indicación de sedación fuera de la crisis; genera efectos adversos y no previene el episodio.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_08_IMPULSOS · P2** · `explanation.why_not`
-  - Actual: «Confrontación directa durante la crisis»: (sin explicación)
-  - Propuesta: {"option":"Confrontación directa durante la crisis","reason":"Aumenta la activación y el riesgo de agresión; el manejo recomendado es la desescalada."}
+- [ ] **EDU_08_IMPULSOS · P2** · `explanation.why_not` · opción «Confrontación directa durante la crisis»
+  - Actual: (sin explicación)
+  - Propuesta: Aumenta la activación y el riesgo de agresión; el manejo recomendado es la desescalada.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_09_TOC · P2** · `explanation.why_not`
-  - Actual: «El contenido de contaminación (es común)»: (sin explicación)
-  - Propuesta: {"option":"El contenido de contaminación (es común)","reason":"La temática es frecuente y no marca gravedad; la gravedad depende del tiempo invertido y del daño funcional o físico."}
+- [ ] **EDU_09_TOC · P2** · `explanation.why_not` · opción «El contenido de contaminación (es común)»
+  - Actual: (sin explicación)
+  - Propuesta: La temática es frecuente y no marca gravedad; la gravedad depende del tiempo invertido y del daño funcional o físico.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_09_TOC · P2** · `explanation.why_not`
-  - Actual: «La presencia de insight»: (sin explicación)
-  - Propuesta: {"option":"La presencia de insight","reason":"El insight conservado es la norma en el TOC, no un indicador de gravedad."}
+- [ ] **EDU_09_TOC · P2** · `explanation.why_not` · opción «La presencia de insight»
+  - Actual: (sin explicación)
+  - Propuesta: El insight conservado es la norma en el TOC, no un indicador de gravedad.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_09_TOC · P2** · `explanation.why_not`
-  - Actual: «El lavado post-comida»: (sin explicación)
-  - Propuesta: {"option":"El lavado post-comida","reason":"Es una variante contextual, no un marcador de gravedad."}
+- [ ] **EDU_09_TOC · P2** · `explanation.why_not` · opción «El lavado post-comida»
+  - Actual: (sin explicación)
+  - Propuesta: Es una variante contextual, no un marcador de gravedad.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_10_SUBST · P2** · `explanation.why_not`
-  - Actual: «Antipsicóticos en monoterapia»: (sin explicación)
-  - Propuesta: {"option":"Antipsicóticos en monoterapia","reason":"No previenen convulsiones ni corrigen la hiperactividad autonómica; además reducen el umbral convulsivo."}
+- [ ] **EDU_10_SUBST · P2** · `explanation.why_not` · opción «Antipsicóticos en monoterapia»
+  - Actual: (sin explicación)
+  - Propuesta: No previenen convulsiones ni corrigen la hiperactividad autonómica; además reducen el umbral convulsivo.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_10_SUBST · P2** · `explanation.why_not`
-  - Actual: «Antidepresivos»: (sin explicación)
-  - Propuesta: {"option":"Antidepresivos","reason":"No tienen indicación en el delirium tremens; pueden empeorar la agitación y el umbral convulsivo."}
+- [ ] **EDU_10_SUBST · P2** · `explanation.why_not` · opción «Antidepresivos»
+  - Actual: (sin explicación)
+  - Propuesta: No tienen indicación en el delirium tremens; pueden empeorar la agitación y el umbral convulsivo.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_10_SUBST · P2** · `explanation.why_not`
-  - Actual: «Betabloqueadores aislados»: (sin explicación)
-  - Propuesta: {"option":"Betabloqueadores aislados","reason":"Controlan la frecuencia cardíaca pero enmascaran la gravedad y no previenen convulsiones ni delirium."}
+- [ ] **EDU_10_SUBST · P2** · `explanation.why_not` · opción «Betabloqueadores aislados»
+  - Actual: (sin explicación)
+  - Propuesta: Controlan la frecuencia cardíaca pero enmascaran la gravedad y no previenen convulsiones ni delirium.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_12_ORG · P2** · `explanation.why_not`
-  - Actual: «La edad del paciente»: (sin explicación)
-  - Propuesta: {"option":"La edad del paciente","reason":"Es un factor de riesgo, no un criterio diferencial entre delirium y progresión de demencia."}
+- [ ] **EDU_12_ORG · P2** · `explanation.why_not` · opción «La edad del paciente»
+  - Actual: (sin explicación)
+  - Propuesta: Es un factor de riesgo, no un criterio diferencial entre delirium y progresión de demencia.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_12_ORG · P2** · `explanation.why_not`
-  - Actual: «La presencia de desorientación»: (sin explicación)
-  - Propuesta: {"option":"La presencia de desorientación","reason":"Compartida por ambas condiciones; no distingue la causa aguda."}
+- [ ] **EDU_12_ORG · P2** · `explanation.why_not` · opción «La presencia de desorientación»
+  - Actual: (sin explicación)
+  - Propuesta: Compartida por ambas condiciones; no distingue la causa aguda.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_12_ORG · P2** · `explanation.why_not`
-  - Actual: «El antecedente de Alzheimer»: (sin explicación)
-  - Propuesta: {"option":"El antecedente de Alzheimer","reason":"Es el sustrato de fondo; el cambio agudo es lo que define el delirium."}
+- [ ] **EDU_12_ORG · P2** · `explanation.why_not` · opción «El antecedente de Alzheimer»
+  - Actual: (sin explicación)
+  - Propuesta: Es el sustrato de fondo; el cambio agudo es lo que define el delirium.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_16_URGENCIAS · P2** · `explanation.why_not`
-  - Actual: «Rigidez en tubo de plomo»: (sin explicación)
-  - Propuesta: {"option":"Rigidez en tubo de plomo","reason":"Es típica del SNM (cuadro hipoactivo), no del síndrome serotoninérgico."}
+- [ ] **EDU_16_URGENCIAS · P2** · `explanation.why_not` · opción «Rigidez en tubo de plomo»
+  - Actual: (sin explicación)
+  - Propuesta: Es típica del SNM (cuadro hipoactivo), no del síndrome serotoninérgico.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_16_URGENCIAS · P2** · `explanation.why_not`
-  - Actual: «Bradicinesia marcada»: (sin explicación)
-  - Propuesta: {"option":"Bradicinesia marcada","reason":"Sugiere SNM o parkinsonismo, no toxicidad serotoninérgica."}
+- [ ] **EDU_16_URGENCIAS · P2** · `explanation.why_not` · opción «Bradicinesia marcada»
+  - Actual: (sin explicación)
+  - Propuesta: Sugiere SNM o parkinsonismo, no toxicidad serotoninérgica.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_16_URGENCIAS · P2** · `explanation.why_not`
-  - Actual: «Hiporreflexia»: (sin explicación)
-  - Propuesta: {"option":"Hiporreflexia","reason":"Apunta a SNM; el síndrome serotoninérgico cursa con hiperreflexia."}
+- [ ] **EDU_16_URGENCIAS · P2** · `explanation.why_not` · opción «Hiporreflexia»
+  - Actual: (sin explicación)
+  - Propuesta: Apunta a SNM; el síndrome serotoninérgico cursa con hiperreflexia.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_17_SEXUAL · P2** · `explanation.why_not`
-  - Actual: «La presencia de anorgasmia»: (sin explicación)
-  - Propuesta: {"option":"La presencia de anorgasmia","reason":"Es el síntoma a explicar, no el dato que descarta la recaída depresiva."}
+- [ ] **EDU_17_SEXUAL · P2** · `explanation.why_not` · opción «La presencia de anorgasmia»
+  - Actual: (sin explicación)
+  - Propuesta: Es el síntoma a explicar, no el dato que descarta la recaída depresiva.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_17_SEXUAL · P2** · `explanation.why_not`
-  - Actual: «El uso de sertralina»: (sin explicación)
-  - Propuesta: {"option":"El uso de sertralina","reason":"Es el contexto farmacológico, no el dato que diferencia causa farmacológica de recaída."}
+- [ ] **EDU_17_SEXUAL · P2** · `explanation.why_not` · opción «El uso de sertralina»
+  - Actual: (sin explicación)
+  - Propuesta: Es el contexto farmacológico, no el dato que diferencia causa farmacológica de recaída.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_17_SEXUAL · P2** · `explanation.why_not`
-  - Actual: «La duración del tratamiento»: (sin explicación)
-  - Propuesta: {"option":"La duración del tratamiento","reason":"No distingue entre efecto adverso y recaída; ambas pueden aparecer en cualquier momento."}
+- [ ] **EDU_17_SEXUAL · P2** · `explanation.why_not` · opción «La duración del tratamiento»
+  - Actual: (sin explicación)
+  - Propuesta: No distingue entre efecto adverso y recaída; ambas pueden aparecer en cualquier momento.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_18_TCA · P2** · `explanation.why_not`
-  - Actual: «Ganancia de peso excesiva inmediata»: (sin explicación)
-  - Propuesta: {"option":"Ganancia de peso excesiva inmediata","reason":"La realimentación produce cambios graduales; la ganancia rápida no es el riesgo agudo principal."}
+- [ ] **EDU_18_TCA · P2** · `explanation.why_not` · opción «Ganancia de peso excesiva inmediata»
+  - Actual: (sin explicación)
+  - Propuesta: La realimentación produce cambios graduales; la ganancia rápida no es el riesgo agudo principal.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_18_TCA · P2** · `explanation.why_not`
-  - Actual: «Desarrollo de diabetes tipo 2»: (sin explicación)
-  - Propuesta: {"option":"Desarrollo de diabetes tipo 2","reason":"Es un riesgo metabólico a largo plazo, no de la realimentación aguda."}
+- [ ] **EDU_18_TCA · P2** · `explanation.why_not` · opción «Desarrollo de diabetes tipo 2»
+  - Actual: (sin explicación)
+  - Propuesta: Es un riesgo metabólico a largo plazo, no de la realimentación aguda.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_18_TCA · P2** · `explanation.why_not`
-  - Actual: «Hipotiroidismo»: (sin explicación)
-  - Propuesta: {"option":"Hipotiroidismo","reason":"Puede aparecer en desnutrición crónica, pero no es el riesgo inmediato de la realimentación."}
+- [ ] **EDU_18_TCA · P2** · `explanation.why_not` · opción «Hipotiroidismo»
+  - Actual: (sin explicación)
+  - Propuesta: Puede aparecer en desnutrición crónica, pero no es el riesgo inmediato de la realimentación.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_19_PERS · P2** · `explanation.why_not`
-  - Actual: «Hospitalización involuntaria inmediata»: (sin explicación)
-  - Propuesta: {"option":"Hospitalización involuntaria inmediata","reason":"No es la primera medida; se reserva para riesgo grave e inminente tras evaluación."}
+- [ ] **EDU_19_PERS · P2** · `explanation.why_not` · opción «Hospitalización involuntaria inmediata»
+  - Actual: (sin explicación)
+  - Propuesta: No es la primera medida; se reserva para riesgo grave e inminente tras evaluación.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_19_PERS · P2** · `explanation.why_not`
-  - Actual: «Prescribir benzodiacepinas sin límite»: (sin explicación)
-  - Propuesta: {"option":"Prescribir benzodiacepinas sin límite","reason":"Riesgo de dependencia y de desinhibición; no es tratamiento de primera línea del TLP."}
+- [ ] **EDU_19_PERS · P2** · `explanation.why_not` · opción «Prescribir benzodiacepinas sin límite»
+  - Actual: (sin explicación)
+  - Propuesta: Riesgo de dependencia y de desinhibición; no es tratamiento de primera línea del TLP.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_20_TALLER · P2** · `explanation.why_not`
-  - Actual: «Sedación excesiva solamente»: (sin explicación)
-  - Propuesta: {"option":"Sedación excesiva solamente","reason":"Es un efecto adverso posible, pero el riesgo grave es la precipitación de SNM."}
+- [ ] **EDU_20_TALLER · P2** · `explanation.why_not` · opción «Sedación excesiva solamente»
+  - Actual: (sin explicación)
+  - Propuesta: Es un efecto adverso posible, pero el riesgo grave es la precipitación de SNM.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_20_TALLER · P2** · `explanation.why_not`
-  - Actual: «Mejoría inmediata del cuadro»: (sin explicación)
-  - Propuesta: {"option":"Mejoría inmediata del cuadro","reason":"No ocurre en catatonia; los antipsicóticos la empeoran."}
+- [ ] **EDU_20_TALLER · P2** · `explanation.why_not` · opción «Mejoría inmediata del cuadro»
+  - Actual: (sin explicación)
+  - Propuesta: No ocurre en catatonia; los antipsicóticos la empeoran.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_20_TALLER · P2** · `explanation.why_not`
-  - Actual: «Aumento de peso»: (sin explicación)
-  - Propuesta: {"option":"Aumento de peso","reason":"Es un efecto adverso crónico, irrelevante en el contexto agudo."}
+- [ ] **EDU_20_TALLER · P2** · `explanation.why_not` · opción «Aumento de peso»
+  - Actual: (sin explicación)
+  - Propuesta: Es un efecto adverso crónico, irrelevante en el contexto agudo.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_21_ANSIEDAD_GAD · P2** · `explanation.why_not`
-  - Actual: «Miedo a morir inminente»: (sin explicación)
-  - Propuesta: {"option":"Miedo a morir inminente","reason":"Es un síntoma del pánico, no del TAG."}
+- [ ] **EDU_21_ANSIEDAD_GAD · P2** · `explanation.why_not` · opción «Miedo a morir inminente»
+  - Actual: (sin explicación)
+  - Propuesta: Es un síntoma del pánico, no del TAG.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_21_ANSIEDAD_GAD · P2** · `explanation.why_not`
-  - Actual: «Compulsiones»: (sin explicación)
-  - Propuesta: {"option":"Compulsiones","reason":"Son del TOC; en el TAG la respuesta es preocupación, no rituales."}
+- [ ] **EDU_21_ANSIEDAD_GAD · P2** · `explanation.why_not` · opción «Compulsiones»
+  - Actual: (sin explicación)
+  - Propuesta: Son del TOC; en el TAG la respuesta es preocupación, no rituales.
   - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_21_ANSIEDAD_GAD · P2** · `explanation.why_not`
-  - Actual: «Evitación social»: (sin explicación)
-  - Propuesta: {"option":"Evitación social","reason":"Sugiere fobia social o agorafobia, no TAG primario."}
+- [ ] **EDU_21_ANSIEDAD_GAD · P2** · `explanation.why_not` · opción «Evitación social»
+  - Actual: (sin explicación)
+  - Propuesta: Sugiere fobia social o agorafobia, no TAG primario.
   - Firma clínica: ____  Comentario: ____
 
 ---
@@ -369,57 +476,62 @@ Otros ajustes: varios distractores «reforzados» de A ya existen en el caso (se
   - Firma clínica: ____  Comentario: ____
 - [ ] **NEW_008_SCHIZOAFFECTIVE** · `display_title`
   - Actual: Psicosis y Criterios Clínicos: Trastorno Esquizoafectivo
-  - Propuesta: Psicosis y síntomas afectivos con 2 semanas de solapamiento
+  - Propuesta: (pendiente: el título propuesto contradice el criterio DSM-5; redactar uno nuevo)
   - ⚠ ERROR CLÍNICO: el criterio DSM-5 es ≥2 semanas de delirios o alucinaciones SIN episodio afectivo mayor, no «solapamiento». El título propuesto describe lo contrario. Además, la respuesta en el JSON dice «Las 2 semanas de psicosis SÍNTOMAS afectivos»: falta «sin» (erratas en los datos que hay que corregir).
   - Firma clínica: ____  Comentario: ____
 - [ ] **CLIN_007_TOC_INSIGHT** · `display_title`
   - Actual: Ansiedad y Conductas Repetitivas: Niveles de Insight
   - Propuesta: Niveles de reconocimiento de irracionalidad en TOC
   - Firma clínica: ____  Comentario: ____
-- [ ] **CLIN_004_BULIMIA** · `display_title (duplicado «Caso Clínico»)`
+- [ ] **CLIN_004_BULIMIA** · `display_title`
   - Actual: Caso Clínico: Mujer de 22 años
   - Propuesta: Atracones y vómito dos veces por semana
   - ⚠ Los títulos actuales no regalan nada: «Caso Clínico: Mujer de 25 años» es neutro, solo repetido. Nombra los síntomas nucleares del diagnóstico. Alternativa neutra sugerida: edad + dato no patognomónico del enunciado de la pregunta.
   - Firma clínica: ____  Comentario: ____
-- [ ] **CLIN_006_TRASTORNO_ADAPTACION** · `display_title (duplicado «Caso Clínico»)`
+- [ ] **CLIN_006_TRASTORNO_ADAPTACION** · `display_title`
   - Actual: Caso Clínico: Mujer de 30 años
   - Propuesta: Tristeza e insomnio 2 meses tras divorcio
   - ⚠ Los títulos actuales no regalan nada: «Caso Clínico: Mujer de 25 años» es neutro, solo repetido. Nombra el estresor y el tiempo: casi el diagnóstico. Alternativa neutra sugerida: edad + dato no patognomónico del enunciado de la pregunta.
   - Firma clínica: ____  Comentario: ____
-- [ ] **CLIN_009_CONVERSION** · `display_title (duplicado «Caso Clínico»)`
+- [ ] **CLIN_009_CONVERSION** · `display_title`
   - Actual: Caso Clínico: Mujer de 25 años
   - Propuesta: Debilidad funcional en pierna con Hoover positivo
   - ⚠ Los títulos actuales no regalan nada: «Caso Clínico: Mujer de 25 años» es neutro, solo repetido. «Hoover positivo» es el signo patognomónico: regala el diagnóstico. Alternativa neutra sugerida: edad + dato no patognomónico del enunciado de la pregunta.
   - Firma clínica: ____  Comentario: ____
-- [ ] **CLIN_014_NARCOLEPSIA** · `display_title (duplicado «Caso Clínico»)`
+- [ ] **CLIN_014_NARCOLEPSIA** · `display_title`
   - Actual: Caso Clínico: Joven de 20 años
   - Propuesta: Somnolencia diurna con cataplejía
   - ⚠ Los títulos actuales no regalan nada: «Caso Clínico: Mujer de 25 años» es neutro, solo repetido. «Cataplejía» es el signo patognomónico: regala el diagnóstico. Alternativa neutra sugerida: edad + dato no patognomónico del enunciado de la pregunta.
   - Firma clínica: ____  Comentario: ____
-- [ ] **CLIN_016_TRASTORNO_PERSONALIDAD_ANTISOCIAL** · `display_title (duplicado «Caso Clínico»)`
+- [ ] **CLIN_016_TRASTORNO_PERSONALIDAD_ANTISOCIAL** · `display_title`
   - Actual: Caso Clínico: Hombre de 28 años
   - Propuesta: Conducta antisocial sin remordimiento
   - ⚠ Los títulos actuales no regalan nada: «Caso Clínico: Mujer de 25 años» es neutro, solo repetido. Es el diagnóstico en palabras. Alternativa neutra sugerida: edad + dato no patognomónico del enunciado de la pregunta.
   - Firma clínica: ____  Comentario: ____
-- [ ] **HOSP_004_MANIA_CRITERIOS** · `display_title (duplicado «Caso Clínico»)`
+- [ ] **HOSP_004_MANIA_CRITERIOS** · `display_title`
   - Actual: Caso Clínico: Hombre de 30 años
   - Propuesta: Elevación del ánimo y grandiosidad de una semana
   - ⚠ Los títulos actuales no regalan nada: «Caso Clínico: Mujer de 25 años» es neutro, solo repetido. Es el cuadro maníaco en palabras. Alternativa neutra sugerida: edad + dato no patognomónico del enunciado de la pregunta.
   - Firma clínica: ____  Comentario: ____
-- [ ] **HOSP_018_DEMENCIA_FRONTOTEMPORAL** · `display_title (duplicado «Caso Clínico»)`
+- [ ] **HOSP_018_DEMENCIA_FRONTOTEMPORAL** · `display_title`
   - Actual: Caso Clínico: Hombre de 55 años
   - Propuesta: Cambio de personalidad y desinhibición a los 55
   - ⚠ Los títulos actuales no regalan nada: «Caso Clínico: Mujer de 25 años» es neutro, solo repetido. Es la descripción clásica de DFT variante conductual. Alternativa neutra sugerida: edad + dato no patognomónico del enunciado de la pregunta.
   - Firma clínica: ____  Comentario: ____
-- [ ] **HOSP_019_TDAH_NIÑOS_CRITERIOS** · `display_title (duplicado «Caso Clínico»)`
+- [ ] **HOSP_019_TDAH_NIÑOS_CRITERIOS** · `display_title`
   - Actual: Caso Clínico: Niño de 8 años
   - Propuesta: Niño de 8 años con inatención: ¿un solo contexto basta?
   - ⚠ Los títulos actuales no regalan nada: «Caso Clínico: Mujer de 25 años» es neutro, solo repetido. Aceptable: plantea la duda sin nombrar el diagnóstico. Alternativa neutra sugerida: edad + dato no patognomónico del enunciado de la pregunta.
   - Firma clínica: ____  Comentario: ____
-- [ ] **REAL_GEN_ASD_003_A** · `display_title (duplicado «Caso Clínico»)`
+- [ ] **REAL_GEN_ASD_003_A** · `display_title`
   - Actual: Caso Clínico: Niño de 4 años
   - Propuesta: Niño de 4 años que no responde a su nombre
   - ⚠ Los títulos actuales no regalan nada: «Caso Clínico: Mujer de 25 años» es neutro, solo repetido. Aceptable, aunque orienta hacia TEA. Alternativa neutra sugerida: edad + dato no patognomónico del enunciado de la pregunta.
+  - Firma clínica: ____  Comentario: ____
+- [ ] **NEW_008_SCHIZOAFFECTIVE · P1** · `tasks[0].expected_answer`
+  - Actual: Las 2 semanas de psicosis SÍNTOMAS afectivos (requisito DSM-5 para esquizoafectivo)
+  - Propuesta: Las 2 semanas de psicosis SIN síntomas afectivos (requisito DSM-5 para esquizoafectivo)
+  - ⚠ Contenido clínico: firmar solo con confirmación del revisor.
   - Firma clínica: ____  Comentario: ____
 
 ---
@@ -427,72 +539,72 @@ Otros ajustes: varios distractores «reforzados» de A ya existen en el caso (se
 ## D. rationale propio de la pregunta 2
 
 - [ ] **EDU_01_HIST · P2** · `tasks[1].rationale`
-  - Actual: (vacío: se muestra la explicación de la pregunta 1)
+  - Actual: (reutiliza rationale P1)
   - Propuesta: El estudio inicial del primer episodio psicótico busca descartar causas médicas tratables y prevalentes (tiroides, anemia, tóxicos). La biometría, TSH/T4 y tamiz toxicológico cubren las más reversibles. La neuroimagen funcional, la punción lumbar y el EEG de rutina no están indicados sin focalidad ni fiebre.
   - Firma clínica: ____  Comentario: ____
 - [ ] **EDU_03_AFECTO · P2** · `tasks[1].rationale`
-  - Actual: (vacío: se muestra la explicación de la pregunta 1)
+  - Actual: (reutiliza rationale P1)
   - Propuesta: El especificador atípico exige síntomas vegetativos inversos: hipersomnia y aumento de apetito/peso, junto con reactividad del ánimo y parálisis plúmbea. El despertar precoz, la variación diurna matutina y la anhedonia absoluta son rasgos melancólicos, no atípicos.
   - Firma clínica: ____  Comentario: ____
 - [ ] **EDU_04_ANSIEDAD · P2** · `tasks[1].rationale`
-  - Actual: (vacío: se muestra la explicación de la pregunta 1)
+  - Actual: (reutiliza rationale P1)
   - Propuesta: Ante sospecha de tirotoxicosis (bocio, exoftalmos, fiebre), el perfil tiroideo (TSH y T4 libre) confirma el diagnóstico. La prueba de CO₂ y el EEG exploran otros mecanismos; la RM no evalúa función tiroidea.
   - Firma clínica: ____  Comentario: ____
 - [ ] **EDU_05_TEPT · P2** · `tasks[1].rationale`
-  - Actual: (vacío: se muestra la explicación de la pregunta 1)
+  - Actual: (reutiliza rationale P1)
   - Propuesta: A los 2 meses del trauma, con el clúster completo, el diagnóstico es TEPT. El estrés agudo solo aplica en el primer mes; el trastorno de adaptación requiere que no se cumplan criterios completos de TEPT; la fobia específica es un miedo focalizado, no un cuadro postraumático.
   - Firma clínica: ____  Comentario: ____
 - [ ] **EDU_06_NEURO · P2** · `tasks[1].rationale`
-  - Actual: (vacío: se muestra la explicación de la pregunta 1)
+  - Actual: (reutiliza rationale P1)
   - Propuesta: En adultos, el diagnóstico de TEA requiere evidencia de que los déficits sociales y la rigidez estuvieron presentes desde la infancia temprana (criterio C del DSM-5). Un conflicto laboral, la respuesta a ISRS o un tamizaje aislado no establecen el origen del neurodesarrollo.
   - Firma clínica: ____  Comentario: ____
 - [ ] **EDU_07_TDAH · P2** · `tasks[1].rationale`
-  - Actual: (vacío: se muestra la explicación de la pregunta 1)
+  - Actual: (reutiliza rationale P1)
   - Propuesta: El TDAH es crónico y estable; el trastorno bipolar cursa con episodios de euforia o hipomanía separados por eutimia. La ausencia de ciclicidad anímica es el diferenciador clave. Las quejas de memoria y la inquietud motora son compartidas y no discriminan.
   - Firma clínica: ____  Comentario: ____
 - [ ] **EDU_08_IMPULSOS · P2** · `tasks[1].rationale`
-  - Actual: (vacío: se muestra la explicación de la pregunta 1)
+  - Actual: (reutiliza rationale P1)
   - Propuesta: En el trastorno explosivo intermitente, el objetivo de seguridad es identificar disparadores y retirar el acceso a medios letales (armas). Ignorar el riesgo por la culpa, la sedación preventiva no indicada y la confrontación durante la crisis aumentan el riesgo.
   - Firma clínica: ____  Comentario: ____
 - [ ] **EDU_09_TOC · P2** · `tasks[1].rationale`
-  - Actual: (vacío: se muestra la explicación de la pregunta 1)
+  - Actual: (reutiliza rationale P1)
   - Propuesta: La gravedad del TOC se mide por el tiempo invertido (>1 h/día) y el deterioro funcional, incluido el daño físico. El contenido de contaminación, el insight conservado y el lavado post-comida no son marcadores de gravedad.
   - Firma clínica: ____  Comentario: ____
 - [ ] **EDU_10_SUBST · P2** · `tasks[1].rationale`
-  - Actual: (vacío: se muestra la explicación de la pregunta 1)
+  - Actual: (reutiliza rationale P1)
   - Propuesta: El pilar del manejo del delirium tremens son las benzodiacepinas a dosis respuesta (protocolo sintomático). Los antipsicóticos en monoterapia, los antidepresivos y los betabloqueadores aislados no previenen convulsiones ni tratan la hiperactividad autonómica.
   - Firma clínica: ____  Comentario: ____
 - [ ] **EDU_12_ORG · P2** · `tasks[1].rationale`
-  - Actual: (vacío: se muestra la explicación de la pregunta 1)
+  - Actual: (reutiliza rationale P1)
   - Propuesta: El delirium se distingue de la demencia por su inicio agudo (horas a días) y la fluctuación de la atención. La edad, la desorientación y el antecedente de Alzheimer son datos de fondo que no marcan el cambio agudo.
   - Firma clínica: ____  Comentario: ____
 - [ ] **EDU_16_URGENCIAS · P2** · `tasks[1].rationale`
-  - Actual: (vacío: se muestra la explicación de la pregunta 1)
+  - Actual: (reutiliza rationale P1)
   - Propuesta: El síndrome serotoninérgico cursa con hiperreflexia y clonus (cuadro neuromuscular hiperactivo). El SNM cursa con rigidez en tubo de plomo, bradicinesia e hiporreflexia (cuadro hipoactivo).
   - Firma clínica: ____  Comentario: ____
 - [ ] **EDU_17_SEXUAL · P2** · `tasks[1].rationale`
-  - Actual: (vacío: se muestra la explicación de la pregunta 1)
+  - Actual: (reutiliza rationale P1)
   - Propuesta: La ausencia de anhedonia y tristeza (eutimia) descarta que la disfunción sexual sea síntoma depresivo. La anorgasmia, el uso de sertralina y la duración del tratamiento no distinguen causa farmacológica de recaída.
   - Firma clínica: ____  Comentario: ____
 - [ ] **EDU_18_TCA · P2** · `tasks[1].rationale`
-  - Actual: (vacío: se muestra la explicación de la pregunta 1)
+  - Actual: (reutiliza rationale P1)
   - Propuesta: La realimentación rápida en anorexia grave puede precipitar el síndrome de realimentación (hipofosfatemia, falla cardíaca), potencialmente letal. La ganancia de peso, la diabetes tipo 2 y el hipotiroidismo no son riesgos agudos de la realimentación.
   - Firma clínica: ____  Comentario: ____
 - [ ] **EDU_19_PERS · P2** · `tasks[1].rationale`
-  - Actual: (vacío: se muestra la explicación de la pregunta 1)
+  - Actual: (reutiliza rationale P1)
   - Propuesta: Ante autolesiones en el trastorno límite, la prioridad es evaluar el riesgo suicida y establecer un plan de seguridad. Hospitalizar involuntariamente de entrada o prescribir benzodiacepinas sin límite no son conductas seguras.
   - Firma clínica: ____  Comentario: ____
 - [ ] **EDU_20_TALLER · P2** · `tasks[1].rationale`
-  - Actual: (vacío: se muestra la explicación de la pregunta 1)
+  - Actual: (reutiliza rationale P1)
   - Propuesta: En catatonia no tratada, los antipsicóticos pueden precipitar un síndrome neuroléptico maligno. La sedación excesiva, la mejoría inmediata y el aumento de peso no son los riesgos relevantes.
   - Firma clínica: ____  Comentario: ____
 - [ ] **EDU_21_ANSIEDAD_GAD · P2** · `tasks[1].rationale`
-  - Actual: (vacío: se muestra la explicación de la pregunta 1)
+  - Actual: (reutiliza rationale P1)
   - Propuesta: El síntoma cardinal del TAG es la preocupación persistente y difícil de controlar sobre múltiples áreas. El miedo a morir inminente es del pánico; las compulsiones, del TOC; la evitación social, de la fobia social.
   - Firma clínica: ____  Comentario: ____
 - [ ] **EDU_11_PSIC · P2** · `tasks[1].rationale`
-  - Actual: (vacío)
-  - Propuesta: (pendiente: no estaba en la lista de 16)
+  - Actual: (reutiliza rationale P1)
+  - Propuesta: (pendiente: redactar rationale propio de la P2)
   - ⚠ Hay 17 casos con dos preguntas, no 16: EDU_11_PSIC ya tiene todos sus why-not pero también muestra la explicación de la P1 en la P2.
   - Firma clínica: ____  Comentario: ____
 
@@ -502,26 +614,31 @@ Otros ajustes: varios distractores «reforzados» de A ya existen en el caso (se
 
 - [ ] **REAL_GEN_DELIR_002_A · P1** · `tasks[0].instruction`
   - Actual: Basado en el texto, ¿cuál es el pilar fundamental del manejo del delirium?
-  - Propuesta: Paciente de 78 años con delirium por infección urinaria. ¿Cuál es la primera medida terapéutica? [Mantener la respuesta correcta.]
-  - ⚠ El enunciado ya da la causa (infección urinaria), así que casi regala «tratar la causa». Mejor: «Anciano con delirium de inicio agudo; ¿qué medida es prioritaria?» sin nombrar la causa. Hay que revisar también `explanation` y `why_not`, que citan «el texto».
+  - Propuesta: Paciente de 78 años con delirium por infección urinaria. ¿Cuál es la primera medida terapéutica?
+  - ⚠ Mantener la respuesta correcta. El enunciado ya da la causa (infección urinaria), así que casi regala «tratar la causa». Mejor: «Anciano con delirium de inicio agudo; ¿qué medida es prioritaria?» sin nombrar la causa. Hay que revisar también `explanation` y `why_not`, que citan «el texto».
   - Firma clínica: ____  Comentario: ____
 - [ ] **REAL_GEN_BIP_002_A · P1** · `tasks[0].instruction`
   - Actual: Basado en el texto, ¿cuál es el fármaco considerado estándar de oro para el mantenimiento y prevención de recaídas?
-  - Propuesta: Paciente con trastorno bipolar I en fase de mantenimiento, función renal y tiroidea conservadas. ¿Qué fármaco de primera línea reduce recaídas y suicidio? [Mantener «Litio».]
-  - ⚠ Los distractores actuales (benzodiacepinas, tricíclicos, estimulantes) siguen siendo de relleno; añadir alternativas reales del mismo dominio (p. ej. valproato, lamotrigina) solo si el enunciado deja claro por qué el litio es la mejor.
+  - Propuesta: Paciente con trastorno bipolar I en fase de mantenimiento, función renal y tiroidea conservadas. ¿Qué fármaco de primera línea reduce recaídas y suicidio?
+  - ⚠ Mantener «Litio». Los distractores actuales (benzodiacepinas, tricíclicos, estimulantes) siguen siendo de relleno; añadir alternativas reales del mismo dominio (p. ej. valproato, lamotrigina) solo si el enunciado deja claro por qué el litio es la mejor.
   - Firma clínica: ____  Comentario: ____
 - [ ] **REAL_GEN_HIST_001_A · P1** · `tasks[0].instruction`
   - Actual: Identifique el paradigma integrador dominante en la práctica psiquiátrica actual descrito en el texto.
-  - Propuesta: Un paciente con esquizofrenia recibe antipsicótico, psicoeducación familiar y apoyo laboral. ¿Qué paradigma de la psiquiatría contemporánea refleja este abordaje? [Mantener «Modelo biomédico y psicosocial basado en evidencia».]
-  - ⚠ Distractores actuales (modelo sobrenatural, institucionalización asilar, psicodinámico puro) son poco plausibles. Revisar `explanation` que cita «el texto».
+  - Propuesta: Un paciente con esquizofrenia recibe antipsicótico, psicoeducación familiar y apoyo laboral. ¿Qué paradigma de la psiquiatría contemporánea refleja este abordaje?
+  - ⚠ Mantener «Modelo biomédico y psicosocial basado en evidencia». Distractores actuales (modelo sobrenatural, institucionalización asilar, psicodinámico puro) son poco plausibles. Revisar `explanation` que cita «el texto».
   - Firma clínica: ____  Comentario: ____
 
 ---
 
-## F. Otros (categoría DSM-5 inexistente)
+## F. CLIN_007: categoría DSM-5 inexistente
 
-- [ ] **CLIN_007_TOC_INSIGHT · P1** · `tasks[0].distractors + why_not`
-  - Actual: «Insight sobrevalorado» — why-not actual: 'Insight sobrevalorado' no es una categoría reconocida en el especificador DSM-5 para TOC; los niveles válidos son bueno/regular, pobre, y ausencia (convicción delirante). Este distractor evalúa que el estudiante conozca la taxonomía correcta del especificador.
-  - Propuesta: Sustituir por «Con trastorno de tics relacionado» (especificador DSM-5 real del TOC) y reescribir su why-not: «Es un especificador válido del TOC, pero describe una comorbilidad con tics, no el nivel de insight del paciente.»
-  - ⚠ Aporte del CSV recibido. El sustituto es real pero pertenece a otra dimensión (comorbilidad, no nivel de insight): un alumno lo descarta sin razonar, el mismo defecto de distractor de relleno. Alternativa: dejar la pregunta con 3 opciones, si el motor lo admite.
+- [ ] **CLIN_007_TOC_INSIGHT · P1** · `tasks[0].distractors`
+  - Actual: Insight sobrevalorado
+  - Propuesta: Con trastorno de tics relacionado
+  - ⚠ El sustituto es real pero de otra dimensión (comorbilidad, no nivel de insight): se descarta sin razonar. Alternativa: dejar 3 opciones (el juego lo admite; falta confirmar el validador) o retirar la pregunta. Al aplicar, el script renombra también la opción en why_not.
+  - Firma clínica: ____  Comentario: ____
+- [ ] **CLIN_007_TOC_INSIGHT · P1** · `explanation.why_not` · opción «Con trastorno de tics relacionado»
+  - Actual: 'Insight sobrevalorado' no es una categoría reconocida en el especificador DSM-5 para TOC; los niveles válidos son bueno/regular, pobre, y ausencia (convicción delirante). Este distractor evalúa que el estudiante conozca la taxonomía correcta del especificador.
+  - Propuesta: Es un especificador válido del TOC, pero describe una comorbilidad con tics, no el nivel de insight del paciente.
+  - ⚠ Va después de la fila anterior; si se rechaza esa, rechazar también esta.
   - Firma clínica: ____  Comentario: ____
