@@ -329,8 +329,8 @@ Nivel superior y funciones internas de cada módulo, con su línea. Úsalo para 
 
 Deuda editorial medida automáticamente:
 
-- Casos sin `display_title` neutro: **28**
-- Preguntas con `rationale` propio: **0/112** (el resto usa el del caso)
+- Casos sin `display_title` neutro: **26**
+- Preguntas con `rationale` propio: **16/112** (el resto usa el del caso)
 - Casos `documento_educativo`: **0** (el código los soporta: sin reloj, ECG plano)
 
 ### Coherencia

@@ -221,7 +221,7 @@ El título es lo primero que ve el jugador. **No debe nombrar el diagnóstico si
 
 Dificultades posibles: fácil, media, difícil.
 
-**Resumen:** 95 casos · 36 con posible spoiler · 28 fácil · 65 media · 2 difícil
+**Resumen:** 95 casos · 28 con posible spoiler · 28 fácil · 65 media · 2 difícil
 
 ### REAL_GEN_SCH_001_A
 - **Título:** Psicosis y Criterios Clínicos: Fenomenología y Criterios
@@ -272,7 +272,7 @@ Dificultades posibles: fácil, media, difícil.
 ### REAL_GEN_BIP_001_A
 - **Título:** Trastorno del Afecto: Definiciones
 - **Dificultad:** media
-  - Respuesta 1: Ánimo elevado, expansivo o irritable (con aumento de energía)
+  - Respuesta 1: Ánimo elevado o irritable
 
 ### REAL_GEN_BIP_002_A
 - **Título:** Trastorno del Afecto: Neurobiología y Manejo
@@ -292,12 +292,12 @@ Dificultades posibles: fácil, media, difícil.
 ### REAL_GEN_PTSD_001_A
 - **Título:** TEPT: Clusters Sintomáticos
 - **Dificultad:** media
-  - Respuesta 1: Recuerdos angustiosos recurrentes (flashbacks)
+  - Respuesta 1: Recuerdos intrusivos o flashbacks
 
 ### ⚠️ REAL_GEN_PTSD_002_A
 - **Título:** TEPT: Neurobiología y Emoción
 - **Dificultad:** media
-  - Respuesta 1: Dificultad para regular la respuesta emocional (disregulación)
+  - Respuesta 1: Disregulación emocional
   - ⚠️ El título comparte con la respuesta: emocion
 
 ### REAL_GEN_SLEEP_001_A
@@ -322,12 +322,11 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Ideas de autorreferencia con suspicacia
   - Respuesta 2: Biometría hemática, TSH/T4 y tamiz toxicológico
 
-### ⚠️ EDU_03_AFECTO
-- **Título:** Trastorno del Estado de Ánimo: Rasgos Melancólicos
+### EDU_03_AFECTO
+- **Título:** Depresión con insomnio terminal y pérdida de peso
 - **Dificultad:** media
   - Respuesta 1: Con rasgos melancólicos
   - Respuesta 2: Hipersomnia y aumento de apetito/peso
-  - ⚠️ El título comparte con la respuesta: rasgos, melancolicos
 
 ### EDU_04_ANSIEDAD
 - **Título:** Ansiedad: Diagnóstico Diferencial Orgánico
@@ -342,11 +341,11 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 2: Trastorno de Estrés Postraumático (TEPT)
 
 ### ⚠️ EDU_06_NEURO
-- **Título:** Neurodesarrollo: Autismo Nivel 1 en Adultos
+- **Título:** Adulto con literalidad y rutinas rígidas desde la infancia
 - **Dificultad:** media
   - Respuesta 1: Trastorno del Espectro Autista (Nivel 1)
   - Respuesta 2: Historia de déficits sociales y rigidez desde la infancia temprana
-  - ⚠️ El título comparte con la respuesta: nivel
+  - ⚠️ El título comparte con la respuesta: infancia
 
 ### EDU_07_TDAH
 - **Título:** Trastorno del Neurodesarrollo: Fenotipo Adulto
@@ -354,12 +353,11 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Inquietud subjetiva interna
   - Respuesta 2: Ausencia de episodios de euforia y curso crónico estable
 
-### ⚠️ EDU_08_IMPULSOS
-- **Título:** Control de Impulsos: Trastorno Explosivo Intermitente
+### EDU_08_IMPULSOS
+- **Título:** Estallidos de ira breves con remordimiento posterior
 - **Dificultad:** media
   - Respuesta 1: Trastorno Explosivo Intermitente
   - Respuesta 2: Plan de seguridad: identificar disparadores y retirar acceso a armas
-  - ⚠️ El título comparte con la respuesta: explosivo, intermitente
 
 ### ⚠️ EDU_09_TOC
 - **Título:** Ansiedad y Conductas Repetitivas: Función de la Compulsión
@@ -368,36 +366,34 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 2: Tiempo invertido (>1 hora/día) y presencia de daño físico
   - ⚠️ El título comparte con la respuesta: ansiedad
 
-### ⚠️ EDU_10_SUBST
-- **Título:** Urgencias: Delirium Tremens
+### EDU_10_SUBST
+- **Título:** Agitación con fiebre a las 48 h de suspender alcohol
 - **Dificultad:** media
   - Respuesta 1: Delirium Tremens
   - Respuesta 2: Benzodiacepinas a dosis respuesta
-  - ⚠️ El título comparte con la respuesta: delirium, tremens
 
 ### EDU_11_PSIC
 - **Título:** Psicosis: Fenomenología y Criterios
 - **Dificultad:** fácil
-  - Respuesta 1: Ideas delirantes de referencia y alucinaciones auditivas
+  - Respuesta 1: Delirios de referencia y alucinaciones
   - Respuesta 2: Espectro de la esquizofrenia y otros trastornos psicóticos
 
-### ⚠️ EDU_12_ORG
-- **Título:** Psiquiatría de Enlace: Delirium Infeccioso
+### EDU_12_ORG
+- **Título:** Anciano con agitación súbita y fiebre
 - **Dificultad:** media
   - Respuesta 1: Buscar y tratar foco infeccioso (prob. urinario)
   - Respuesta 2: Inicio agudo (horas) y fluctuación de la atención
-  - ⚠️ El título comparte con la respuesta: infeccioso
 
 ### EDU_16_URGENCIAS
 - **Título:** Urgencias: Toxicidad por Psicofármacos
 - **Dificultad:** media
   - Respuesta 1: Síndrome Serotoninérgico
-  - Respuesta 2: Clonus e hiperreflexia (neuromuscular hiperactivo)
+  - Respuesta 2: Clonus e hiperreflexia
 
 ### ⚠️ EDU_17_SEXUAL
 - **Título:** Sexualidad: Efectos Adversos de Antidepresivos
 - **Dificultad:** media
-  - Respuesta 1: Efecto adverso serotoninérgico (estimulación 5-HT2)
+  - Respuesta 1: Efecto adverso serotoninérgico
   - Respuesta 2: La ausencia de anhedonia y tristeza (eutimia)
   - ⚠️ El título comparte con la respuesta: efectos, adversos
 
@@ -417,13 +413,13 @@ Dificultades posibles: fácil, media, difícil.
 - **Título:** Alteraciones Psicomotoras: Diagnóstico y Manejo
 - **Dificultad:** media
   - Respuesta 1: Prueba de desafío con Lorazepam (Benzodiacepina)
-  - Respuesta 2: Empeoramiento y precipitación de Síndrome Neuroléptico Maligno
+  - Respuesta 2: Precipitación de Síndrome Neuroléptico Maligno
 
 ### ⚠️ EDU_21_ANSIEDAD_GAD
 - **Título:** Ansiedad y Preocupación (Trastorno de Ansiedad): Diferencial
 - **Dificultad:** media
   - Respuesta 1: Trastorno de Ansiedad Generalizada (TAG)
-  - Respuesta 2: Preocupación (worry) difícil de controlar y persistente
+  - Respuesta 2: Preocupación persistente difícil de controlar
   - ⚠️ El título comparte con la respuesta: ansiedad, preocupacion
 
 ### CLIN_001_PANICO
@@ -431,21 +427,20 @@ Dificultades posibles: fácil, media, difícil.
 - **Dificultad:** fácil
   - Respuesta 1: Inicio súbito y alcanza máxima intensidad en minutos
 
-### ⚠️ CLIN_002_FOBIA_SOCIAL
-- **Título:** Ansiedad y Fobias: Ansiedad de Actuación
+### CLIN_002_FOBIA_SOCIAL
+- **Título:** Miedo a exponer en clase y ser evaluado
 - **Dificultad:** fácil
   - Respuesta 1: Trastorno de ansiedad social (fobia social) de tipo actuación
-  - ⚠️ El título comparte con la respuesta: ansiedad, actuacion
 
 ### CLIN_003_ANOREXIA
 - **Título:** Trastorno de la Conducta Alimentaria Nerviosa: Criterios Diagnósticos
 - **Dificultad:** fácil
-  - Respuesta 1: Distorsión de la imagen corporal (alteración en la percepción del peso)
+  - Respuesta 1: Distorsión de la imagen corporal
 
 ### CLIN_004_BULIMIA
 - **Título:** Caso Clínico: Mujer de 22 años
 - **Dificultad:** fácil
-  - Respuesta 1: Peso corporal normal o superior al mínimo esperado
+  - Respuesta 1: Peso no significativamente bajo
 
 ### ⚠️ CLIN_005_TDM_ESPECIFICADOR
 - **Título:** Trastorno del Estado de Ánimo: Especificador Atípico
@@ -458,17 +453,15 @@ Dificultades posibles: fácil, media, difícil.
 - **Dificultad:** fácil
   - Respuesta 1: Trastorno de adaptación con estado de ánimo depresivo
 
-### ⚠️ CLIN_007_TOC_INSIGHT
-- **Título:** Ansiedad y Conductas Repetitivas: Niveles de Insight
+### CLIN_007_TOC_INSIGHT
+- **Título:** Niveles de reconocimiento de irracionalidad en TOC
 - **Dificultad:** media
   - Respuesta 1: Insight bueno o regular
-  - ⚠️ El título comparte con la respuesta: insight
 
-### ⚠️ CLIN_008_HIPOCONDRIA
-- **Título:** Trastorno de Ansiedad por Enfermedad (Hipocondría)
+### CLIN_008_HIPOCONDRIA
+- **Título:** Miedo persistente a tener cáncer pese a pruebas negativas
 - **Dificultad:** fácil
   - Respuesta 1: Trastorno de ansiedad por enfermedad (hipocondría)
-  - ⚠️ El título comparte con la respuesta: ansiedad, enfermedad, hipocondria
 
 ### CLIN_009_CONVERSION
 - **Título:** Caso Clínico: Mujer de 25 años
@@ -515,7 +508,7 @@ Dificultades posibles: fácil, media, difícil.
 ### ⚠️ CLIN_017_EFECTOS_ADVERSOS_ISRS
 - **Título:** Efectos Adversos de ISRS: Náuseas, Cefalea y Disfunción Sexual
 - **Dificultad:** fácil
-  - Respuesta 1: Informar que náuseas y cefalea son transitorias (1-2 semanas); la disfunción sexual puede persistir y manejarse específicamente; mantener dosis
+  - Respuesta 1: Náuseas/cefalea transitorias; disfunción sexual puede persistir
   - ⚠️ El título comparte con la respuesta: nauseas, cefalea, disfuncion, sexual
 
 ### CLIN_018_ANTIPSICOTICOS_METABOLICOS
@@ -640,13 +633,13 @@ Dificultades posibles: fácil, media, difícil.
   - ⚠️ El título comparte con la respuesta: psicotico, breve, estres
 
 ### ⚠️ REAL_GEN_GAD_001_A
-- **Título:** Trastorno de Ansiedad y Preocupación: Preocupación Excesiva
+- **Título:** Preocupación crónica y difusa por todo
 - **Dificultad:** fácil
   - Respuesta 1: Preocupación excesiva y difícil de controlar sobre múltiples eventos
-  - ⚠️ El título comparte con la respuesta: preocupacion, excesiva
+  - ⚠️ El título comparte con la respuesta: preocupacion
 
 ### REAL_GEN_PANIC_001_A
-- **Título:** Urgencias de Ansiedad: Crisis Inesperadas
+- **Título:** Crisis súbitas de miedo con pico en minutos
 - **Dificultad:** fácil
   - Respuesta 1: Trastorno de Pánico
 
@@ -688,7 +681,7 @@ Dificultades posibles: fácil, media, difícil.
 ### REAL_GEN_ASD_003_A
 - **Título:** Caso Clínico: Niño de 4 años
 - **Dificultad:** media
-  - Respuesta 1: Déficit en la comunicación social (evita el contacto visual, no responde a su nombre) y patrones de comportamiento restringidos y repetitivos (interés por el ventilador, alteración por cambios de ruta).
+  - Respuesta 1: Déficits sociales y conductas repetitivas
 
 ### REAL_GEN_ADHD_003_A
 - **Título:** Trastorno del Neurodesarrollo: Subtipos y Persistencia en Adultos
@@ -709,24 +702,23 @@ Dificultades posibles: fácil, media, difícil.
 ### NEW_001_BDD
 - **Título:** Espectro Obsesivo-Compulsivo: Trastorno Dismórfico Corporal
 - **Dificultad:** media
-  - Respuesta 1: La capacidad de reconocer, al menos en algún momento, que la preocupación por el defecto es excesiva (insight)
+  - Respuesta 1: Reconocer que la preocupación es excesiva (insight)
 
 ### ⚠️ NEW_002_LEWY
 - **Título:** Trastorno Deterioro Cognitivo: Demencia con Cuerpos de Lewy
 - **Dificultad:** media
-  - Respuesta 1: Demencia con cuerpos de Lewy; la extrema sensibilidad a los antipsicóticos D2 (parkinsonismo severo o síndrome neuroléptico maligno)
+  - Respuesta 1: Demencia con cuerpos de Lewy
   - ⚠️ El título comparte con la respuesta: demencia, cuerpos
 
 ### NEW_003_TOURETTE
 - **Título:** Neurodesarrollo: Trastorno de Tourette
 - **Dificultad:** fácil
-  - Respuesta 1: Tics motores y vocales presentes, aunque no necesariamente concurrentes, por más de 1 año sin remisión >3 meses
+  - Respuesta 1: Tics motores y vocales por >1 año
 
-### ⚠️ NEW_004_OPIOID_OVERDOSE
+### NEW_004_OPIOID_OVERDOSE
 - **Título:** Urgencias por Consumo de Sustancias: Sobredosis por Opioides
 - **Dificultad:** fácil
-  - Respuesta 1: Naloxona IV/IM; vigilar recurrencia de la depresión respiratoria por vida media más corta que muchos opioides (dosis repetidas o infusión)
-  - ⚠️ El título comparte con la respuesta: opioides
+  - Respuesta 1: Naloxona IV/IM con vigilancia por vida media corta
 
 ### ⚠️ NEW_005_SOMATIC_SYMPTOM
 - **Título:** Somatización: Trastorno de Síntomas Somáticos
@@ -743,12 +735,12 @@ Dificultades posibles: fácil, media, difícil.
 ### NEW_007_AGORAPHOBIA
 - **Título:** Ansiedad y Fobias: Agorafobia
 - **Dificultad:** fácil
-  - Respuesta 1: Miedo a situaciones de las que escapar sería difícil o donde no se recibiría ayuda si aparecen síntomas incapacitantes
+  - Respuesta 1: Miedo a situaciones sin escape o sin ayuda si aparecen síntomas incapacitantes
 
 ### ⚠️ NEW_008_SCHIZOAFFECTIVE
 - **Título:** Psicosis y Criterios Clínicos: Trastorno Esquizoafectivo
 - **Dificultad:** difícil
-  - Respuesta 1: Las 2 semanas de psicosis SÍNTOMAS afectivos (requisito DSM-5 para esquizoafectivo)
+  - Respuesta 1: Las 2 semanas de psicosis SIN síntomas afectivos (requisito DSM-5 para esquizoafectivo)
   - ⚠️ El título comparte con la respuesta: psicosis, esquizoafectivo
 
 <!-- sección: notas -->
