@@ -1,6 +1,6 @@
 # Propuesta de revisión para firma clínica — Revisión CACB
 
-**Revisor: CACB.** La columna `revisor` del CSV lo trae precargado; tras la revisión de los Bloques 1 a 3 hay **86 filas en «ok»**, **45 en «rechazar»** y **2 sin decisión**. Marcas: `[x]` ok, `[-]` rechazar, `[ ]` sin decisión.
+**Revisor: CACB.** La columna `revisor` del CSV lo trae precargado; tras la revisión de los Bloques 1 a 3 hay **87 filas en «ok»**, **46 en «rechazar»** y **0 sin decisión**. Marcas: `[x]` ok, `[-]` rechazar, `[ ]` sin decisión.
 
 **No se ha modificado `data/cases_v1.json`.** Cada cambio lleva una casilla para firmar, ajustar o rechazar. Versión en hoja de cálculo: `docs/propuestas_revision.csv`.
 
@@ -160,8 +160,8 @@ Otros ajustes: varios distractores «reforzados» de A ya existen en el caso (se
   - Firma clínica: rechazar (CACB)  Comentario: ____
 - [x] **NEW_007_AGORAPHOBIA · P1** · `tasks[0].expected_answer`
   - Actual: Miedo a situaciones de las que escapar sería difícil o donde no se recibiría ayuda si aparecen síntomas incapacitantes
-  - Propuesta: Miedo a lugares sin escape o ayuda
-  - ⚠ Ya existe «Miedo a la evaluación negativa…» como distractor. La versión corta pierde «2 o más situaciones»: confirmar que no importa.
+  - Propuesta: Miedo a situaciones sin escape o sin ayuda si aparecen síntomas incapacitantes
+  - ⚠ Ratio >1.3 tras el cambio (1.44). Texto ajustado por CACB (opción intermedia): conserva «situaciones» y los síntomas incapacitantes. Ya existe «Miedo a la evaluación negativa…» como distractor.
   - Firma clínica: ok (CACB)  Comentario: ____
 - [-] **NEW_007_AGORAPHOBIA · P1** · `tasks[0].distractors`
   - Actual: (elegir distractor a sustituir)
@@ -182,7 +182,7 @@ Otros ajustes: varios distractores «reforzados» de A ya existen en el caso (se
   - Actual: Dificultades en la respuesta sexual o el placer
   - Propuesta: Dificultad en la respuesta sexual o el placer
   - ⚠ Ratio >1.3 tras el cambio (1.61). Deseo hipoactivo es un subtipo, defendible como correcto para quien lea literal. Redactar el why-not explícito (ver abajo) y valorar «Disfunción eréctil» en su lugar.
-  - Firma clínica: rechazar (CACB)  Comentario: ____
+  - Firma clínica: rechazar (CACB)  Comentario: Rechazada: el cambio solo es cosmético («Dificultades»→«Dificultad») y no resuelve el ratio.
 - [-] **REAL_GEN_SEX_001_A · P1** · `tasks[0].distractors`
   - Actual: (elegir distractor a sustituir)
   - Propuesta: Deseo hipoactivo persistente
@@ -190,8 +190,8 @@ Otros ajustes: varios distractores «reforzados» de A ya existen en el caso (se
   - Firma clínica: rechazar (CACB)  Comentario: ____
 - [x] **NEW_003_TOURETTE · P1** · `tasks[0].expected_answer`
   - Actual: Tics motores y vocales presentes, aunque no necesariamente concurrentes, por más de 1 año sin remisión >3 meses
-  - Propuesta: Tics motores y vocales por >1 año, sin remisión >3 meses
-  - ⚠ ERROR CLÍNICO en la propuesta original («y/o»): Tourette exige tics motores Y al menos un tic vocal; con «y/o» el enunciado describiría también el trastorno de tics motores persistente. Aquí se corrigió a «y»; verificar «sin remisión >3 meses» frente al criterio DSM-5 (no más de 3 meses libres de tics consecutivos).
+  - Propuesta: Tics motores y vocales por >1 año
+  - ⚠ Texto ajustado por CACB: se quitó «sin remisión >3 meses» (cláusula del DSM-IV; el DSM-5-TR solo pide >1 año). Tourette exige tics motores Y vocales.
   - Firma clínica: ok (CACB)  Comentario: ____
 - [-] **NEW_003_TOURETTE · P1** · `tasks[0].distractors`
   - Actual: (elegir distractor a sustituir)
@@ -474,11 +474,11 @@ Otros ajustes: varios distractores «reforzados» de A ya existen en el caso (se
   - Propuesta: Síntomas psicóticos que duran entre 1 día y 1 mes
   - ⚠ El título regala el criterio de duración (la respuesta es «trastorno psicótico breve…»).
   - Firma clínica: rechazar (CACB)  Comentario: ____
-- [ ] **NEW_008_SCHIZOAFFECTIVE** · `display_title`
+- [-] **NEW_008_SCHIZOAFFECTIVE** · `display_title`
   - Actual: Psicosis y Criterios Clínicos: Trastorno Esquizoafectivo
   - Propuesta: (pendiente: el título propuesto contradice el criterio DSM-5; redactar uno nuevo)
   - ⚠ ERROR CLÍNICO: el criterio DSM-5 es ≥2 semanas de delirios o alucinaciones SIN episodio afectivo mayor, no «solapamiento». El título propuesto describe lo contrario. Además, la respuesta en el JSON dice «Las 2 semanas de psicosis SÍNTOMAS afectivos»: falta «sin» (erratas en los datos que hay que corregir).
-  - Firma clínica: ____  Comentario: Sin decisión: título aún por redactar. La errata de la respuesta sí está firmada.
+  - Firma clínica: rechazar (CACB)  Comentario: Título por redactar en una ronda futura. La errata de la respuesta sí está firmada.
 - [x] **CLIN_007_TOC_INSIGHT** · `display_title`
   - Actual: Ansiedad y Conductas Repetitivas: Niveles de Insight
   - Propuesta: Niveles de reconocimiento de irracionalidad en TOC
@@ -538,10 +538,10 @@ Otros ajustes: varios distractores «reforzados» de A ya existen en el caso (se
 
 ## D. rationale propio de la pregunta 2
 
-- [ ] **EDU_01_HIST · P2** · `tasks[1].rationale`
+- [x] **EDU_01_HIST · P2** · `tasks[1].rationale`
   - Actual: (reutiliza rationale P1)
   - Propuesta: El estudio inicial del primer episodio psicótico busca descartar causas médicas tratables y prevalentes (tiroides, anemia, tóxicos). La biometría, TSH/T4 y tamiz toxicológico cubren las más reversibles. La neuroimagen funcional, la punción lumbar y el EEG de rutina no están indicados sin focalidad ni fiebre.
-  - Firma clínica: ____  Comentario: Sin decisión registrada en el Bloque 2.
+  - Firma clínica: ok (CACB)  Comentario: Firmado en el ajuste final (faltaba en el Bloque 2).
 - [x] **EDU_03_AFECTO · P2** · `tasks[1].rationale`
   - Actual: (reutiliza rationale P1)
   - Propuesta: El especificador atípico exige síntomas vegetativos inversos: hipersomnia y aumento de apetito/peso, junto con reactividad del ánimo y parálisis plúmbea. El despertar precoz, la variación diurna matutina y la anhedonia absoluta son rasgos melancólicos, no atípicos.
