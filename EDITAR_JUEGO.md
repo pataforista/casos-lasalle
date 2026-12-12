@@ -252,7 +252,7 @@ Dificultades posibles: fácil, media, difícil.
 ### REAL_GEN_ADHD_001_A
 - **Título:** Trastorno del Neurodesarrollo: Fenotipo y Evolución
 - **Dificultad:** fácil
-  - Respuesta 1: Dificultad para sostener la atención en tareas largas
+  - Respuesta 1: Dificultad para sostener la atención en tareas o actividades
 
 ### REAL_GEN_ADHD_002_A
 - **Título:** Trastorno del Neurodesarrollo: Diagnóstico y Circuitos

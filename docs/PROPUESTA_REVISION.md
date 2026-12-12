@@ -1027,3 +1027,22 @@ Objetivo: que la correcta deje de ser sistemáticamente la más larga (51% tras 
   - [=] «Tics presentes solo durante episodios de estrés agudo» → «Tics solo durante episodios de estrés agudo»
   - [=] «Tics vocales únicamente, de inicio en la adultez» → «Tics vocales únicamente, de inicio adulto»
   - [C] correcta «Tics motores y vocales por >1 año» → «Tics motores y vocales por más de un año»
+
+---
+
+## Cierre de pendientes · Sección I (5 filas, aplicadas)
+
+Decididas por delegación de CACB según la evidencia de Consensus y el DSM-5 (Guía de consulta, 2014).
+
+| Caso | Cambio | Evidencia |
+|---|---|---|
+| REAL_GEN_ADHD_001_A | «…atención **en tareas largas**» → «…en tareas o actividades» | DSM-5, criterio A1b: «tareas o actividades recreativas». «Largas» no figura. |
+| HOSP_017 (instrucción, rationale, take_home) | «¿Qué fármaco NO debe administrarse?» → «debe evitarse en el manejo inicial»; se matiza el mecanismo; «¡Prohibido!» → «evitar el propranolol y otros no selectivos en fase aguda» | Lange 1990, ensayo: el propranolol intracoronario potencia la vasoconstricción inducida por cocaína (doi:10.7326/0003-4819-112-12-897). Lo 2018, metaanálisis de 5 estudios observacionales (1447 pacientes): sin diferencias en infarto ni mortalidad con beta-bloqueadores (doi:10.1016/j.amjmed.2018.11.041). Page 2007: ninguna guía los recomienda como primera línea (doi:10.1345/aph.1h643). La respuesta correcta se mantiene; se retira el absoluto. |
+| EDU_18_TCA P2 (rationale) | «realimentación rápida… puede precipitar» → «sin monitoreo de electrolitos… sobre todo en la 1.ª semana y con IMC mediano <70%» | El riesgo se asocia más al grado de desnutrición que a la velocidad calórica (Proulx-Cabana 2022, doi:10.3390/nu14010229; SAHM 2022, doi:10.1016/j.jadohealth.2022.06.025). Cardíacas en la primera semana (Kohn 1998, doi:10.1016/s1054-139x(97)00163-8). |
+
+**Sin cambio, verificado:**
+- **HOSP_003 «Depresión posparto mayor»:** el DSM-5 la codifica como episodio depresivo mayor con inicio perinatal (Uher 2013, doi:10.1002/da.22217); la viñeta (inicio al mes, deterioro) lo cumple.
+- **ADHD_002 «y autorregulación»:** redundante pero correcto.
+- **EDU_20 (catatonia):** ya suavizado en la ronda anterior.
+
+**Estado de pendientes:** cerrados. Quedan las 48 filas rechazadas por el firmante, que no se aplican.

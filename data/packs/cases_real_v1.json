@@ -330,7 +330,7 @@
         "task_id": "T_ADHD_001_A_1",
         "type": "mcq_single_best",
         "instruction": "Identifique el descriptor fenomenológico asociado a la dimensión de inatención.",
-        "expected_answer": "Dificultad para sostener la atención en tareas largas",
+        "expected_answer": "Dificultad para sostener la atención en tareas o actividades",
         "distractors": [
           "Dificultad para esperar su turno en situaciones sociales",
           "Habla excesiva e inquietud motora constante",
@@ -2312,7 +2312,7 @@
           "Desarrollo de diabetes mellitus tipo 2 por resistencia a la insulina",
           "Hipotiroidismo secundario a la ganancia de peso"
         ],
-        "rationale": "La realimentación rápida en anorexia grave puede precipitar el síndrome de realimentación (hipofosfatemia, falla cardíaca), potencialmente letal. La ganancia de peso, la diabetes tipo 2 y el hipotiroidismo no son riesgos agudos de la realimentación."
+        "rationale": "En anorexia grave, la realimentación sin monitoreo de electrolitos puede precipitar el síndrome de realimentación (hipofosfatemia, falla cardíaca), sobre todo en la primera semana y con IMC mediano <70%. La ganancia de peso, la diabetes tipo 2 y el hipotiroidismo no son riesgos agudos de la realimentación."
       }
     ],
     "explanation": {
@@ -4816,7 +4816,7 @@
       {
         "task_id": "T_HOSP_017_1",
         "type": "mcq_single_best",
-        "instruction": "Paciente con midriasis, dolor torácico y TA 180/110 tras consumo de cocaína. ¿Qué fármaco NO debe administrarse inicialmente?",
+        "instruction": "Paciente con midriasis, dolor torácico y TA 180/110 tras consumo de cocaína. ¿Qué fármaco debe evitarse en el manejo inicial?",
         "expected_answer": "Propranolol (Beta-bloqueador)",
         "distractors": [
           "Diazepam (Benzodiacepina)",
@@ -4826,7 +4826,7 @@
       }
     ],
     "explanation": {
-      "rationale": "El bloqueo beta deja los receptores alfa libres para recibir toda la carga simpatomimética, causando vasoconstricción coronaria y sistémica masiva.",
+      "rationale": "El propranolol (beta-bloqueador no selectivo) puede dejar los receptores alfa sin oposición y potenciar la vasoconstricción coronaria inducida por cocaína (ensayo con propranolol intracoronario). Los datos observacionales con otros beta-bloqueadores son menos concluyentes, por eso se evitan como tratamiento inicial.",
       "evidence_chunks": [
         "CH_HOSP_017"
       ],
@@ -4844,7 +4844,7 @@
           "reason": "La aspirina SÍ tiene indicación ante sospecha de síndrome coronario agudo por cocaína (riesgo trombótico asociado). La pregunta pregunta qué NO debe darse; la aspirina NO está contraindicada en este contexto."
         }
       ],
-      "take_home": "Cocaína = ¡Prohibido Beta-bloqueadores!"
+      "take_home": "Cocaína y dolor torácico: primero benzodiacepinas; evitar el propranolol y otros beta-bloqueadores no selectivos en la fase aguda."
     },
     "rdoc": [
       "Arousal/Regulatory Systems"
