@@ -817,9 +817,9 @@ Objetivo: que la correcta deje de ser sistemáticamente la más larga (51% tras 
   - [=] «Contención física inmediata» → «Contención física inmediata de todo paciente agitado»
   - [=] «Psicoterapia intensiva» → «Psicoterapia intensiva centrada en el insight»
 - **REAL_GEN_BIP_001_A · P1**
-  - [≠] «Déficit de atención» → «Tristeza y anhedonia persistentes»
-  - [≠] «Tics motores» → «Ansiedad anticipatoria constante»
-  - [≠] «Ecolalia» → «Apatía con aplanamiento afectivo»
+  - [≠] «Déficit de atención» → «Ánimo deprimido y enlentecido»
+  - [≠] «Tics motores» → «Eutimia con irritabilidad leve»
+  - [≠] «Ecolalia» → «Euforia breve sin deterioro»
 - **REAL_GEN_ASD_002_A · P1**
   - [=] «Alucinaciones auditivas complejas» → «Alucinaciones auditivas complejas de comentario»
   - [=] «Delirios de control» → «Delirios de control e influencia externa»
