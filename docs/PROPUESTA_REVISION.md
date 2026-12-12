@@ -1,6 +1,6 @@
 # Propuesta de revisión para firma clínica — Revisión CACB
 
-**Revisor: CACB.** La columna `revisor` del CSV lo trae precargado; las casillas de decisión están vacías: ninguna fila está aprobada.
+**Revisor: CACB.** La columna `revisor` del CSV lo trae precargado; las casillas de decisión están vacías salvo las 41 filas de la sección B (why-not), que CACB dejó en «ok» tras revisarlas con evidencia clínica; el resto sigue sin firmar.
 
 **No se ha modificado `data/cases_v1.json`.** Cada cambio lleva una casilla para firmar, ajustar o rechazar. Versión en hoja de cálculo: `docs/propuestas_revision.csv`.
 
@@ -248,171 +248,171 @@ Otros ajustes: varios distractores «reforzados» de A ya existen en el caso (se
 
 ## B. Why-not faltantes (41 distractores, 16 preguntas)
 
-- [ ] **EDU_01_HIST · P2** · `explanation.why_not` · opción «Electroencefalograma (EEG) de rutina»
+- [x] **EDU_01_HIST · P2** · `explanation.why_not` · opción «Electroencefalograma (EEG) de rutina»
   - Actual: (sin explicación)
-  - Propuesta: Descartaría epilepsia o encefalitis, pero sin focalidad, fiebre ni crisis no está indicado como estudio inicial; su rendimiento en un primer episodio psicótico sin focalidad es bajo.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_03_AFECTO · P2** · `explanation.why_not` · opción «Despertar precoz»
+  - Propuesta: Es un estudio accesible que puede detectar actividad epileptiforme tratable; si no está disponible, no es problemático. Pero no es la prioridad inicial: las causas metabólicas y tóxicas son más prevalentes y reversibles, y se estudian primero con biometría, TSH/T4 y tamiz.
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_03_AFECTO · P2** · `explanation.why_not` · opción «Despertar precoz»
   - Actual: (sin explicación)
   - Propuesta: Es un rasgo melancólico, no atípico; en el atípico se espera hipersomnia, no insomnio terminal.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_03_AFECTO · P2** · `explanation.why_not` · opción «Variación diurna matutina»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_03_AFECTO · P2** · `explanation.why_not` · opción «Variación diurna matutina»
   - Actual: (sin explicación)
   - Propuesta: Típica de la melancolía; el atípico se asocia a reactividad del ánimo, no a empeoramiento matutino.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_03_AFECTO · P2** · `explanation.why_not` · opción «Anhedonia absoluta»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_03_AFECTO · P2** · `explanation.why_not` · opción «Anhedonia absoluta»
   - Actual: (sin explicación)
   - Propuesta: Es un rasgo de la melancolía (anhedonia pervasiva); no caracteriza al especificador atípico, que conserva reactividad del ánimo.
   - ⚠ Se retocó la redacción original («criterio cardinal compartido») porque la anhedonia es rasgo de la melancolía, no cardinal compartido.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_04_ANSIEDAD · P2** · `explanation.why_not` · opción «Resonancia magnética»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_04_ANSIEDAD · P2** · `explanation.why_not` · opción «Resonancia magnética»
   - Actual: (sin explicación)
-  - Propuesta: Descartaría causas estructurales, pero la sospecha es tirotóxica (bocio, exoftalmos, fiebre); la RM no evalúa función tiroidea.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_04_ANSIEDAD · P2** · `explanation.why_not` · opción «Electroencefalograma»
+  - Propuesta: La RM no evalúa la función tiroidea ni descarta hipertiroidismo. Ante la sospecha tirotóxica (bocio, exoftalmos, fiebre), el estudio es el perfil tiroideo en sangre (TSH, T4 libre).
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_04_ANSIEDAD · P2** · `explanation.why_not` · opción «Electroencefalograma»
   - Actual: (sin explicación)
-  - Propuesta: Útil si hubiera crisis comiciales; en un cuadro con signos tiroideos no es la primera prueba.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_05_TEPT · P2** · `explanation.why_not` · opción «Fobia específica»
+  - Propuesta: El EEG no informa sobre la función tiroidea. La sospecha clínica se confirma con TSH y T4 libre; el EEG solo estaría indicado si hubiera crisis comiciales.
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_05_TEPT · P2** · `explanation.why_not` · opción «Fobia específica»
   - Actual: (sin explicación)
-  - Propuesta: Implica miedo focalizado a un objeto o situación concreta, no un cuadro postraumático con intrusión, evitación e hiperalerta.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_06_NEURO · P2** · `explanation.why_not` · opción «Conflicto laboral reciente»
+  - Propuesta: Puede aparecer después de una experiencia traumática, pero se limita a un estímulo específico y no cumple los criterios de TEPT (intrusión, evitación, hiperalerta).
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_06_NEURO · P2** · `explanation.why_not` · opción «Conflicto laboral reciente»
   - Actual: (sin explicación)
   - Propuesta: Puede precipitar una descompensación, pero no establece el origen del neurodesarrollo ni la presencia de los déficits desde la infancia.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_06_NEURO · P2** · `explanation.why_not` · opción «Respuesta a ISRS»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_06_NEURO · P2** · `explanation.why_not` · opción «Respuesta a ISRS»
   - Actual: (sin explicación)
   - Propuesta: Los ISRS pueden mejorar síntomas asociados, pero la respuesta farmacológica no es criterio diagnóstico.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_06_NEURO · P2** · `explanation.why_not` · opción «Puntaje alto en escala de tamizaje aislada»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_06_NEURO · P2** · `explanation.why_not` · opción «Puntaje alto en escala de tamizaje aislada»
   - Actual: (sin explicación)
   - Propuesta: Un tamizaje positivo no es diagnóstico; requiere confirmación con la historia del desarrollo.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_07_TDAH · P2** · `explanation.why_not` · opción «Quejas de memoria»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_07_TDAH · P2** · `explanation.why_not` · opción «Quejas de memoria»
   - Actual: (sin explicación)
-  - Propuesta: Son inespecíficas y frecuentes en depresión, ansiedad y TDAH; no distinguen de bipolaridad.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_07_TDAH · P2** · `explanation.why_not` · opción «Inquietud motora»
+  - Propuesta: Las quejas de memoria son inespecíficas; conviene diferenciar si el fallo es atencional o de almacenamiento. Por sí solas no sugieren trastorno bipolar.
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_07_TDAH · P2** · `explanation.why_not` · opción «Inquietud motora»
   - Actual: (sin explicación)
-  - Propuesta: Está presente en TDAH y en manía; tampoco discrimina por sí sola.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_08_IMPULSOS · P2** · `explanation.why_not` · opción «Ignorar el riesgo por la presencia de culpa»
+  - Propuesta: La inquietud motora aparece en manía y en TDAH. Su valor discriminativo depende del contexto (episódico vs crónico) y de la duración: el TDAH es crónico.
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_08_IMPULSOS · P2** · `explanation.why_not` · opción «Ignorar el riesgo por la presencia de culpa»
   - Actual: (sin explicación)
-  - Propuesta: La culpa posterior no elimina el riesgo de una nueva agresión; la seguridad no depende de la emoción posterior.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_08_IMPULSOS · P2** · `explanation.why_not` · opción «Sedación forzada preventiva»
+  - Propuesta: La culpa sugiere emociones prosociales preservadas (a diferencia del perfil psicopático), pero no elimina el riesgo de una nueva agresión; la seguridad no depende de la emoción posterior.
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_08_IMPULSOS · P2** · `explanation.why_not` · opción «Sedación forzada preventiva»
   - Actual: (sin explicación)
-  - Propuesta: No hay indicación de sedación fuera de la crisis; genera efectos adversos y no previene el episodio.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_08_IMPULSOS · P2** · `explanation.why_not` · opción «Confrontación directa durante la crisis»
+  - Propuesta: La sedación solo se justifica en agitación severa con riesgo; fuera de la crisis no previene el episodio y añade efectos adversos.
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_08_IMPULSOS · P2** · `explanation.why_not` · opción «Confrontación directa durante la crisis»
   - Actual: (sin explicación)
   - Propuesta: Aumenta la activación y el riesgo de agresión; el manejo recomendado es la desescalada.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_09_TOC · P2** · `explanation.why_not` · opción «El contenido de contaminación (es común)»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_09_TOC · P2** · `explanation.why_not` · opción «El contenido de contaminación (es común)»
   - Actual: (sin explicación)
   - Propuesta: La temática es frecuente y no marca gravedad; la gravedad depende del tiempo invertido y del daño funcional o físico.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_09_TOC · P2** · `explanation.why_not` · opción «La presencia de insight»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_09_TOC · P2** · `explanation.why_not` · opción «La presencia de insight»
   - Actual: (sin explicación)
   - Propuesta: El insight conservado es la norma en el TOC, no un indicador de gravedad.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_09_TOC · P2** · `explanation.why_not` · opción «El lavado post-comida»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_09_TOC · P2** · `explanation.why_not` · opción «El lavado post-comida»
   - Actual: (sin explicación)
   - Propuesta: Es una variante contextual, no un marcador de gravedad.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_10_SUBST · P2** · `explanation.why_not` · opción «Antipsicóticos en monoterapia»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_10_SUBST · P2** · `explanation.why_not` · opción «Antipsicóticos en monoterapia»
   - Actual: (sin explicación)
   - Propuesta: No previenen convulsiones ni corrigen la hiperactividad autonómica; además reducen el umbral convulsivo.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_10_SUBST · P2** · `explanation.why_not` · opción «Antidepresivos»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_10_SUBST · P2** · `explanation.why_not` · opción «Antidepresivos»
   - Actual: (sin explicación)
   - Propuesta: No tienen indicación en el delirium tremens; pueden empeorar la agitación y el umbral convulsivo.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_10_SUBST · P2** · `explanation.why_not` · opción «Betabloqueadores aislados»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_10_SUBST · P2** · `explanation.why_not` · opción «Betabloqueadores aislados»
   - Actual: (sin explicación)
   - Propuesta: Controlan la frecuencia cardíaca pero enmascaran la gravedad y no previenen convulsiones ni delirium.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_12_ORG · P2** · `explanation.why_not` · opción «La edad del paciente»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_12_ORG · P2** · `explanation.why_not` · opción «La edad del paciente»
   - Actual: (sin explicación)
   - Propuesta: Es un factor de riesgo, no un criterio diferencial entre delirium y progresión de demencia.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_12_ORG · P2** · `explanation.why_not` · opción «La presencia de desorientación»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_12_ORG · P2** · `explanation.why_not` · opción «La presencia de desorientación»
   - Actual: (sin explicación)
   - Propuesta: Compartida por ambas condiciones; no distingue la causa aguda.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_12_ORG · P2** · `explanation.why_not` · opción «El antecedente de Alzheimer»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_12_ORG · P2** · `explanation.why_not` · opción «El antecedente de Alzheimer»
   - Actual: (sin explicación)
   - Propuesta: Es el sustrato de fondo; el cambio agudo es lo que define el delirium.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_16_URGENCIAS · P2** · `explanation.why_not` · opción «Rigidez en tubo de plomo»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_16_URGENCIAS · P2** · `explanation.why_not` · opción «Rigidez en tubo de plomo»
   - Actual: (sin explicación)
   - Propuesta: Es típica del SNM (cuadro hipoactivo), no del síndrome serotoninérgico.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_16_URGENCIAS · P2** · `explanation.why_not` · opción «Bradicinesia marcada»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_16_URGENCIAS · P2** · `explanation.why_not` · opción «Bradicinesia marcada»
   - Actual: (sin explicación)
   - Propuesta: Sugiere SNM o parkinsonismo, no toxicidad serotoninérgica.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_16_URGENCIAS · P2** · `explanation.why_not` · opción «Hiporreflexia»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_16_URGENCIAS · P2** · `explanation.why_not` · opción «Hiporreflexia»
   - Actual: (sin explicación)
   - Propuesta: Apunta a SNM; el síndrome serotoninérgico cursa con hiperreflexia.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_17_SEXUAL · P2** · `explanation.why_not` · opción «La presencia de anorgasmia»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_17_SEXUAL · P2** · `explanation.why_not` · opción «La presencia de anorgasmia»
   - Actual: (sin explicación)
   - Propuesta: Es el síntoma a explicar, no el dato que descarta la recaída depresiva.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_17_SEXUAL · P2** · `explanation.why_not` · opción «El uso de sertralina»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_17_SEXUAL · P2** · `explanation.why_not` · opción «El uso de sertralina»
   - Actual: (sin explicación)
   - Propuesta: Es el contexto farmacológico, no el dato que diferencia causa farmacológica de recaída.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_17_SEXUAL · P2** · `explanation.why_not` · opción «La duración del tratamiento»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_17_SEXUAL · P2** · `explanation.why_not` · opción «La duración del tratamiento»
   - Actual: (sin explicación)
   - Propuesta: No distingue entre efecto adverso y recaída; ambas pueden aparecer en cualquier momento.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_18_TCA · P2** · `explanation.why_not` · opción «Ganancia de peso excesiva inmediata»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_18_TCA · P2** · `explanation.why_not` · opción «Ganancia de peso excesiva inmediata»
   - Actual: (sin explicación)
-  - Propuesta: La realimentación produce cambios graduales; la ganancia rápida no es el riesgo agudo principal.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_18_TCA · P2** · `explanation.why_not` · opción «Desarrollo de diabetes tipo 2»
+  - Propuesta: La realimentación produce cambios graduales; la ganancia rápida no es el riesgo agudo principal. El riesgo es la hipofosfatemia y la falla cardíaca.
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_18_TCA · P2** · `explanation.why_not` · opción «Desarrollo de diabetes tipo 2»
   - Actual: (sin explicación)
   - Propuesta: Es un riesgo metabólico a largo plazo, no de la realimentación aguda.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_18_TCA · P2** · `explanation.why_not` · opción «Hipotiroidismo»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_18_TCA · P2** · `explanation.why_not` · opción «Hipotiroidismo»
   - Actual: (sin explicación)
   - Propuesta: Puede aparecer en desnutrición crónica, pero no es el riesgo inmediato de la realimentación.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_19_PERS · P2** · `explanation.why_not` · opción «Hospitalización involuntaria inmediata»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_19_PERS · P2** · `explanation.why_not` · opción «Hospitalización involuntaria inmediata»
   - Actual: (sin explicación)
-  - Propuesta: No es la primera medida; se reserva para riesgo grave e inminente tras evaluación.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_19_PERS · P2** · `explanation.why_not` · opción «Prescribir benzodiacepinas sin límite»
+  - Propuesta: No es la primera medida; se reserva para riesgo grave e inminente tras evaluación (ideación suicida con riesgo inminente, agitación intensa o psicosis transitoria).
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_19_PERS · P2** · `explanation.why_not` · opción «Prescribir benzodiacepinas sin límite»
   - Actual: (sin explicación)
-  - Propuesta: Riesgo de dependencia y de desinhibición; no es tratamiento de primera línea del TLP.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_20_TALLER · P2** · `explanation.why_not` · opción «Sedación excesiva solamente»
+  - Propuesta: Las benzodiacepinas están generalmente contraindicadas en el TLP: riesgo de dependencia, desinhibición conductual y sobredosis. No son tratamiento de primera línea.
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_20_TALLER · P2** · `explanation.why_not` · opción «Sedación excesiva solamente»
   - Actual: (sin explicación)
-  - Propuesta: Es un efecto adverso posible, pero el riesgo grave es la precipitación de SNM.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_20_TALLER · P2** · `explanation.why_not` · opción «Mejoría inmediata del cuadro»
+  - Propuesta: Es un efecto adverso posible, pero el riesgo grave es la precipitación de SNM o catatonia maligna.
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_20_TALLER · P2** · `explanation.why_not` · opción «Mejoría inmediata del cuadro»
   - Actual: (sin explicación)
-  - Propuesta: No ocurre en catatonia; los antipsicóticos la empeoran.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_20_TALLER · P2** · `explanation.why_not` · opción «Aumento de peso»
+  - Propuesta: No ocurre en catatonia; los antipsicóticos la empeoran o precipitan SNM.
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_20_TALLER · P2** · `explanation.why_not` · opción «Aumento de peso»
   - Actual: (sin explicación)
   - Propuesta: Es un efecto adverso crónico, irrelevante en el contexto agudo.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_21_ANSIEDAD_GAD · P2** · `explanation.why_not` · opción «Miedo a morir inminente»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_21_ANSIEDAD_GAD · P2** · `explanation.why_not` · opción «Miedo a morir inminente»
   - Actual: (sin explicación)
   - Propuesta: Es un síntoma del pánico, no del TAG.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_21_ANSIEDAD_GAD · P2** · `explanation.why_not` · opción «Compulsiones»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_21_ANSIEDAD_GAD · P2** · `explanation.why_not` · opción «Compulsiones»
   - Actual: (sin explicación)
   - Propuesta: Son del TOC; en el TAG la respuesta es preocupación, no rituales.
-  - Firma clínica: ____  Comentario: ____
-- [ ] **EDU_21_ANSIEDAD_GAD · P2** · `explanation.why_not` · opción «Evitación social»
+  - Firma clínica: ok (CACB)  Comentario: ____
+- [x] **EDU_21_ANSIEDAD_GAD · P2** · `explanation.why_not` · opción «Evitación social»
   - Actual: (sin explicación)
   - Propuesta: Sugiere fobia social o agorafobia, no TAG primario.
-  - Firma clínica: ____  Comentario: ____
+  - Firma clínica: ok (CACB)  Comentario: ____
 
 ---
 
