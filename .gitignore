@@ -10,3 +10,6 @@ data/cases_v1_enhanced.json
 node_modules/
 __pycache__/
 *.pyc
+
+# Reportes y copias de seguridad de tools/apply_revision.js
+reports/
