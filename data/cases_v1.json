@@ -27,9 +27,9 @@
         "instruction": "Identifique el descriptor fenomenológico más relevante asociado a los síntomas positivos de la esquizofrenia.",
         "expected_answer": "Delirios, alucinaciones y/o habla desorganizada",
         "distractors": [
-          "Insomnio de conciliación",
-          "Crisis de pánico",
-          "Compulsiones de limpieza"
+          "Aplanamiento afectivo, alogia y abulia",
+          "Deterioro de la memoria y de la atención sostenida",
+          "Ánimo expansivo con menor necesidad de dormir"
         ]
       }
     ],
@@ -40,16 +40,16 @@
       ],
       "why_not": [
         {
-          "option": "Insomnio de conciliación",
-          "reason": "Es un síntoma inespecífico presente en ansiedad, depresión y múltiples condiciones médicas, no definitorio de psicosis."
+          "option": "Aplanamiento afectivo, alogia y abulia",
+          "reason": "Son síntomas negativos, no positivos."
         },
         {
-          "option": "Crisis de pánico",
-          "reason": "Corresponde a trastornos de ansiedad; aunque puede haber ansiedad en psicosis, no es el rasgo nuclear."
+          "option": "Deterioro de la memoria y de la atención sostenida",
+          "reason": "Es un déficit cognitivo, no un síntoma positivo."
         },
         {
-          "option": "Compulsiones de limpieza",
-          "reason": "Son características del Trastorno Obsesivo-Compulsivo (TOC), no de la desorganización conductual psicótica."
+          "option": "Ánimo expansivo con menor necesidad de dormir",
+          "reason": "Sugiere un episodio maníaco, no los síntomas positivos de la esquizofrenia."
         }
       ],
       "take_home": "El diagnóstico requiere la presencia de distorsión de la realidad (síntomas positivos) y persistencia temporal (>6 meses)."
@@ -270,9 +270,9 @@
         "instruction": "Identifique uno de los dos síntomas cardinales obligatorios del criterio A para el diagnóstico.",
         "expected_answer": "Estado de ánimo deprimido o anhedonia",
         "distractors": [
-          "Déficit de atención",
-          "Tics motores",
-          "Ecolalia"
+          "Insomnio o hipersomnia casi todos los días",
+          "Pérdida de peso o disminución del apetito",
+          "Fatiga o pérdida de energía casi diarias"
         ]
       }
     ],
@@ -283,16 +283,16 @@
       ],
       "why_not": [
         {
-          "option": "Déficit de atención",
-          "reason": "La dificultad para concentrarse es frecuente en el TDM (criterio A9 del DSM-5), pero no es obligatoria ni definitoria por sí misma."
+          "option": "Insomnio o hipersomnia casi todos los días",
+          "reason": "Es un síntoma frecuente del episodio, pero no uno de los dos cardinales."
         },
         {
-          "option": "Tics motores",
-          "reason": "Sugieren Trastorno de Tourette o efectos extrapiramidales, no depresión."
+          "option": "Pérdida de peso o disminución del apetito",
+          "reason": "Es un síntoma acompañante, no uno de los dos cardinales."
         },
         {
-          "option": "Ecolalia",
-          "reason": "Es un síntoma de desorganización del lenguaje asociado a psicosis o autismo."
+          "option": "Fatiga o pérdida de energía casi diarias",
+          "reason": "Es un síntoma acompañante, no uno de los dos cardinales."
         }
       ],
       "take_home": "Regla de oro: 5 síntomas por 2 semanas, y uno DEBE ser tristeza o anhedonia."
@@ -332,9 +332,9 @@
         "instruction": "Identifique el descriptor fenomenológico asociado a la dimensión de inatención.",
         "expected_answer": "Dificultad para sostener la atención",
         "distractors": [
-          "Alucinaciones auditivas",
-          "Delirio persecutorio",
-          "Anhedonia"
+          "Dificultad para esperar su turno en situaciones sociales",
+          "Habla excesiva e inquietud motora constante",
+          "Interrumpir o entrometerse en actividades ajenas"
         ]
       }
     ],
@@ -345,16 +345,16 @@
       ],
       "why_not": [
         {
-          "option": "Alucinaciones auditivas",
-          "reason": "Son alteraciones sensoperceptivas (Psicosis), no atencionales."
+          "option": "Dificultad para esperar su turno en situaciones sociales",
+          "reason": "Corresponde a impulsividad, no a inatención."
         },
         {
-          "option": "Delirio persecutorio",
-          "reason": "Es una alteración del contenido del pensamiento (Psicosis)."
+          "option": "Habla excesiva e inquietud motora constante",
+          "reason": "Corresponde a hiperactividad, no a inatención."
         },
         {
-          "option": "Anhedonia",
-          "reason": "Es la incapacidad de disfrutar (Depresión/Esquizofrenia)."
+          "option": "Interrumpir o entrometerse en actividades ajenas",
+          "reason": "Corresponde a impulsividad, no a inatención."
         }
       ],
       "take_home": "En adultos, la hiperactividad se internaliza (inquietud), pero la inatención suele manifestarse como desorganización y falta de persistencia."
@@ -393,9 +393,9 @@
         "instruction": "¿Qué consecuencia clínica se deriva directamente de la desregulación de los circuitos frontoestriatales mencionados?",
         "expected_answer": "Déficits en funciones ejecutivas",
         "distractors": [
-          "Hipervigilancia autonómica",
-          "Fatiga crónica",
-          "Logorrea"
+          "Deterioro grave de la memoria episódica",
+          "Pérdida progresiva de la capacidad de lenguaje",
+          "Dificultad primaria para reconocer objetos con la vista"
         ]
       }
     ],
@@ -406,16 +406,16 @@
       ],
       "why_not": [
         {
-          "option": "Hipervigilancia autonómica",
-          "reason": "Asociada a ansiedad y circuitos de la amígdala/locus coeruleus."
+          "option": "Deterioro grave de la memoria episódica",
+          "reason": "No es la consecuencia directa de la desregulación frontoestriatal."
         },
         {
-          "option": "Fatiga crónica",
-          "reason": "Síntoma inespecífico de depresión o condiciones médicas."
+          "option": "Pérdida progresiva de la capacidad de lenguaje",
+          "reason": "Sugiere afasia o un proceso neurodegenerativo, no esta desregulación."
         },
         {
-          "option": "Logorrea",
-          "reason": "Síntoma de manía (aceleración del pensamiento)."
+          "option": "Dificultad primaria para reconocer objetos con la vista",
+          "reason": "Es una agnosia visual, de otras redes cerebrales."
         }
       ],
       "take_home": "El TDAH es un trastorno de las funciones ejecutivas. El diagnóstico es estrictamente clínico y requiere afectación transversal (varios contextos)."
@@ -454,9 +454,9 @@
         "instruction": "Identifique el descriptor fenomenológico cardinal que distingue al delirium de la demencia.",
         "expected_answer": "Inicio agudo y fluctuación del nivel de conciencia",
         "distractors": [
-          "Hipervigilancia aislada",
-          "Fatiga crónica",
-          "Deterioro de memoria a largo plazo"
+          "Inicio insidioso con deterioro progresivo de la memoria",
+          "Curso crónico estable con nivel de conciencia conservado",
+          "Alucinaciones auditivas con orientación plenamente conservada"
         ]
       }
     ],
@@ -467,16 +467,16 @@
       ],
       "why_not": [
         {
-          "option": "Hipervigilancia aislada",
-          "reason": "Puede verse en delirium hiperactivo, pero no es el rasgo definitorio universal (existe el hipoactivo)."
+          "option": "Inicio insidioso con deterioro progresivo de la memoria",
+          "reason": "Describe demencia, no delirium."
         },
         {
-          "option": "Fatiga crónica",
-          "reason": "Síntoma constitucional inespecífico de larga evolución."
+          "option": "Curso crónico estable con nivel de conciencia conservado",
+          "reason": "Es el patrón habitual de la demencia, no del delirium."
         },
         {
-          "option": "Deterioro de memoria a largo plazo",
-          "reason": "Característico de demencias (Alzheimer), no del delirium primario."
+          "option": "Alucinaciones auditivas con orientación plenamente conservada",
+          "reason": "Orientación y conciencia conservadas apuntan a psicosis primaria, no a delirium."
         }
       ],
       "take_home": "Ante una alteración de conciencia aguda y fluctuante, piensa en Delirium (urgencia médica) antes que en Demencia o Psiquiatría."
@@ -705,9 +705,9 @@
         "instruction": "Identifique el descriptor clínico correspondiente al primer dominio diagnóstico mencionado.",
         "expected_answer": "Dificultades persistentes en la reciprocidad socioemocional",
         "distractors": [
-          "Hipervigilancia autonómica",
-          "Fatiga crónica",
-          "Logorrea"
+          "Insistencia en rutinas y patrones ritualizados de conducta",
+          "Hiper o hiporreactividad a estímulos sensoriales",
+          "Intereses muy restringidos y fijos de intensidad anormal"
         ]
       }
     ],
@@ -718,16 +718,16 @@
       ],
       "why_not": [
         {
-          "option": "Hipervigilancia autonómica",
-          "reason": "Es un síntoma de ansiedad o TEPT."
+          "option": "Insistencia en rutinas y patrones ritualizados de conducta",
+          "reason": "Pertenece al segundo dominio (patrones restrictivos y repetitivos)."
         },
         {
-          "option": "Fatiga crónica",
-          "reason": "Inespecífico, común en depresión o condiciones médicas."
+          "option": "Hiper o hiporreactividad a estímulos sensoriales",
+          "reason": "Pertenece al segundo dominio (patrones restrictivos y repetitivos)."
         },
         {
-          "option": "Logorrea",
-          "reason": "Habla acelerada típica de episodios maníacos."
+          "option": "Intereses muy restringidos y fijos de intensidad anormal",
+          "reason": "Pertenece al segundo dominio (patrones restrictivos y repetitivos)."
         }
       ],
       "take_home": "El TEA se diagnostica por la díada: Déficit Social + Conductas Repetitivas/Restringidas."
@@ -823,9 +823,9 @@
         "instruction": "Identifique un síntoma característico del clúster de 'Intrusión'.",
         "expected_answer": "Recuerdos intrusivos o flashbacks",
         "distractors": [
-          "Aplanamiento afectivo",
-          "Fuga de ideas",
-          "Verborrea"
+          "Evitación persistente de recuerdos o lugares",
+          "Hipervigilancia y respuesta de sobresalto",
+          "Creencias negativas persistentes sobre uno mismo"
         ]
       }
     ],
@@ -836,16 +836,16 @@
       ],
       "why_not": [
         {
-          "option": "Aplanamiento afectivo",
-          "reason": "Más asociado a esquizofrenia o al cluster de evitación/anestesia emocional, no intrusión."
+          "option": "Evitación persistente de recuerdos o lugares",
+          "reason": "Pertenece al clúster de evitación."
         },
         {
-          "option": "Fuga de ideas",
-          "reason": "Síntoma cardinal de la manía."
+          "option": "Hipervigilancia y respuesta de sobresalto",
+          "reason": "Pertenece al clúster de activación y reactividad."
         },
         {
-          "option": "Verborrea",
-          "reason": "Aumento del flujo del habla, típico de ansiedad o manía."
+          "option": "Creencias negativas persistentes sobre uno mismo",
+          "reason": "Pertenece al clúster de cogniciones y estado de ánimo negativos."
         }
       ],
       "take_home": "Para diagnosticar TEPT se requiere al menos un síntoma de intrusión; es la 'huella' del trauma que invade el presente."
@@ -1000,9 +1000,9 @@
         "instruction": "Identifique el descriptor fenomenológico esencial de la disfunción sexual.",
         "expected_answer": "Dificultades en la respuesta sexual o el placer",
         "distractors": [
-          "Alucinaciones visuales",
-          "Fuga de ideas",
-          "Compulsiones"
+          "Excitación intensa por objetos o conductas atípicas",
+          "Malestar persistente con la propia identidad de género",
+          "Exhibición de los genitales ante desconocidos"
         ]
       }
     ],
@@ -1013,16 +1013,16 @@
       ],
       "why_not": [
         {
-          "option": "Alucinaciones visuales",
-          "reason": "Psicosis."
+          "option": "Excitación intensa por objetos o conductas atípicas",
+          "reason": "Describe un trastorno parafílico, no una disfunción sexual."
         },
         {
-          "option": "Fuga de ideas",
-          "reason": "Manía."
+          "option": "Malestar persistente con la propia identidad de género",
+          "reason": "Corresponde a disforia de género, no a disfunción sexual."
         },
         {
-          "option": "Compulsiones",
-          "reason": "TOC (salvo que sea compulsión sexual, pero eso es adicción/impulsos, no disfunción por déficit)."
+          "option": "Exhibición de los genitales ante desconocidos",
+          "reason": "Describe un trastorno parafílico (exhibicionismo), no una disfunción sexual."
         }
       ],
       "take_home": "Para ser trastorno, la disfunción debe causar malestar clínicamente significativo; si no hay distrés, es una variación, no una patología."
@@ -1373,9 +1373,9 @@
         "instruction": "¿Qué síntoma corresponde al clúster de Intrusión?",
         "expected_answer": "Flashbacks (reexperimentación)",
         "distractors": [
-          "Evitación de lugares",
-          "Irritabilidad",
-          "Anhedonia"
+          "Evitación activa de lugares y personas asociados al trauma",
+          "Irritabilidad y arrebatos de enojo sin provocación",
+          "Anhedonia y desapego respecto de los demás"
         ]
       },
       {
@@ -1398,15 +1398,15 @@
       ],
       "why_not": [
         {
-          "option": "Evitación de lugares",
+          "option": "Evitación activa de lugares y personas asociados al trauma",
           "reason": "La evitación de lugares relacionados con el trauma pertenece al Clúster C del TEPT (evitación activa), no al Clúster B de reexperimentación. Los flashbacks son la manifestación más característica y diagnóstica del TEPT."
         },
         {
-          "option": "Irritabilidad",
+          "option": "Irritabilidad y arrebatos de enojo sin provocación",
           "reason": "La irritabilidad y los estallidos de ira pertenecen al Clúster E (alteraciones de activación/reactividad) del TEPT; son frecuentes pero no definen el diagnóstico con la especificidad de los flashbacks (Clúster B)."
         },
         {
-          "option": "Anhedonia",
+          "option": "Anhedonia y desapego respecto de los demás",
           "reason": "La anhedonia y el embotamiento afectivo pertenecen al Clúster D del TEPT (alteraciones cognitivas y del estado de ánimo). Aunque es un síntoma importante, los flashbacks son el criterio más distintivo del TEPT frente a otros trastornos."
         },
         {
@@ -1476,9 +1476,9 @@
         "instruction": "¿Qué elemento anamnéstico es indispensable para confirmar el diagnóstico en la adultez?",
         "expected_answer": "Historia de déficits sociales y rigidez desde la infancia temprana",
         "distractors": [
-          "Conflicto laboral reciente",
-          "Respuesta a ISRS",
-          "Puntaje alto en escala de tamizaje aislada"
+          "Conflicto laboral reciente con compañeros y jefatura",
+          "Buena respuesta previa a ISRS por ansiedad social",
+          "Puntaje alto en una escala de tamizaje autoaplicada aislada"
         ],
         "rationale": "En adultos, el diagnóstico de TEA requiere evidencia de que los déficits sociales y la rigidez estuvieron presentes desde la infancia temprana (criterio C del DSM-5). Un conflicto laboral, la respuesta a ISRS o un tamizaje aislado no establecen el origen del neurodesarrollo."
       }
@@ -1502,15 +1502,15 @@
           "reason": "La presentación incluye déficits sociales característicos del TEA, no solo inatención."
         },
         {
-          "option": "Conflicto laboral reciente",
+          "option": "Conflicto laboral reciente con compañeros y jefatura",
           "reason": "Puede precipitar una descompensación, pero no establece el origen del neurodesarrollo ni la presencia de los déficits desde la infancia."
         },
         {
-          "option": "Respuesta a ISRS",
+          "option": "Buena respuesta previa a ISRS por ansiedad social",
           "reason": "Los ISRS pueden mejorar síntomas asociados, pero la respuesta farmacológica no es criterio diagnóstico."
         },
         {
-          "option": "Puntaje alto en escala de tamizaje aislada",
+          "option": "Puntaje alto en una escala de tamizaje autoaplicada aislada",
           "reason": "Un tamizaje positivo no es diagnóstico; requiere confirmación con la historia del desarrollo."
         }
       ],
@@ -1571,9 +1571,9 @@
         "instruction": "Dato clave para diferenciar TDAH de Trastorno Bipolar en este caso:",
         "expected_answer": "Ausencia de episodios de euforia y curso crónico estable",
         "distractors": [
-          "Presencia de distracción",
-          "Quejas de memoria",
-          "Inquietud motora"
+          "Distracción marcada y desorganización en las tareas",
+          "Quejas de memoria y olvidos en la vida diaria",
+          "Inquietud motora e impulsividad verbal"
         ],
         "rationale": "El TDAH es crónico y estable; el trastorno bipolar cursa con episodios de euforia o hipomanía separados por eutimia. La ausencia de ciclicidad anímica es el diferenciador clave. Las quejas de memoria y la inquietud motora son compartidas y no discriminan."
       }
@@ -1598,15 +1598,15 @@
           "reason": "La somnolencia diurna sugiere un trastorno del sueño primario (narcolepsia, apnea), no TDAH. En el TDAH, la hiperactividad genera dificultad para 'bajar revoluciones' y descansar, pero no somnolencia diurna."
         },
         {
-          "option": "Presencia de distracción",
+          "option": "Distracción marcada y desorganización en las tareas",
           "reason": "Síntoma compartido por ambos trastornos (en manía/depresión también hay inatención), no discrimina por sí solo."
         },
         {
-          "option": "Quejas de memoria",
+          "option": "Quejas de memoria y olvidos en la vida diaria",
           "reason": "Las quejas de memoria son inespecíficas; conviene diferenciar si el fallo es atencional o de almacenamiento. Por sí solas no sugieren trastorno bipolar."
         },
         {
-          "option": "Inquietud motora",
+          "option": "Inquietud motora e impulsividad verbal",
           "reason": "La inquietud motora aparece en manía y en TDAH. Su valor discriminativo depende del contexto (episódico vs crónico) y de la duración: el TDAH es crónico."
         }
       ],
@@ -1752,9 +1752,9 @@
         "instruction": "¿Cuál es la función conductual primaria de la compulsión en el ciclo del TOC?",
         "expected_answer": "Neutralizar la ansiedad provocada por la obsesión (refuerzo negativo)",
         "distractors": [
-          "Obtener placer directo (refuerzo positivo)",
-          "Higiene real necesaria",
-          "Confirmar una idea delirante"
+          "Obtener placer o gratificación directa de la conducta (refuerzo positivo)",
+          "Mantener una higiene realmente necesaria frente a un riesgo real",
+          "Verificar y sostener una idea delirante de contaminación"
         ]
       },
       {
@@ -1763,9 +1763,9 @@
         "instruction": "¿Qué dato indica gravedad clínica severa en este caso?",
         "expected_answer": "Tiempo invertido (>1 hora/día) y presencia de daño físico",
         "distractors": [
-          "El contenido de contaminación (es común)",
-          "La presencia de insight",
-          "El lavado post-comida"
+          "El contenido de contaminación, que es el más frecuente",
+          "La presencia de buena introspección sobre lo irracional",
+          "Lavarse las manos después de comer y de ir al baño"
         ],
         "rationale": "La gravedad del TOC se mide por el tiempo invertido (>1 h/día) y el deterioro funcional, incluido el daño físico. El contenido de contaminación, el insight conservado y el lavado post-comida no son marcadores de gravedad."
       }
@@ -1777,27 +1777,27 @@
       ],
       "why_not": [
         {
-          "option": "Obtener placer directo (refuerzo positivo)",
+          "option": "Obtener placer o gratificación directa de la conducta (refuerzo positivo)",
           "reason": "Característica de las adicciones o impulsos, no del TOC (donde es egodistónico)."
         },
         {
-          "option": "Higiene real necesaria",
+          "option": "Mantener una higiene realmente necesaria frente a un riesgo real",
           "reason": "El lavado compulsivo excede con creces cualquier estándar de higiene razonable (4 h/día hasta sangrar); responde a la neutralización de la ansiedad obsesiva, no a una necesidad higiénica real."
         },
         {
-          "option": "Confirmar una idea delirante",
+          "option": "Verificar y sostener una idea delirante de contaminación",
           "reason": "El paciente reconoce que es excesivo (insight), lo que lo diferencia de la psicosis."
         },
         {
-          "option": "El contenido de contaminación (es común)",
+          "option": "El contenido de contaminación, que es el más frecuente",
           "reason": "La temática es frecuente y no marca gravedad; la gravedad depende del tiempo invertido y del daño funcional o físico."
         },
         {
-          "option": "La presencia de insight",
+          "option": "La presencia de buena introspección sobre lo irracional",
           "reason": "El insight conservado es la norma en el TOC, no un indicador de gravedad."
         },
         {
-          "option": "El lavado post-comida",
+          "option": "Lavarse las manos después de comer y de ir al baño",
           "reason": "Es una variante contextual, no un marcador de gravedad."
         }
       ],
@@ -1932,9 +1932,9 @@
         "instruction": "Ejemplo de síntoma positivo presente en el caso:",
         "expected_answer": "Delirios de referencia y alucinaciones",
         "distractors": [
-          "Afecto restringido",
-          "Aislamiento social",
-          "Deterioro escolar"
+          "Afecto restringido y pobreza del discurso",
+          "Aislamiento social progresivo y abulia",
+          "Deterioro del rendimiento escolar y de la higiene"
         ]
       },
       {
@@ -1956,15 +1956,15 @@
       ],
       "why_not": [
         {
-          "option": "Afecto restringido",
+          "option": "Afecto restringido y pobreza del discurso",
           "reason": "Es un síntoma negativo (déficit), no positivo (producción)."
         },
         {
-          "option": "Aislamiento social",
+          "option": "Aislamiento social progresivo y abulia",
           "reason": "El aislamiento es un síntoma negativo (déficit conductual derivado del cuadro), no una producción psicótica nueva; la pregunta pide un ejemplo de síntoma positivo."
         },
         {
-          "option": "Deterioro escolar",
+          "option": "Deterioro del rendimiento escolar y de la higiene",
           "reason": "El deterioro funcional es una consecuencia del cuadro, no un síntoma psicótico en sí mismo; la pregunta pide un ejemplo de síntoma positivo."
         },
         {
@@ -2297,9 +2297,9 @@
         "instruction": "Criterio absoluto de hospitalización médica identificado:",
         "expected_answer": "Bradicardia severa (<45 lpm) e inestabilidad hemodinámica",
         "distractors": [
-          "Presencia de lanugo",
-          "Amenorrea secundaria",
-          "Deseo de hacer ejercicio"
+          "Lanugo y pelo fino en el tronco y los brazos",
+          "Amenorrea secundaria de varios meses de evolución",
+          "Ejercicio compulsivo con negación de la enfermedad"
         ]
       },
       {
@@ -2308,9 +2308,9 @@
         "instruction": "Riesgo principal al iniciar realimentación rápida sin supervisión:",
         "expected_answer": "Síndrome de Realimentación (hipofosfatemia, falla cardíaca)",
         "distractors": [
-          "Ganancia de peso excesiva inmediata",
-          "Desarrollo de diabetes tipo 2",
-          "Hipotiroidismo"
+          "Ganancia de peso excesiva y rápida que lleve a obesidad",
+          "Desarrollo de diabetes mellitus tipo 2 por resistencia a la insulina",
+          "Hipotiroidismo secundario a la ganancia de peso"
         ],
         "rationale": "La realimentación rápida en anorexia grave puede precipitar el síndrome de realimentación (hipofosfatemia, falla cardíaca), potencialmente letal. La ganancia de peso, la diabetes tipo 2 y el hipotiroidismo no son riesgos agudos de la realimentación."
       }
@@ -2322,27 +2322,27 @@
       ],
       "why_not": [
         {
-          "option": "Presencia de lanugo",
+          "option": "Lanugo y pelo fino en el tronco y los brazos",
           "reason": "Signo de desnutrición crónica, no de inestabilidad aguda."
         },
         {
-          "option": "Amenorrea secundaria",
+          "option": "Amenorrea secundaria de varios meses de evolución",
           "reason": "Es un síntoma común y diagnóstico, pero no indica riesgo de muerte inminente por sí solo."
         },
         {
-          "option": "Deseo de hacer ejercicio",
+          "option": "Ejercicio compulsivo con negación de la enfermedad",
           "reason": "El deseo de ejercicio refleja la drive de pérdida de peso, común incluso en cuadros estables; no indica inestabilidad hemodinámica ni riesgo vital inminente."
         },
         {
-          "option": "Ganancia de peso excesiva inmediata",
+          "option": "Ganancia de peso excesiva y rápida que lleve a obesidad",
           "reason": "La realimentación produce cambios graduales; la ganancia rápida no es el riesgo agudo principal. El riesgo es la hipofosfatemia y la falla cardíaca."
         },
         {
-          "option": "Desarrollo de diabetes tipo 2",
+          "option": "Desarrollo de diabetes mellitus tipo 2 por resistencia a la insulina",
           "reason": "Es un riesgo metabólico a largo plazo, no de la realimentación aguda."
         },
         {
-          "option": "Hipotiroidismo",
+          "option": "Hipotiroidismo secundario a la ganancia de peso",
           "reason": "Puede aparecer en desnutrición crónica, pero no es el riesgo inmediato de la realimentación."
         }
       ],
@@ -2478,9 +2478,9 @@
         "instruction": "Prueba diagnóstica y terapéutica de primera línea:",
         "expected_answer": "Prueba de desafío con Lorazepam (Benzodiacepina)",
         "distractors": [
-          "Administración de Haloperidol",
-          "Antidepresivos",
-          "Estimulación magnética"
+          "Prueba de desafío con Haloperidol (antipsicótico)",
+          "Inicio de un ISRS a dosis estándar (antidepresivo)",
+          "Estimulación magnética transcraneal repetitiva (EMTr)"
         ]
       },
       {
@@ -2503,15 +2503,15 @@
       ],
       "why_not": [
         {
-          "option": "Administración de Haloperidol",
+          "option": "Prueba de desafío con Haloperidol (antipsicótico)",
           "reason": "Contraindicado de inicio; riesgo alto de SNM."
         },
         {
-          "option": "Antidepresivos",
+          "option": "Inicio de un ISRS a dosis estándar (antidepresivo)",
           "reason": "No resuelven el síndrome motor agudo."
         },
         {
-          "option": "Estimulación magnética",
+          "option": "Estimulación magnética transcraneal repetitiva (EMTr)",
           "reason": "No disponible en urgencias para manejo agudo."
         },
         {
@@ -2563,9 +2563,9 @@
         "instruction": "Diagnóstico clínico más probable:",
         "expected_answer": "Trastorno de Ansiedad Generalizada (TAG)",
         "distractors": [
-          "Trastorno de Pánico",
-          "Depresión Melancólica",
-          "Tirotoxicosis"
+          "Trastorno de pánico con ataques espontáneos",
+          "Depresión mayor con características melancólicas",
+          "Tirotoxicosis (hipertiroidismo) como causa orgánica"
         ]
       },
       {
@@ -2574,9 +2574,9 @@
         "instruction": "Síntoma cardinal que define al TAG frente a otros trastornos de ansiedad:",
         "expected_answer": "Preocupación persistente difícil de controlar",
         "distractors": [
-          "Miedo a morir inminente",
-          "Compulsiones",
-          "Evitación social"
+          "Miedo a morir inminente durante una crisis",
+          "Compulsiones para aliviar la ansiedad",
+          "Evitación social por miedo al juicio de los demás"
         ],
         "rationale": "El síntoma cardinal del TAG es la preocupación persistente y difícil de controlar sobre múltiples áreas. El miedo a morir inminente es del pánico; las compulsiones, del TOC; la evitación social, de la fobia social."
       }
@@ -2588,27 +2588,27 @@
       ],
       "why_not": [
         {
-          "option": "Trastorno de Pánico",
+          "option": "Trastorno de pánico con ataques espontáneos",
           "reason": "Requiere ataques súbitos e inesperados con miedo a morir/enloquecer."
         },
         {
-          "option": "Depresión Melancólica",
+          "option": "Depresión mayor con características melancólicas",
           "reason": "Predominaría la tristeza/anhedonia, no la preocupación ansiosa activa."
         },
         {
-          "option": "Tirotoxicosis",
+          "option": "Tirotoxicosis (hipertiroidismo) como causa orgánica",
           "reason": "La tirotoxicosis puede imitar clínicamente el TAG (ansiedad, palpitaciones, nerviosismo), pero se distingue por signos físicos objetivos: pérdida de peso, intolerancia al calor, bocio, exoftalmos y taquicardia sinusal. La ausencia de estos signos y el perfil tiroideo normal (TSH) permiten excluirla."
         },
         {
-          "option": "Miedo a morir inminente",
+          "option": "Miedo a morir inminente durante una crisis",
           "reason": "Es un síntoma del pánico, no del TAG."
         },
         {
-          "option": "Compulsiones",
+          "option": "Compulsiones para aliviar la ansiedad",
           "reason": "Son del TOC; en el TAG la respuesta es preocupación, no rituales."
         },
         {
-          "option": "Evitación social",
+          "option": "Evitación social por miedo al juicio de los demás",
           "reason": "Sugiere fobia social o agorafobia, no TAG primario."
         }
       ],
@@ -2707,9 +2707,9 @@
         "instruction": "Un estudiante refiere que cada vez que debe exponer en clase, su corazón late muy rápido, tiembla y siente que todos notan su miedo. Evita presentaciones orales a toda costa. ¿Cuál es el diagnóstico más probable?",
         "expected_answer": "Trastorno de ansiedad social (fobia social) de tipo actuación",
         "distractors": [
-          "Trastorno de pánico con agorafobia",
-          "Trastorno de ansiedad generalizada",
-          "Mutismo selectivo"
+          "Trastorno de pánico con agorafobia y ataques inesperados",
+          "Trastorno de ansiedad generalizada con preocupación difusa",
+          "Mutismo selectivo con inhibición del habla en público"
         ]
       }
     ],
@@ -2720,15 +2720,15 @@
       ],
       "why_not": [
         {
-          "option": "Trastorno de pánico con agorafobia",
+          "option": "Trastorno de pánico con agorafobia y ataques inesperados",
           "reason": "No hay crisis de pánico inesperadas ni miedo a lugares abiertos o cerrados per se, sino miedo a la evaluación social."
         },
         {
-          "option": "Trastorno de ansiedad generalizada",
+          "option": "Trastorno de ansiedad generalizada con preocupación difusa",
           "reason": "La preocupación del TAG es difusa y crónica ('por todo'), no focalizada en situaciones de evaluación social con evitación específica como en este caso."
         },
         {
-          "option": "Mutismo selectivo",
+          "option": "Mutismo selectivo con inhibición del habla en público",
           "reason": "Es un trastorno de la infancia que implica no hablar en contextos específicos, no necesariamente por miedo a la evaluación."
         }
       ],
@@ -2947,9 +2947,9 @@
         "instruction": "Mujer de 30 años, 2 meses después de divorcio, presenta tristeza, insomnio y dificultad para concentrarse. No cumple criterios completos para depresión mayor. ¿Cuál es el diagnóstico más probable?",
         "expected_answer": "Trastorno de adaptación con estado de ánimo depresivo",
         "distractors": [
-          "Trastorno depresivo mayor",
-          "Duelo normal",
-          "Trastorno de estrés postraumático"
+          "Trastorno depresivo mayor, episodio único moderado",
+          "Duelo normal con tristeza proporcionada al evento",
+          "Trastorno de estrés postraumático tras un evento amenazante"
         ]
       }
     ],
@@ -2960,15 +2960,15 @@
       ],
       "why_not": [
         {
-          "option": "Trastorno depresivo mayor",
+          "option": "Trastorno depresivo mayor, episodio único moderado",
           "reason": "No cumple 5 síntomas o no hay anhedonia/ánimo deprimido sostenido por 2 semanas completas según la viñeta."
         },
         {
-          "option": "Duelo normal",
+          "option": "Duelo normal con tristeza proporcionada al evento",
           "reason": "El divorcio no es una muerte, y la intensidad de los síntomas puede ser mayor a la esperable."
         },
         {
-          "option": "Trastorno de estrés postraumático",
+          "option": "Trastorno de estrés postraumático tras un evento amenazante",
           "reason": "El divorcio no es un evento traumático criterio (muerte, amenaza de muerte, lesión grave o violencia sexual) y no hay clúster de intrusión ni de hiperalerta."
         }
       ],
@@ -3067,9 +3067,9 @@
         "instruction": "Paciente consulta 15 veces en 6 meses por dolor de cabeza ocasional, convencido de que es un tumor cerebral. El neurólogo le ha realizado TAC y RM normales. ¿Qué diagnóstico es más probable?",
         "expected_answer": "Trastorno de ansiedad por enfermedad (hipocondría)",
         "distractors": [
-          "Trastorno de síntomas somáticos",
-          "Trastorno facticio",
-          "Simulación"
+          "Trastorno de síntomas somáticos con predominio de dolor",
+          "Trastorno facticio con producción intencional de síntomas",
+          "Simulación con fines de beneficio externo evidente"
         ]
       }
     ],
@@ -3080,15 +3080,15 @@
       ],
       "why_not": [
         {
-          "option": "Trastorno de síntomas somáticos",
+          "option": "Trastorno de síntomas somáticos con predominio de dolor",
           "reason": "El foco ahí es el malestar por los síntomas físicos en sí mismos, no el miedo a tener una enfermedad subyacente."
         },
         {
-          "option": "Trastorno facticio",
+          "option": "Trastorno facticio con producción intencional de síntomas",
           "reason": "No hay falsificación intencional ni asunción del rol de enfermo; la ansiedad del paciente por una enfermedad que cree tener es genuina."
         },
         {
-          "option": "Simulación",
+          "option": "Simulación con fines de beneficio externo evidente",
           "reason": "No hay evidencia de un beneficio externo (económico, legal, etc.)."
         }
       ],
@@ -3127,9 +3127,9 @@
         "instruction": "Mujer de 25 años con debilidad en pierna izquierda que empeora cuando se le presta atención. La exploración muestra caída de la pierna al realizar maniobra de Hoover (al levantar la pierna sana, la 'paralizada' no empuja hacia abajo). ¿Qué diagnóstico sugiere?",
         "expected_answer": "Trastorno de conversión (síntoma neurológico funcional)",
         "distractors": [
-          "Esclerosis múltiple",
-          "Miastenia gravis",
-          "Lesión de neurona motora superior"
+          "Esclerosis múltiple con brote motor en la pierna",
+          "Miastenia gravis con debilidad fluctuante y fatigable",
+          "Lesión de neurona motora superior con espasticidad focal"
         ]
       }
     ],
@@ -3140,15 +3140,15 @@
       ],
       "why_not": [
         {
-          "option": "Esclerosis múltiple",
+          "option": "Esclerosis múltiple con brote motor en la pierna",
           "reason": "La debilidad orgánica no varía con la atención ni presenta prueba de Hoover positiva."
         },
         {
-          "option": "Miastenia gravis",
+          "option": "Miastenia gravis con debilidad fluctuante y fatigable",
           "reason": "Cursa con fatiga fluctuante de músculos oculares y bulbares con pruebas de inervación anormales; no produce prueba de Hoover positiva ni variabilidad con la atención."
         },
         {
-          "option": "Lesión de neurona motora superior",
+          "option": "Lesión de neurona motora superior con espasticidad focal",
           "reason": "Cursaría con espasticidad, hiperreflexia y signo de Babinski, no mencionados."
         }
       ],
@@ -3248,9 +3248,9 @@
         "instruction": "Paciente alcohólico de 45 años, última ingesta hace 36 horas. Presenta temblor fino, ansiedad, insomnio, TA 150/95 y FC 110. ¿Cuál es el manejo farmacológico de primera línea?",
         "expected_answer": "Benzodiacepinas (ej. lorazepam o diazepam) con dosis ajustadas según síntomas",
         "distractors": [
-          "Haloperidol IM",
-          "Carbamazepina sola",
-          "Beta-bloqueadores como única terapia"
+          "Haloperidol IM en monoterapia para controlar la agitación",
+          "Carbamazepina en monoterapia como única medida anticonvulsivante",
+          "Beta-bloqueadores como única terapia para el temblor y la taquicardia"
         ]
       }
     ],
@@ -3261,15 +3261,15 @@
       ],
       "why_not": [
         {
-          "option": "Haloperidol IM",
+          "option": "Haloperidol IM en monoterapia para controlar la agitación",
           "reason": "Puede bajar el umbral convulsivo y empeorar la abstinencia; no es primera línea."
         },
         {
-          "option": "Carbamazepina sola",
+          "option": "Carbamazepina en monoterapia como única medida anticonvulsivante",
           "reason": "La carbamazepina es una alternativa reconocida en guías europeas (NICE, AWMF) para abstinencia leve-moderada, pero su eficacia para prevenir convulsiones en abstinencia grave es inferior a las benzodiacepinas. En este caso con taquicardia (FC 110) e hipertensión, las BZD son claramente de primera línea."
         },
         {
-          "option": "Beta-bloqueadores como única terapia",
+          "option": "Beta-bloqueadores como única terapia para el temblor y la taquicardia",
           "reason": "Los beta-bloqueadores controlan síntomas autonómicos (taquicardia, temblor) pero no actúan sobre los receptores GABA, por lo que no previenen convulsiones ni delirium tremens, que son las complicaciones graves de la abstinencia alcohólica."
         }
       ],
@@ -3490,9 +3490,9 @@
         "instruction": "Paciente con cambios de humor intensos en el mismo día, se siente vacío, se ha cortado los brazos en varias ocasiones sin intención suicida y tiene miedo extremo a que su pareja lo abandone. ¿Cuántos criterios de TLP están ejemplificados?",
         "expected_answer": "Al menos 4: inestabilidad afectiva, vacío, autolesiones, miedo al abandono",
         "distractors": [
-          "Cumple solo 2 criterios",
-          "Cumple 3 criterios",
-          "Cumple los 9 criterios"
+          "Cumple solo 2 criterios: inestabilidad afectiva y vacío",
+          "Cumple 3 criterios: inestabilidad afectiva, vacío y autolesiones",
+          "Cumple los 9 criterios del diagnóstico completo"
         ]
       }
     ],
@@ -3503,15 +3503,15 @@
       ],
       "why_not": [
         {
-          "option": "Cumple solo 2 criterios",
+          "option": "Cumple solo 2 criterios: inestabilidad afectiva y vacío",
           "reason": "No se mencionan impulsividad en gastos/sustancias, alteración de identidad, ira intensa, etc."
         },
         {
-          "option": "Cumple 3 criterios",
+          "option": "Cumple 3 criterios: inestabilidad afectiva, vacío y autolesiones",
           "reason": "No se mencionan impulsividad en gastos/sustancias, alteración de identidad, ira intensa, etc."
         },
         {
-          "option": "Cumple los 9 criterios",
+          "option": "Cumple los 9 criterios del diagnóstico completo",
           "reason": "No se mencionan impulsividad en gastos/sustancias, alteración de identidad, ira intensa, etc."
         }
       ],
@@ -3853,9 +3853,9 @@
         "instruction": "Paciente de 70 años en UCI, desorientado, intenta arrancarse la sonda vesical. Ha dormido poco. ¿Cuál es el primer paso en el manejo?",
         "expected_answer": "Identificar y tratar la causa subyacente (ej. infección, hipoxia, fármacos)",
         "distractors": [
-          "Sedación profunda con propofol",
-          "Administrar lorazepam 2 mg IV",
-          "Sujeción mecánica de cuatro puntos inmediatamente"
+          "Sedación profunda con propofol para controlar la agitación de inmediato",
+          "Administrar lorazepam 2 mg IV como primera medida para calmar al paciente",
+          "Sujeción mecánica de cuatro puntos inmediata para proteger la sonda"
         ]
       }
     ],
@@ -3866,15 +3866,15 @@
       ],
       "why_not": [
         {
-          "option": "Sedación profunda con propofol",
+          "option": "Sedación profunda con propofol para controlar la agitación de inmediato",
           "reason": "Debe evitarse a menos que sea estrictamente necesario para ventilación mecánica, ya que prolonga el delirium."
         },
         {
-          "option": "Administrar lorazepam 2 mg IV",
+          "option": "Administrar lorazepam 2 mg IV como primera medida para calmar al paciente",
           "reason": "Las benzodiacepinas son un factor de riesgo para delirium y suelen causar agitación paradójica en ancianos."
         },
         {
-          "option": "Sujeción mecánica de cuatro puntos inmediatamente",
+          "option": "Sujeción mecánica de cuatro puntos inmediata para proteger la sonda",
           "reason": "Es medida de último recurso: intensifica el delirium, aumenta el riesgo de lesiones y complicaciones; la prioridad es tratar la causa y aplicar medidas no farmacológicas."
         }
       ],
@@ -4277,9 +4277,9 @@
         "instruction": "Paciente que toma haloperidol presenta fiebre de 40°C, rigidez muscular extrema que impide el movimiento y confusión. ¿Cuál es el hallazgo de laboratorio más característico?",
         "expected_answer": "Elevación masiva de Creatina Fosfoquinasa (CPK)",
         "distractors": [
-          "Hipopotasemia severa",
-          "Linfocitosis con eosinofilia",
-          "Trombocitosis"
+          "Hipopotasemia severa con alteraciones del ECG",
+          "Linfocitosis con eosinofilia en el hemograma",
+          "Trombocitosis reactiva marcada en el hemograma"
         ]
       }
     ],
@@ -4290,15 +4290,15 @@
       ],
       "why_not": [
         {
-          "option": "Hipopotasemia severa",
+          "option": "Hipopotasemia severa con alteraciones del ECG",
           "reason": "Aunque los electrólitos séricos pueden alterarse secundariamente, la elevación masiva de CPK secundaria a la rabdomiólisis extrema es el marcador patognomónico principal en el SNM."
         },
         {
-          "option": "Linfocitosis con eosinofilia",
+          "option": "Linfocitosis con eosinofilia en el hemograma",
           "reason": "Es característica de reacciones alérgicas severas a fármacos (como el síndrome de DRESS), no del SNM, el cual cursa con rigidez 'en tubo de plomo' y tormenta autonómica."
         },
         {
-          "option": "Trombocitosis",
+          "option": "Trombocitosis reactiva marcada en el hemograma",
           "reason": "El aumento de plaquetas no está fisiopatológicamente asociado al SNM; en este síndrome es característico observar leucocitosis reactiva y elevación masiva de CPK."
         }
       ],
@@ -4579,9 +4579,9 @@
         "instruction": "Paciente consulta por aumento de tamaño de ambas mejillas (parótidas) de forma indolora. A la exploración presenta lesiones cicatriciales en los nudillos. ¿Qué diagnóstico sospecha?",
         "expected_answer": "Bulimia nerviosa con conductas purgativas (vómito)",
         "distractors": [
-          "Anorexia nerviosa restrictiva",
-          "Parotiditis viral (paperas)",
-          "Sialolitiasis"
+          "Anorexia nerviosa de tipo restrictivo con pérdida de peso",
+          "Parotiditis viral (paperas) con fiebre y dolor local",
+          "Sialolitiasis (litiasis salival) con obstrucción ductal"
         ]
       }
     ],
@@ -4592,15 +4592,15 @@
       ],
       "why_not": [
         {
-          "option": "Anorexia nerviosa restrictiva",
+          "option": "Anorexia nerviosa de tipo restrictivo con pérdida de peso",
           "reason": "La anorexia de tipo restrictivo no cursa con conductas purgativas frecuentes; por ende, no suele presentar signo de Russell ni hipertrofia de glándulas parótidas."
         },
         {
-          "option": "Parotiditis viral (paperas)",
+          "option": "Parotiditis viral (paperas) con fiebre y dolor local",
           "reason": "La parotiditis viral cursa con dolor inflamatorio agudo, fiebre y malestar constitucional, y no explica las lesiones por roce (signo de Russell) en los nudillos."
         },
         {
-          "option": "Sialolitiasis",
+          "option": "Sialolitiasis (litiasis salival) con obstrucción ductal",
           "reason": "La sialolitiasis es una obstrucción de conductos salivales que suele ser unilateral y dolorosa (asociada a la salivación durante comidas), sin lesiones en manos ni esmalte dental."
         }
       ],
@@ -4699,9 +4699,9 @@
         "instruction": "¿Qué síntoma es fundamental para distinguir el Delirium Tremens de la abstinencia alcohólica leve?",
         "expected_answer": "Desorientación y alteración de la conciencia (delirium)",
         "distractors": [
-          "Temblor distal fino",
-          "Ansiedad subjetiva",
-          "Náuseas leves"
+          "Temblor distal fino con sudoración leve",
+          "Ansiedad subjetiva con insomnio de conciliación",
+          "Náuseas leves con anorexia matutina"
         ]
       }
     ],
@@ -4712,15 +4712,15 @@
       ],
       "why_not": [
         {
-          "option": "Temblor distal fino",
+          "option": "Temblor distal fino con sudoración leve",
           "reason": "El temblor leve es un síntoma cardinal de la abstinencia alcohólica inicial (6-24 horas), pero no es específico del Delirium Tremens."
         },
         {
-          "option": "Ansiedad subjetiva",
+          "option": "Ansiedad subjetiva con insomnio de conciliación",
           "reason": "La ansiedad subjetiva aparece tempranamente en la abstinencia leve y es inespecífica; el DT cursa con desorientación franca, delirium e inestabilidad autonómica grave."
         },
         {
-          "option": "Náuseas leves",
+          "option": "Náuseas leves con anorexia matutina",
           "reason": "Las náuseas leves son parte de los síntomas digestivos de la abstinencia inicial (evaluada en CIWA-Ar), no un indicador de la gravedad y tormenta autonómica del DT."
         }
       ],
@@ -4819,9 +4819,9 @@
         "instruction": "Paciente con midriasis, dolor torácico y TA 180/110 tras consumo de cocaína. ¿Qué fármaco NO debe administrarse inicialmente?",
         "expected_answer": "Propranolol (Beta-bloqueador)",
         "distractors": [
-          "Diazepam",
-          "Nitroglicerina",
-          "Aspirina"
+          "Diazepam (Benzodiacepina)",
+          "Nitroglicerina (Vasodilatador)",
+          "Aspirina (Antiagregante)"
         ]
       }
     ],
@@ -4832,15 +4832,15 @@
       ],
       "why_not": [
         {
-          "option": "Diazepam",
+          "option": "Diazepam (Benzodiacepina)",
           "reason": "Es la primera línea para bajar la estimulación simpática central."
         },
         {
-          "option": "Nitroglicerina",
+          "option": "Nitroglicerina (Vasodilatador)",
           "reason": "La nitroglicerina SÍ puede administrarse en dolor torácico por cocaína para aliviar el vasoespasmo coronario. La pregunta pregunta qué NO debe darse; la nitroglicerina NO está contraindicada en este contexto."
         },
         {
-          "option": "Aspirina",
+          "option": "Aspirina (Antiagregante)",
           "reason": "La aspirina SÍ tiene indicación ante sospecha de síndrome coronario agudo por cocaína (riesgo trombótico asociado). La pregunta pregunta qué NO debe darse; la aspirina NO está contraindicada en este contexto."
         }
       ],
@@ -5420,9 +5420,9 @@
         "instruction": "Un paciente refiere que ha intentado dejar de beber alcohol en varias ocasiones sin éxito. Bebe cantidades mayores de las que planeaba, ha llegado a faltar al trabajo por resaca y su familia se ha quejado repetidamente. ¿Cuántos criterios para el Trastorno por Consumo de Alcohol se están ejemplificando en esta viñeta?",
         "expected_answer": "Al menos 4: control deficiente (intentos fallidos y consumo mayor al deseado), deterioro social (incumplimiento de obligaciones y problemas familiares).",
         "distractors": [
-          "1 criterio: solo se menciona el deseo de beber.",
-          "2 criterios: el consumo en situaciones peligrosas y la abstinencia.",
-          "3 criterios: la tolerancia, la abstinencia y el consumo a pesar de los problemas."
+          "1 criterio: solo se menciona el deseo de beber, sin otros datos de pérdida de control ni deterioro.",
+          "2 criterios: el consumo en situaciones físicamente peligrosas y los síntomas de abstinencia al suspender.",
+          "3 criterios: la tolerancia, la abstinencia y el consumo continuado a pesar de los problemas médicos y psicológicos."
         ]
       }
     ],
@@ -5433,15 +5433,15 @@
       ],
       "why_not": [
         {
-          "option": "1 criterio: solo se menciona el deseo de beber.",
+          "option": "1 criterio: solo se menciona el deseo de beber, sin otros datos de pérdida de control ni deterioro.",
           "reason": "El caso menciona múltiples problemas: falta de control, problemas laborales y familiares, no solo el deseo."
         },
         {
-          "option": "2 criterios: el consumo en situaciones peligrosas y la abstinencia.",
+          "option": "2 criterios: el consumo en situaciones físicamente peligrosas y los síntomas de abstinencia al suspender.",
           "reason": "Estos criterios específicos (consumo de riesgo y abstinencia) no se mencionan en la viñeta."
         },
         {
-          "option": "3 criterios: la tolerancia, la abstinencia y el consumo a pesar de los problemas.",
+          "option": "3 criterios: la tolerancia, la abstinencia y el consumo continuado a pesar de los problemas médicos y psicológicos.",
           "reason": "La viñeta no menciona tolerancia ni abstinencia, sino falta de control y consecuencias sociales."
         }
       ],
@@ -6029,9 +6029,9 @@
         "instruction": "¿Qué elemento distingue al trastorno de síntomas somáticos de la ansiedad por enfermedad (hipocondría)?",
         "expected_answer": "El foco está en el malestar y deterioro causados por el síntoma físico en sí, no en el miedo a una enfermedad subyacente",
         "distractors": [
-          "El miedo persistente a tener una enfermedad grave como cáncer",
-          "La falsificación intencional de los síntomas",
-          "Un beneficio externo evidente por estar enferma"
+          "El miedo persistente y desproporcionado a tener una enfermedad grave, como un cáncer oculto",
+          "La falsificación o producción intencional de síntomas para asumir el rol de enfermo",
+          "Un beneficio externo evidente, como evitar el trabajo, por estar enferma"
         ]
       }
     ],
@@ -6042,15 +6042,15 @@
       ],
       "why_not": [
         {
-          "option": "El miedo persistente a tener una enfermedad grave como cáncer",
+          "option": "El miedo persistente y desproporcionado a tener una enfermedad grave, como un cáncer oculto",
           "reason": "Ese es el núcleo de la ansiedad por enfermedad; aquí la paciente niega ese miedo y su sufrimiento se centra en el dolor."
         },
         {
-          "option": "La falsificación intencional de los síntomas",
+          "option": "La falsificación o producción intencional de síntomas para asumir el rol de enfermo",
           "reason": "La falsificación intencional define trastorno facticio o simulación; el síntoma somático es genuino y no intencional."
         },
         {
-          "option": "Un beneficio externo evidente por estar enferma",
+          "option": "Un beneficio externo evidente, como evitar el trabajo, por estar enferma",
           "reason": "El beneficio externo definiría la simulación; no está presente."
         }
       ],
@@ -6213,9 +6213,9 @@
         "instruction": "¿Qué dato obliga al diagnóstico de trastorno esquizoafectivo en lugar de esquizofrenia o depresión con características psicóticas?",
         "expected_answer": "Las 2 semanas de psicosis SIN síntomas afectivos (requisito DSM-5 para esquizoafectivo)",
         "distractors": [
-          "La concurrencia de psicosis y episodio depresivo",
-          "La duración total del cuadro de 6 semanas",
-          "El contenido persecutorio de los delirios"
+          "La concurrencia de síntomas psicóticos y un episodio depresivo mayor durante el cuadro",
+          "Una duración total del cuadro de 6 semanas desde el inicio de los síntomas",
+          "El contenido persecutorio de los delirios, con bajo funcionamiento global"
         ]
       }
     ],
@@ -6226,15 +6226,15 @@
       ],
       "why_not": [
         {
-          "option": "La concurrencia de psicosis y episodio depresivo",
+          "option": "La concurrencia de síntomas psicóticos y un episodio depresivo mayor durante el cuadro",
           "reason": "La concurrencia sola no define esquizoafectivo: también ocurre en depresión con características psicóticas; lo decisivo es la psicosis sin afecto ≥2 semanas."
         },
         {
-          "option": "La duración total del cuadro de 6 semanas",
+          "option": "Una duración total del cuadro de 6 semanas desde el inicio de los síntomas",
           "reason": "La duración total no diferencia estos diagnósticos; el esquizofreniforme (1-6 meses) tampoco exige el período psicótico sin afecto."
         },
         {
-          "option": "El contenido persecutorio de los delirios",
+          "option": "El contenido persecutorio de los delirios, con bajo funcionamiento global",
           "reason": "El contenido temático no es criterio diferencial entre estos trastornos."
         }
       ],
