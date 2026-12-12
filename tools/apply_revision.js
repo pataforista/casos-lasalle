@@ -198,6 +198,33 @@ function findCase(json, caseId) {
   return c;
 }
 
+/**
+ * ¿La propuesta ya está en el JSON? Sirve para distinguir "ya aplicado"
+ * (firma de una ronda anterior) de un salto real por desajuste.
+ */
+function alreadyApplied(json, row) {
+  try {
+    const caseId = (row[COLUMNS.caseId] || "").replace(/^⚠️\s*/, "").trim();
+    const campo = (row[COLUMNS.campo] || "").trim();
+    const prop = row[COLUMNS.propuesta] ?? "";
+    if (!prop.trim() || /^\(/.test(prop.trim())) return false;
+    const c = findCase(json, caseId);
+    if (campo === "display_title") return c.display_title === prop;
+    if (campo === "explanation.why_not") {
+      const o = row[COLUMNS.option] || "";
+      return (c.explanation?.why_not || []).some(w => w.option === o && w.reason === prop);
+    }
+    const m = campo.match(/^tasks\[(\d+)\]\.(.+)$/);
+    if (!m) return false;
+    const t = c.tasks[Number(m[1])];
+    if (!t) return false;
+    if (m[2] === "distractors") return (t.distractors || []).includes(prop);
+    return t[m[2]] === prop;
+  } catch (e) {
+    return false;
+  }
+}
+
 /** Resuelve `tasks[1].expected_answer` sobre un objeto. */
 function resolve(obj, dottedPath) {
   const parts = dottedPath.split('.');
@@ -486,10 +513,12 @@ function main() {
   // Aplicar
   const aplicados = [];
   const saltados = [];
+  const yaAplicados = [];
+  const superadas = [];
   const mdOriginal = md.content;
   let mdDirty = false;
 
-  for (const row of firmadas) {
+  for (const [rowIdx, row] of firmadas.entries()) {
     const caseId = (row[COLUMNS.caseId] || '').replace(/^⚠️\s*/, '').trim();
     const campo = (row[COLUMNS.campo] || '').trim();
     const propuesta = row[COLUMNS.propuesta] ?? '';
@@ -501,12 +530,27 @@ function main() {
       }
       aplicados.push({ caseId, campo, propuesta, estado: 'aplicado', nota: result.note });
     } catch (e) {
-      saltados.push({ caseId, campo, propuesta, estado: 'saltado', nota: e.message });
+      if (alreadyApplied(json, row)) {
+        yaAplicados.push({ caseId, campo, propuesta, estado: 'ya aplicado', nota: 'el JSON ya contiene la propuesta' });
+      } else if (campo === 'explanation.why_not' && firmadas.slice(rowIdx + 1).some(r2 =>
+          (r2[COLUMNS.caseId] || '').replace(/^⚠️\s*/, '').trim() === caseId &&
+          /\.distractors$/.test((r2[COLUMNS.campo] || '').trim()) &&
+          (r2[COLUMNS.valorActual] || '') === (row[COLUMNS.option] || ''))) {
+        // La opción fue renombrada después por una fila de distractor firmada.
+        superadas.push({ caseId, campo, propuesta, estado: 'superada', nota: 'la opción fue renombrada por una fila posterior de distractor' });
+      } else if (firmadas.slice(rowIdx + 1).some(r2 =>
+          (r2[COLUMNS.caseId] || '').replace(/^⚠️\s*/, '').trim() === caseId &&
+          (r2[COLUMNS.campo] || '').trim() === campo)) {
+        // Heurística: una fila posterior firmada toca el mismo caso y campo (p. ej. un distractor renombrado en G/H).
+        superadas.push({ caseId, campo, propuesta, estado: 'superada', nota: 'una fila posterior modifica el mismo caso y campo' });
+      } else {
+        saltados.push({ caseId, campo, propuesta, estado: 'saltado', nota: e.message });
+      }
     }
   }
 
   // Reporte en consola
-  console.log(`\nAplicados: ${aplicados.length} · Saltados: ${saltados.length}\n`);
+  console.log(`\nAplicados: ${aplicados.length} · Ya aplicados: ${yaAplicados.length} · Superadas: ${superadas.length} · Saltados: ${saltados.length}\n`);
   if (saltados.length > 0) {
     console.log('Saltados:');
     for (const s of saltados) {
