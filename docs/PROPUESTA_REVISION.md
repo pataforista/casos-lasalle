@@ -395,7 +395,7 @@ Otros ajustes: varios distractores «reforzados» de A ya existen en el caso (se
   - Firma clínica: ok (CACB)  Comentario: ____
 - [x] **EDU_20_TALLER · P2** · `explanation.why_not` · opción «Mejoría inmediata del cuadro»
   - Actual: (sin explicación)
-  - Propuesta: No ocurre en catatonia; los antipsicóticos la empeoran o precipitan SNM.
+  - Propuesta: No ocurre en catatonia; los antipsicóticos pueden empeorarla o precipitar SNM.
   - Firma clínica: ok (CACB)  Comentario: ____
 - [x] **EDU_20_TALLER · P2** · `explanation.why_not` · opción «Aumento de peso»
   - Actual: (sin explicación)
