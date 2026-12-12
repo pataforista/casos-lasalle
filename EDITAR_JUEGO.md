@@ -221,7 +221,7 @@ El título es lo primero que ve el jugador. **No debe nombrar el diagnóstico si
 
 Dificultades posibles: fácil, media, difícil.
 
-**Resumen:** 95 casos · 28 con posible spoiler · 28 fácil · 65 media · 2 difícil
+**Resumen:** 95 casos · 27 con posible spoiler · 28 fácil · 65 media · 2 difícil
 
 ### REAL_GEN_SCH_001_A
 - **Título:** Psicosis y Criterios Clínicos: Fenomenología y Criterios
@@ -242,7 +242,7 @@ Dificultades posibles: fácil, media, difícil.
 ### REAL_GEN_SUI_002_A
 - **Título:** Suicidio: Factores de Riesgo
 - **Dificultad:** media
-  - Respuesta 1: Desesperanza
+  - Respuesta 1: Desesperanza persistente
 
 ### REAL_GEN_DEP_001_A
 - **Título:** Adulto con dos semanas de tristeza: ¿qué criterio pesa más?
@@ -252,12 +252,12 @@ Dificultades posibles: fácil, media, difícil.
 ### REAL_GEN_ADHD_001_A
 - **Título:** Trastorno del Neurodesarrollo: Fenotipo y Evolución
 - **Dificultad:** fácil
-  - Respuesta 1: Dificultad para sostener la atención
+  - Respuesta 1: Dificultad para sostener la atención en tareas largas
 
 ### REAL_GEN_ADHD_002_A
 - **Título:** Trastorno del Neurodesarrollo: Diagnóstico y Circuitos
 - **Dificultad:** media
-  - Respuesta 1: Déficits en funciones ejecutivas
+  - Respuesta 1: Déficits en funciones ejecutivas y autorregulación
 
 ### REAL_GEN_DELIR_001_A
 - **Título:** Delirium: Fenomenología Aguda
@@ -277,7 +277,7 @@ Dificultades posibles: fácil, media, difícil.
 ### REAL_GEN_BIP_002_A
 - **Título:** Trastorno del Afecto: Neurobiología y Manejo
 - **Dificultad:** media
-  - Respuesta 1: Litio
+  - Respuesta 1: Litio (estabilizador del ánimo)
 
 ### REAL_GEN_ASD_001_A
 - **Título:** Autismo: Dominios Nucleares
@@ -292,7 +292,7 @@ Dificultades posibles: fácil, media, difícil.
 ### REAL_GEN_PTSD_001_A
 - **Título:** TEPT: Clusters Sintomáticos
 - **Dificultad:** media
-  - Respuesta 1: Recuerdos intrusivos o flashbacks
+  - Respuesta 1: Recuerdos intrusivos, pesadillas o flashbacks
 
 ### ⚠️ REAL_GEN_PTSD_002_A
 - **Título:** TEPT: Neurobiología y Emoción
@@ -337,7 +337,7 @@ Dificultades posibles: fácil, media, difícil.
 ### EDU_05_TEPT
 - **Título:** TEPT: Diagnóstico Sindromático
 - **Dificultad:** media
-  - Respuesta 1: Flashbacks (reexperimentación)
+  - Respuesta 1: Flashbacks (reexperimentación del trauma)
   - Respuesta 2: Trastorno de Estrés Postraumático (TEPT)
 
 ### ⚠️ EDU_06_NEURO
@@ -369,7 +369,7 @@ Dificultades posibles: fácil, media, difícil.
 ### EDU_10_SUBST
 - **Título:** Agitación con fiebre a las 48 h de suspender alcohol
 - **Dificultad:** media
-  - Respuesta 1: Delirium Tremens
+  - Respuesta 1: Delirium Tremens (abstinencia)
   - Respuesta 2: Benzodiacepinas a dosis respuesta
 
 ### EDU_11_PSIC
@@ -538,16 +538,15 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Demencia vascular
   - ⚠️ El título comparte con la respuesta: vascular
 
-### ⚠️ HOSP_003_DEPRESION_POSTPARTO
+### HOSP_003_DEPRESION_POSTPARTO
 - **Título:** Trastorno del Estado de Ánimo Postparto: 'Maternity Blues' vs. Trastorno del Estado de Ánimo
 - **Dificultad:** fácil
-  - Respuesta 1: Depresión postparto
-  - ⚠️ El título comparte con la respuesta: postparto
+  - Respuesta 1: Depresión posparto mayor
 
 ### HOSP_004_MANIA_CRITERIOS
 - **Título:** Caso Clínico: Hombre de 30 años
 - **Dificultad:** media
-  - Respuesta 1: Episodio maníaco
+  - Respuesta 1: Episodio maníaco (bipolar I)
 
 ### HOSP_005_ESQUIZOFRENIA_PROGNOSTICO
 - **Título:** Psicosis y Criterios Clínicos: Factores de Buen Pronóstico
@@ -577,7 +576,7 @@ Dificultades posibles: fácil, media, difícil.
 ### HOSP_010_INTOXICACION_LITIO
 - **Título:** Urgencias por Consumo de Sustancias o Fármacos Aguda por Litio: Manejo
 - **Dificultad:** media
-  - Respuesta 1: Hemodiálisis
+  - Respuesta 1: Hemodiálisis urgente por nivel tóxico
 
 ### HOSP_011_PARADIGMA_REDUCCION_DAÑOS
 - **Título:** Reducción de Daños en Consumo de Sustancias
@@ -641,7 +640,7 @@ Dificultades posibles: fácil, media, difícil.
 ### REAL_GEN_PANIC_001_A
 - **Título:** Crisis súbitas de miedo con pico en minutos
 - **Dificultad:** fácil
-  - Respuesta 1: Trastorno de Pánico
+  - Respuesta 1: Trastorno de pánico recurrente
 
 ### ⚠️ REAL_GEN_SAD_001_A
 - **Título:** Trastorno de Ansiedad Social: Miedo a la Evaluación
@@ -707,7 +706,7 @@ Dificultades posibles: fácil, media, difícil.
 ### ⚠️ NEW_002_LEWY
 - **Título:** Trastorno Deterioro Cognitivo: Demencia con Cuerpos de Lewy
 - **Dificultad:** media
-  - Respuesta 1: Demencia con cuerpos de Lewy
+  - Respuesta 1: Demencia con cuerpos de Lewy; la sensibilidad a D2
   - ⚠️ El título comparte con la respuesta: demencia, cuerpos
 
 ### NEW_003_TOURETTE
