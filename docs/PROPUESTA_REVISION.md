@@ -805,3 +805,225 @@ Las 33 preguntas cuya correcta era ≥2× más larga que el promedio de los dist
   - [=] «La concurrencia de psicosis y episodio depresivo» → «La concurrencia de síntomas psicóticos y un episodio depresivo mayor durante el cuadro»
   - [=] «La duración total del cuadro de 6 semanas» → «Una duración total del cuadro de 6 semanas desde el inicio de los síntomas»
   - [=] «El contenido persecutorio de los delirios» → «El contenido persecutorio de los delirios, con bajo funcionamiento global»
+
+---
+
+## Ronda 3 · Sesgo de longitud, segunda tanda (sección H, 155 filas, SIN firmar)
+
+Objetivo: que la correcta deje de ser sistemáticamente la más larga (51% tras G) sin invertir el sesgo. Se alargan o precisan distractores (mismo significado, **[=]**), se reemplazan los tres de BIP_001 (**[≠]**, con su «¿por qué no?»), y en las preguntas donde la correcta era muy corta (**[C]**) se alarga la correcta o se recortan distractores que la ronda 2 había alargado de más. Firma fila por fila; las filas de `why_not` van tras su distractor.
+
+- **REAL_GEN_DELIR_002_A · P1**
+  - [=] «Uso rutinario de antipsicóticos» → «Uso rutinario de antipsicóticos como tratamiento base»
+  - [=] «Contención física inmediata» → «Contención física inmediata de todo paciente agitado»
+  - [=] «Psicoterapia intensiva» → «Psicoterapia intensiva centrada en el insight»
+- **REAL_GEN_BIP_001_A · P1**
+  - [≠] «Déficit de atención» → «Tristeza y anhedonia persistentes»
+  - [≠] «Tics motores» → «Ansiedad anticipatoria constante»
+  - [≠] «Ecolalia» → «Apatía con aplanamiento afectivo»
+- **REAL_GEN_ASD_002_A · P1**
+  - [=] «Alucinaciones auditivas complejas» → «Alucinaciones auditivas complejas de comentario»
+  - [=] «Delirios de control» → «Delirios de control e influencia externa»
+  - [=] «Aplanamiento afectivo» → «Aplanamiento afectivo con pobreza de expresión»
+- **REAL_GEN_SLEEP_001_A · P1**
+  - [=] «Hipervigilancia nocturna» → «Hipervigilancia nocturna con dificultad para dormir»
+  - [=] «Hipersomnia diurna aislada» → «Hipersomnia diurna aislada con sueño nocturno normal»
+  - [=] «Parálisis total al despertar» → «Parálisis total al despertar con alucinaciones»
+- **REAL_GEN_HIST_001_A · P1**
+  - [=] «Modelo sobrenatural y moral» → «Modelo sobrenatural y moral basado en la posesión»
+  - [=] «Institucionalización asilar exclusiva» → «Institucionalización asilar exclusiva y a largo plazo»
+  - [=] «Enfoque puramente psicodinámico» → «Enfoque puramente psicodinámico sin fármacos ni familia»
+- **EDU_01_HIST · P1**
+  - [=] «Higiene deficiente» → «Higiene personal deficiente y desaliño»
+  - [=] «Latencia del discurso» → «Latencia del discurso con respuestas breves»
+  - [=] «Contacto visual pobre» → «Contacto visual pobre y mirada evasiva»
+- **EDU_01_HIST · P2**
+  - [=] «Resonancia magnética funcional (fMRI)» → «Resonancia magnética funcional (fMRI) cerebral»
+  - [=] «Punción lumbar inmediata» → «Punción lumbar inmediata con estudio de LCR»
+  - [=] «Electroencefalograma (EEG) de rutina» → «Electroencefalograma (EEG) de rutina en vigilia»
+- **EDU_03_AFECTO · P1**
+  - [=] «Con ansiedad» → «Con angustia ansiosa»
+  - [=] «Patrón estacional» → «Con patrón estacional»
+- **EDU_03_AFECTO · P2**
+  - [=] «Despertar precoz» → «Despertar precoz al menos dos horas antes»
+  - [=] «Variación diurna matutina» → «Variación diurna con peor ánimo matutino»
+  - [=] «Anhedonia absoluta» → «Anhedonia absoluta sin reactividad del ánimo»
+- **EDU_04_ANSIEDAD · P1**
+  - [=] «Simulación» → «Simulación con fines de beneficio»
+  - [=] «Trastorno de personalidad» → «Trastorno de personalidad evitativa»
+- **EDU_04_ANSIEDAD · P2**
+  - [=] «Resonancia magnética» → «Resonancia magnética cerebral»
+  - [=] «Electroencefalograma» → «Electroencefalograma de rutina»
+- **EDU_05_TEPT · P2**
+  - [=] «Trastorno de Estrés Agudo» → «Trastorno de Estrés Agudo (primer mes)»
+  - [=] «Trastorno de Adaptación» → «Trastorno de Adaptación con ansiedad»
+  - [=] «Fobia específica» → «Fobia específica a estímulos del evento»
+- **EDU_06_NEURO · P1**
+  - [=] «Esquizofrenia» → «Esquizofrenia con síntomas negativos»
+  - [=] «TDAH exclusivamente» → «TDAH exclusivamente, sin otro trastorno»
+- **EDU_08_IMPULSOS · P2**
+  - [=] «Ignorar el riesgo por la presencia de culpa» → «Ignorar el riesgo porque el paciente expresa culpa y arrepentimiento»
+  - [=] «Sedación forzada preventiva» → «Sedación forzada preventiva de todo paciente con ira intensa»
+  - [=] «Confrontación directa durante la crisis» → «Confrontación directa y verbal durante la crisis de ira»
+- **EDU_10_SUBST · P2**
+  - [=] «Antidepresivos» → «Antidepresivos de acción rápida»
+  - [=] «Betabloqueadores aislados» → «Betabloqueadores como único fármaco»
+- **EDU_11_PSIC · P2**
+  - [=] «Trastorno depresivo mayor» → «Trastorno depresivo mayor, episodio recurrente grave»
+  - [=] «Trastorno de ansiedad generalizada» → «Trastorno de ansiedad generalizada con insomnio crónico»
+  - [=] «Trastorno de síntomas somáticos» → «Trastornos de síntomas somáticos y trastornos relacionados»
+- **EDU_12_ORG · P1**
+  - [=] «Sedación profunda inmediata» → «Sedación profunda inmediata con benzodiacepinas»
+  - [=] «Ingreso a unidad psiquiátrica» → «Ingreso inmediato a unidad psiquiátrica cerrada»
+  - [=] «Aumentar dosis de memantina» → «Aumentar la dosis de memantina y donepezilo»
+- **EDU_12_ORG · P2**
+  - [=] «La edad del paciente» → «La edad avanzada y los antecedentes médicos»
+  - [=] «La presencia de desorientación» → «La presencia de desorientación temporoespacial»
+  - [=] «El antecedente de Alzheimer» → «El antecedente de Alzheimer de varios años»
+- **EDU_17_SEXUAL · P1**
+  - [=] «Recaída depresiva» → «Recaída depresiva con anhedonia»
+  - [=] «Hipogonadismo primario» → «Hipogonadismo por déficit androgénico»
+  - [=] «Simulación» → «Simulación con beneficio secundario»
+- **EDU_17_SEXUAL · P2**
+  - [=] «La presencia de anorgasmia» → «La presencia de anorgasmia con deseo conservado»
+  - [=] «El uso de sertralina» → «El uso de sertralina desde hace varias semanas»
+  - [=] «La duración del tratamiento» → «La duración del tratamiento antidepresivo previo»
+- **EDU_20_TALLER · P2**
+  - [=] «Sedación excesiva solamente» → «Sedación excesiva como único efecto adverso»
+  - [=] «Mejoría inmediata del cuadro» → «Mejoría inmediata y completa del cuadro»
+  - [=] «Aumento de peso» → «Aumento de peso y alteraciones metabólicas»
+- **CLIN_001_PANICO · P1**
+  - [=] «Presencia de preocupación excesiva» → «Presencia de preocupación excesiva y persistente»
+  - [=] «Duración de al menos 6 meses» → «Duración de síntomas de al menos 6 meses seguidos»
+- **CLIN_003_ANOREXIA · P1**
+  - [=] «Miedo intenso a ganar peso» → «Miedo intenso a ganar peso o engordar»
+  - [=] «Amenorrea» → «Amenorrea de tres meses o más»
+- **CLIN_004_BULIMIA · P1**
+  - [=] «Presencia de atracones» → «Presencia de atracones recurrentes»
+  - [=] «Conductas compensatorias» → «Conductas compensatorias recurrentes»
+  - [=] «Preocupación por el peso» → «Preocupación excesiva por el peso»
+- **CLIN_005_TDM_ESPECIFICADOR · P1**
+  - [=] «Con rasgos melancólicos» → «Con características melancólicas»
+  - [=] «Con angustia ansiosa» → «Con angustia ansiosa moderada»
+  - [=] «Con patrón estacional» → «Con patrón estacional invernal»
+- **CLIN_010_TRASTORNO_FACTICIO · P1**
+  - [=] «Simulación» → «Simulación (malingering) con fin de lucro»
+  - [=] «Trastorno de síntomas somáticos» → «Trastorno de síntomas somáticos persistente»
+  - [=] «Trastorno facticio por poderes» → «Trastorno facticio impuesto a otro (por poderes)»
+- **CLIN_013_INSOMNIO · P1**
+  - [=] «Insomnio situacional agudo» → «Insomnio situacional agudo de menos de un mes»
+  - [=] «Trastorno de fase de sueño retardada» → «Trastorno del ritmo circadiano de fase retardada»
+  - [=] «Síndrome de piernas inquietas» → «Síndrome de piernas inquietas con inquietud nocturna»
+- **CLIN_015_TRASTORNO_PERSONALIDAD_LIMITE_CRITERIOS · P1**
+  - [=] «Cumple solo 2 criterios: inestabilidad afectiva y vacío» → «Cumple solo 2 criterios: inestabilidad afectiva y sensación de vacío»
+  - [=] «Cumple los 9 criterios del diagnóstico completo» → «Cumple los 9 criterios del trastorno límite de personalidad»
+- **CLIN_017_EFECTOS_ADVERSOS_ISRS · P1**
+  - [=] «Cambiar a un antidepresivo tricíclico» → «Cambiar a un antidepresivo tricíclico por intolerancia»
+- **CLIN_018_ANTIPSICOTICOS_METABOLICOS · P1**
+  - [=] «Solo peso y perímetro abdominal» → «Solo peso, talla y perímetro abdominal al inicio»
+  - [=] «Hemograma completo y función hepática» → «Hemograma completo, función hepática y electrolitos»
+  - [=] «Niveles de prolactina exclusivamente» → «Niveles de prolactina y de hormonas tiroideas exclusivamente»
+- **CLIN_019_LITIO_MONITOREO · P1**
+  - [=] «Toxicidad por litio independiente de interacción» → «Toxicidad por litio sin relación con otros fármacos»
+  - [=] «Efecto adverso del ibuprofeno (neurológico)» → «Efecto adverso neurológico directo del ibuprofeno»
+  - [=] «Progresión de enfermedad de base» → «Progresión de la enfermedad de base con nuevo episodio»
+- **CLIN_020_BENZODIACEPINAS_DEPENDENCIA · P1**
+  - [=] «Suspensión abrupta del alprazolam» → «Suspensión abrupta del alprazolam para evitar la tolerancia»
+  - [=] «Aumentar dosis de alprazolam a 4 mg/día» → «Aumentar la dosis de alprazolam a 4 mg/día para evitar síntomas»
+- **HOSP_007_INDICACIONES_TEC · P1**
+  - [=] «Distimia leve de larga evolución» → «Distimia leve de larga evolución sin ideación suicida ni deterioro funcional»
+  - [=] «Fobia específica a volar» → «Fobia específica a volar con ansiedad anticipatoria intensa»
+- **HOSP_011_PARADIGMA_REDUCCION_DAÑOS · P1**
+  - [=] «Internamiento forzoso hasta lograr desintoxicación» → «Internamiento forzoso hasta lograr la desintoxicación completa»
+  - [=] «Prohibición estricta de cualquier parafernalia» → «Prohibición estricta de cualquier parafernalia de consumo»
+  - [=] «Sanciones legales por posesión de consumo» → «Sanciones legales por posesión de sustancias para consumo propio»
+- **HOSP_014_COMPLICACION_ANTIPSICOTICOS · P1**
+  - [=] «Administrar un ISRS» → «Administrar un ISRS de inmediato»
+  - [=] «Observación solamente» → «Observación solamente 24 horas»
+- **HOSP_015_DELIRIUM_TREMENS_CLINICA · P1**
+  - [=] «Temblor distal fino con sudoración leve» → «Temblor distal fino con sudoración y taquicardia leves»
+  - [=] «Náuseas leves con anorexia matutina» → «Náuseas leves con anorexia y malestar matutino»
+- **HOSP_018_DEMENCIA_FRONTOTEMPORAL · P1**
+  - [=] «Depresión tardía» → «Depresión de inicio tardío»
+  - [=] «Tumor frontal» → «Tumor del lóbulo frontal»
+- **HOSP_019_TDAH_NIÑOS_CRITERIOS · P1**
+  - [=] «Sí, la inquietud en casa es suficiente» → «Sí, la inquietud en casa es suficiente para diagnosticar»
+  - [=] «Sí, porque tiene menos de 12 años» → «Sí, porque los síntomas aparecieron antes de los 12 años»
+- **HOSP_020_PSICOSIS_BREVE · P1**
+  - [=] «Esquizofrenia de inicio tardío» → «Esquizofrenia de inicio tardío con curso crónico»
+  - [=] «Trastorno afectivo bipolar» → «Trastorno afectivo bipolar con episodio maníaco»
+  - [=] «Trastorno esquizofreniforme» → «Trastorno esquizofreniforme de menos de seis meses»
+- **REAL_GEN_GAD_001_A · P1**
+  - [=] «Ataques de pánico recurrentes e inesperados» → «Ataques de pánico recurrentes e inesperados con miedo a más ataques»
+  - [=] «Miedo intenso a ser evaluado negativamente» → «Miedo intenso a ser evaluado negativamente en situaciones sociales»
+  - [=] «Conductas repetitivas para neutralizar la ansiedad» → «Conductas repetitivas para neutralizar la ansiedad o una obsesión»
+- **REAL_GEN_PTSD_003_A · P1**
+  - [=] «Trastorno de Estrés Agudo; las pesadillas pertenecen a la Evitación.» → «Trastorno de Estrés Agudo, por la duración inferior a un mes; las pesadillas pertenecen a la Evitación.»
+  - [=] «Trastorno de Adaptación; las pesadillas son un síntoma de activación.» → «Trastorno de Adaptación, por un estresor identificable; las pesadillas son un síntoma de activación.»
+  - [=] «Trastorno de Pánico; las pesadillas son un síntoma cognitivo.» → «Trastorno de Pánico, por la ansiedad intensa; las pesadillas son un síntoma cognitivo.»
+- **REAL_GEN_BIP_003_A · P1**
+  - [=] «Trastorno Ciclotímico» → «Trastorno Ciclotímico (oscilaciones crónicas)»
+  - [=] «Trastorno de Personalidad Límite» → «Trastorno de Personalidad Límite con labilidad»
+- **REAL_GEN_SUD_001_A · P1**
+  - [=] «1 criterio: solo se menciona el deseo de beber, sin otros datos de pérdida de control ni deterioro.» → «1 criterio: solo se menciona el deseo de beber, sin otros datos de pérdida de control, deterioro social ni consumo en situaciones de riesgo.»
+  - [=] «2 criterios: el consumo en situaciones físicamente peligrosas y los síntomas de abstinencia al suspender.» → «2 criterios: el consumo en situaciones físicamente peligrosas y los síntomas de abstinencia al suspender el consumo de alcohol.»
+  - [=] «3 criterios: la tolerancia, la abstinencia y el consumo continuado a pesar de los problemas médicos y psicológicos.» → «3 criterios: la tolerancia, la abstinencia y el consumo continuado a pesar de los problemas médicos, psicológicos y laborales asociados.»
+- **REAL_GEN_NCD_001_A · P1**
+  - [=] «La edad del paciente es superior a 65 años.» → «La edad del paciente es superior a 65 años y hay antecedentes familiares.»
+  - [=] «El paciente tiene dificultades para recordar nombres.» → «El paciente tiene dificultades para recordar nombres de personas conocidas y fechas recientes.»
+  - [=] «El inicio del deterioro fue repentino.» → «El inicio del deterioro fue repentino y con fluctuaciones durante el día.»
+- **NEW_005_SOMATIC_SYMPTOM · P1**
+  - [=] «La falsificación o producción intencional de síntomas para asumir el rol de enfermo» → «La falsificación o producción intencional de síntomas para asumir el rol de enfermo y obtener atención»
+  - [=] «Un beneficio externo evidente, como evitar el trabajo, por estar enferma» → «Un beneficio externo evidente, como evitar el trabajo o conseguir una compensación, por estar enferma»
+- **NEW_006_PROLONGED_GRIEF · P1**
+  - [=] «Trastorno depresivo mayor; la anhedonia global y baja autoestima» → «Trastorno depresivo mayor; la anhedonia global, la baja autoestima y el insomnio»
+  - [=] «Duelo normal; la ausencia de deterioro» → «Duelo normal; la ausencia de deterioro funcional y la mejoría con el tiempo»
+  - [=] «Trastorno de adaptación; el estresor identificable» → «Trastorno de adaptación; el estresor identificable y el inicio en los tres meses siguientes»
+- **NEW_007_AGORAPHOBIA · P1**
+  - [=] «Miedo a la evaluación negativa y la humillación social» → «Miedo a la evaluación negativa y la humillación social en público»
+  - [=] «Miedo a una enfermedad grave específica» → «Miedo a padecer una enfermedad grave específica como cáncer»
+  - [=] «Miedo intenso a un objeto o animal concreto» → «Miedo intenso y desproporcionado a un objeto o animal concreto»
+- **EDU_19_PERS · P2**
+  - [=] «Ignorar para no reforzar la conducta» → «Ignorar para no reforzar la conducta de autolesión»
+  - [=] «Hospitalización involuntaria inmediata» → «Hospitalización involuntaria inmediata sin evaluar»
+  - [=] «Prescribir benzodiacepinas sin límite» → «Prescribir benzodiacepinas sin límite de plazo»
+- **HOSP_005_ESQUIZOFRENIA_PROGNOSTICO · P1**
+  - [=] «Varón de 18 años con inicio insidioso y aislamiento social de años» → «Varón de 18 años con inicio insidioso y aislamiento social desde hace años»
+  - [=] «Paciente con predominio de síntomas negativos (alogia, avolición)» → «Paciente con predominio de síntomas negativos (alogia, avolición, aplanamiento)»
+  - [=] «Paciente con antecedentes familiares directos de esquizofrenia» → «Paciente con antecedentes familiares directos de esquizofrenia en dos parientes»
+- **REAL_GEN_SUI_002_A · P1**
+  - [C] correcta «Desesperanza» → «Desesperanza persistente»
+- **REAL_GEN_ADHD_001_A · P1**
+  - [C] correcta «Dificultad para sostener la atención» → «Dificultad para sostener la atención en tareas largas»
+- **REAL_GEN_ADHD_002_A · P1**
+  - [C] correcta «Déficits en funciones ejecutivas» → «Déficits en funciones ejecutivas y autorregulación»
+- **REAL_GEN_BIP_002_A · P1**
+  - [=] «Benzodiacepinas» → «Benzodiacepinas (ansiolíticos)»
+  - [=] «Estimulantes» → «Estimulantes (metilfenidato)»
+  - [C] correcta «Litio» → «Litio (estabilizador del ánimo)»
+- **REAL_GEN_PTSD_001_A · P1**
+  - [C] correcta «Recuerdos intrusivos o flashbacks» → «Recuerdos intrusivos, pesadillas o flashbacks»
+- **EDU_05_TEPT · P1**
+  - [=] «Evitación activa de lugares y personas asociados al trauma» → «Evitación activa de lugares asociados al trauma»
+  - [=] «Irritabilidad y arrebatos de enojo sin provocación» → «Irritabilidad y arrebatos de enojo»
+  - [=] «Anhedonia y desapego respecto de los demás» → «Anhedonia y desapego de los demás»
+  - [C] correcta «Flashbacks (reexperimentación)» → «Flashbacks (reexperimentación del trauma)»
+- **EDU_10_SUBST · P1**
+  - [C] correcta «Delirium Tremens» → «Delirium Tremens (abstinencia)»
+- **HOSP_002_DEMENCIA_VASCULAR · P1**
+  - [C] correcta «Demencia vascular» → «Demencia de origen vascular»
+- **HOSP_003_DEPRESION_POSTPARTO · P1**
+  - [C] correcta «Depresión postparto» → «Depresión posparto mayor»
+- **HOSP_004_MANIA_CRITERIOS · P1**
+  - [=] «Episodio hipomaníaco» → «Episodio hipomaníaco (bipolar II)»
+  - [C] correcta «Episodio maníaco» → «Episodio maníaco (bipolar I)»
+- **HOSP_010_INTOXICACION_LITIO · P1**
+  - [C] correcta «Hemodiálisis» → «Hemodiálisis urgente por nivel tóxico»
+- **REAL_GEN_PANIC_001_A · P1**
+  - [=] «Fobia Específica» → «Fobia Específica de tipo situacional»
+  - [C] correcta «Trastorno de Pánico» → «Trastorno de pánico recurrente»
+- **NEW_002_LEWY · P1**
+  - [C] correcta «Demencia con cuerpos de Lewy» → «Demencia con cuerpos de Lewy; la sensibilidad a D2»
+- **NEW_003_TOURETTE · P1**
+  - [=] «Tics presentes solo durante episodios de estrés agudo» → «Tics solo durante episodios de estrés agudo»
+  - [=] «Tics vocales únicamente, de inicio en la adultez» → «Tics vocales únicamente, de inicio adulto»
+  - [C] correcta «Tics motores y vocales por >1 año» → «Tics motores y vocales por más de un año»
