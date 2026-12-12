@@ -666,3 +666,142 @@ Son fuentes secundarias: ninguna sustituye al manual DSM-5-TR. Para un currícul
 - **Especificadores del TOC (CLIN_007).** El DSM-5 incluye tres de insight (bueno o regular, pobre, ausente o creencias delirantes) y, por separado, el especificador «relacionado con tics» (Stein et al., 2019, doi:10.1038/s41572-019-0102-3; Brander et al., doi:10.1038/s41380-019-0532-z). «Insight sobrevalorado» no figura entre ellos, y «tic-related» es de otra dimensión: coincide con lo decidido al rechazar ambas filas de F.
 - **Catatonia (EDU_20).** La guía de la British Association for Psychopharmacology indica que los antagonistas D2 pueden empeorar la catatonia y desencadenar SNM, y que en la catatonia maligna se suspendan (Rogers et al., 2023, doi:10.1177/02698811231158232). El tratamiento de primera línea son las benzodiacepinas (lorazepam) y/o la TEC (Rogers et al., doi:10.7861/clinmed.2023-0113). Matiz para el texto firmado: la evidencia dice «pueden empeorar», no «empeoran»; en algunos pacientes con esquizofrenia los antipsicóticos son útiles (Hirjak et al., 2024, doi:10.1038/s41572-024-00534-w). El why-not de «Mejoría inmediata del cuadro» dice «los antipsicóticos la empeoran o precipitan SNM»: conviene suavizarlo a «pueden empeorarla o precipitar SNM». No se cambió porque la fila está firmada.
 - **Respuesta a benzodiacepinas.** Un metaanálisis reciente da una respuesta global del 77 % (dentro del rango «66–100 %» citado en la revisión del Bloque 1) y una remisión del 55 % (Bot et al., doi:10.1111/acps.70102): conviene no presentar el rango como tasa de remisión.
+
+---
+
+## Ronda 2 · Sesgo de longitud (sección G, 123 filas, SIN firmar)
+
+Las 33 preguntas cuya correcta era ≥2× más larga que el promedio de los distractores. Se proponen distractores más largos (no se toca la correcta). Columna `firma_clinica` vacía: decide fila por fila. Las filas de `explanation.why_not` van después de su distractor y se firman juntas. Marca: **[=]** mismo significado, solo se precisa; **[≠]** significado distinto, revisar plausibilidad clínica.
+
+- **REAL_GEN_SCH_001_A · P1**
+  - [≠] «Insomnio de conciliación» → «Aplanamiento afectivo, alogia y abulia»
+  - [≠] «Crisis de pánico» → «Deterioro de la memoria y de la atención sostenida»
+  - [≠] «Compulsiones de limpieza» → «Ánimo expansivo con menor necesidad de dormir»
+- **REAL_GEN_DEP_001_A · P1**
+  - [≠] «Déficit de atención» → «Insomnio o hipersomnia casi todos los días»
+  - [≠] «Tics motores» → «Pérdida de peso o disminución del apetito»
+  - [≠] «Ecolalia» → «Fatiga o pérdida de energía casi diarias»
+- **REAL_GEN_ADHD_001_A · P1**
+  - [≠] «Alucinaciones auditivas» → «Dificultad para esperar su turno en situaciones sociales»
+  - [≠] «Delirio persecutorio» → «Habla excesiva e inquietud motora constante»
+  - [≠] «Anhedonia» → «Interrumpir o entrometerse en actividades ajenas»
+- **REAL_GEN_ADHD_002_A · P1**
+  - [≠] «Hipervigilancia autonómica» → «Deterioro grave de la memoria episódica»
+  - [≠] «Fatiga crónica» → «Pérdida progresiva de la capacidad de lenguaje»
+  - [≠] «Logorrea» → «Dificultad primaria para reconocer objetos con la vista»
+- **REAL_GEN_DELIR_001_A · P1**
+  - [≠] «Hipervigilancia aislada» → «Inicio insidioso con deterioro progresivo de la memoria»
+  - [≠] «Fatiga crónica» → «Curso crónico estable con nivel de conciencia conservado»
+  - [≠] «Deterioro de memoria a largo plazo» → «Alucinaciones auditivas con orientación plenamente conservada»
+- **REAL_GEN_ASD_001_A · P1**
+  - [≠] «Hipervigilancia autonómica» → «Insistencia en rutinas y patrones ritualizados de conducta»
+  - [≠] «Fatiga crónica» → «Hiper o hiporreactividad a estímulos sensoriales»
+  - [≠] «Logorrea» → «Intereses muy restringidos y fijos de intensidad anormal»
+- **REAL_GEN_PTSD_001_A · P1**
+  - [≠] «Aplanamiento afectivo» → «Evitación persistente de recuerdos o lugares»
+  - [≠] «Fuga de ideas» → «Hipervigilancia y respuesta de sobresalto»
+  - [≠] «Verborrea» → «Creencias negativas persistentes sobre uno mismo»
+- **REAL_GEN_SEX_001_A · P1**
+  - [≠] «Alucinaciones visuales» → «Excitación intensa por objetos o conductas atípicas»
+  - [≠] «Fuga de ideas» → «Malestar persistente con la propia identidad de género»
+  - [≠] «Compulsiones» → «Exhibición de los genitales ante desconocidos»
+- **EDU_05_TEPT · P1**
+  - [=] «Evitación de lugares» → «Evitación activa de lugares y personas asociados al trauma»
+  - [=] «Irritabilidad» → «Irritabilidad y arrebatos de enojo sin provocación»
+  - [=] «Anhedonia» → «Anhedonia y desapego respecto de los demás»
+- **EDU_06_NEURO · P2**
+  - [=] «Conflicto laboral reciente» → «Conflicto laboral reciente con compañeros y jefatura»
+  - [=] «Respuesta a ISRS» → «Buena respuesta previa a ISRS por ansiedad social»
+  - [=] «Puntaje alto en escala de tamizaje aislada» → «Puntaje alto en una escala de tamizaje autoaplicada aislada»
+- **EDU_07_TDAH · P2**
+  - [=] «Presencia de distracción» → «Distracción marcada y desorganización en las tareas»
+  - [=] «Quejas de memoria» → «Quejas de memoria y olvidos en la vida diaria»
+  - [=] «Inquietud motora» → «Inquietud motora e impulsividad verbal»
+- **EDU_09_TOC · P1**
+  - [=] «Obtener placer directo (refuerzo positivo)» → «Obtener placer o gratificación directa de la conducta (refuerzo positivo)»
+  - [=] «Higiene real necesaria» → «Mantener una higiene realmente necesaria frente a un riesgo real»
+  - [=] «Confirmar una idea delirante» → «Verificar y sostener una idea delirante de contaminación»
+- **EDU_09_TOC · P2**
+  - [=] «El contenido de contaminación (es común)» → «El contenido de contaminación, que es el más frecuente»
+  - [=] «La presencia de insight» → «La presencia de buena introspección sobre lo irracional»
+  - [=] «El lavado post-comida» → «Lavarse las manos después de comer y de ir al baño»
+- **EDU_11_PSIC · P1**
+  - [=] «Afecto restringido» → «Afecto restringido y pobreza del discurso»
+  - [=] «Aislamiento social» → «Aislamiento social progresivo y abulia»
+  - [=] «Deterioro escolar» → «Deterioro del rendimiento escolar y de la higiene»
+- **EDU_18_TCA · P1**
+  - [=] «Presencia de lanugo» → «Lanugo y pelo fino en el tronco y los brazos»
+  - [=] «Amenorrea secundaria» → «Amenorrea secundaria de varios meses de evolución»
+  - [=] «Deseo de hacer ejercicio» → «Ejercicio compulsivo con negación de la enfermedad»
+- **EDU_18_TCA · P2**
+  - [=] «Ganancia de peso excesiva inmediata» → «Ganancia de peso excesiva y rápida que lleve a obesidad»
+  - [=] «Desarrollo de diabetes tipo 2» → «Desarrollo de diabetes mellitus tipo 2 por resistencia a la insulina»
+  - [=] «Hipotiroidismo» → «Hipotiroidismo secundario a la ganancia de peso»
+- **EDU_20_TALLER · P1**
+  - [=] «Administración de Haloperidol» → «Prueba de desafío con Haloperidol (antipsicótico)»
+  - [=] «Antidepresivos» → «Inicio de un ISRS a dosis estándar (antidepresivo)»
+  - [=] «Estimulación magnética» → «Estimulación magnética transcraneal repetitiva (EMTr)»
+- **EDU_21_ANSIEDAD_GAD · P1**
+  - [=] «Trastorno de Pánico» → «Trastorno de pánico con ataques espontáneos»
+  - [=] «Depresión Melancólica» → «Depresión mayor con características melancólicas»
+  - [=] «Tirotoxicosis» → «Tirotoxicosis (hipertiroidismo) como causa orgánica»
+- **EDU_21_ANSIEDAD_GAD · P2**
+  - [=] «Miedo a morir inminente» → «Miedo a morir inminente durante una crisis»
+  - [=] «Compulsiones» → «Compulsiones para aliviar la ansiedad»
+  - [=] «Evitación social» → «Evitación social por miedo al juicio de los demás»
+- **CLIN_002_FOBIA_SOCIAL · P1**
+  - [=] «Trastorno de pánico con agorafobia» → «Trastorno de pánico con agorafobia y ataques inesperados»
+  - [=] «Trastorno de ansiedad generalizada» → «Trastorno de ansiedad generalizada con preocupación difusa»
+  - [=] «Mutismo selectivo» → «Mutismo selectivo con inhibición del habla en público»
+- **CLIN_006_TRASTORNO_ADAPTACION · P1**
+  - [=] «Trastorno depresivo mayor» → «Trastorno depresivo mayor, episodio único moderado»
+  - [=] «Duelo normal» → «Duelo normal con tristeza proporcionada al evento»
+  - [=] «Trastorno de estrés postraumático» → «Trastorno de estrés postraumático tras un evento amenazante»
+- **CLIN_008_HIPOCONDRIA · P1**
+  - [=] «Trastorno de síntomas somáticos» → «Trastorno de síntomas somáticos con predominio de dolor»
+  - [=] «Trastorno facticio» → «Trastorno facticio con producción intencional de síntomas»
+  - [=] «Simulación» → «Simulación con fines de beneficio externo evidente»
+- **CLIN_009_CONVERSION · P1**
+  - [=] «Esclerosis múltiple» → «Esclerosis múltiple con brote motor en la pierna»
+  - [=] «Miastenia gravis» → «Miastenia gravis con debilidad fluctuante y fatigable»
+  - [=] «Lesión de neurona motora superior» → «Lesión de neurona motora superior con espasticidad focal»
+- **CLIN_011_ABSTINENCIA_ALCOHOL · P1**
+  - [=] «Haloperidol IM» → «Haloperidol IM en monoterapia para controlar la agitación»
+  - [=] «Carbamazepina sola» → «Carbamazepina en monoterapia como única medida anticonvulsivante»
+  - [=] «Beta-bloqueadores como única terapia» → «Beta-bloqueadores como única terapia para el temblor y la taquicardia»
+- **CLIN_015_TRASTORNO_PERSONALIDAD_LIMITE_CRITERIOS · P1**
+  - [=] «Cumple solo 2 criterios» → «Cumple solo 2 criterios: inestabilidad afectiva y vacío»
+  - [=] «Cumple 3 criterios» → «Cumple 3 criterios: inestabilidad afectiva, vacío y autolesiones»
+  - [=] «Cumple los 9 criterios» → «Cumple los 9 criterios del diagnóstico completo»
+- **HOSP_001_DELIRIUM_UCI · P1**
+  - [=] «Sedación profunda con propofol» → «Sedación profunda con propofol para controlar la agitación de inmediato»
+  - [=] «Administrar lorazepam 2 mg IV» → «Administrar lorazepam 2 mg IV como primera medida para calmar al paciente»
+  - [=] «Sujeción mecánica de cuatro puntos inmediatamente» → «Sujeción mecánica de cuatro puntos inmediata para proteger la sonda»
+- **HOSP_008_SINDROME_NEUROLEPTICO_MALIGNO · P1**
+  - [=] «Hipopotasemia severa» → «Hipopotasemia severa con alteraciones del ECG»
+  - [=] «Linfocitosis con eosinofilia» → «Linfocitosis con eosinofilia en el hemograma»
+  - [=] «Trombocitosis» → «Trombocitosis reactiva marcada en el hemograma»
+- **HOSP_013_TCA_BULIMIA_SIGNOS · P1**
+  - [=] «Anorexia nerviosa restrictiva» → «Anorexia nerviosa de tipo restrictivo con pérdida de peso»
+  - [=] «Parotiditis viral (paperas)» → «Parotiditis viral (paperas) con fiebre y dolor local»
+  - [=] «Sialolitiasis» → «Sialolitiasis (litiasis salival) con obstrucción ductal»
+- **HOSP_015_DELIRIUM_TREMENS_CLINICA · P1**
+  - [=] «Temblor distal fino» → «Temblor distal fino con sudoración leve»
+  - [=] «Ansiedad subjetiva» → «Ansiedad subjetiva con insomnio de conciliación»
+  - [=] «Náuseas leves» → «Náuseas leves con anorexia matutina»
+- **HOSP_017_REACCION_COCAINA · P1**
+  - [=] «Diazepam» → «Diazepam (Benzodiacepina)»
+  - [=] «Nitroglicerina» → «Nitroglicerina (Vasodilatador)»
+  - [=] «Aspirina» → «Aspirina (Antiagregante)»
+- **REAL_GEN_SUD_001_A · P1**
+  - [=] «1 criterio: solo se menciona el deseo de beber.» → «1 criterio: solo se menciona el deseo de beber, sin otros datos de pérdida de control ni deterioro.»
+  - [=] «2 criterios: el consumo en situaciones peligrosas y la abstinencia.» → «2 criterios: el consumo en situaciones físicamente peligrosas y los síntomas de abstinencia al suspender.»
+  - [=] «3 criterios: la tolerancia, la abstinencia y el consumo a pesar de los problemas.» → «3 criterios: la tolerancia, la abstinencia y el consumo continuado a pesar de los problemas médicos y psicológicos.»
+- **NEW_005_SOMATIC_SYMPTOM · P1**
+  - [=] «El miedo persistente a tener una enfermedad grave como cáncer» → «El miedo persistente y desproporcionado a tener una enfermedad grave, como un cáncer oculto»
+  - [=] «La falsificación intencional de los síntomas» → «La falsificación o producción intencional de síntomas para asumir el rol de enfermo»
+  - [=] «Un beneficio externo evidente por estar enferma» → «Un beneficio externo evidente, como evitar el trabajo, por estar enferma»
+- **NEW_008_SCHIZOAFFECTIVE · P1**
+  - [=] «La concurrencia de psicosis y episodio depresivo» → «La concurrencia de síntomas psicóticos y un episodio depresivo mayor durante el cuadro»
+  - [=] «La duración total del cuadro de 6 semanas» → «Una duración total del cuadro de 6 semanas desde el inicio de los síntomas»
+  - [=] «El contenido persecutorio de los delirios» → «El contenido persecutorio de los delirios, con bajo funcionamiento global»
