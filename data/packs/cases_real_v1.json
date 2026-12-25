@@ -7,7 +7,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -57,7 +57,8 @@
     "rdoc": [
       "Cognitive Systems"
     ],
-    "display_title": "Psicosis y Criterios Clínicos: Fenomenología y Criterios"
+    "display_title": "Psicosis y Criterios Clínicos: Fenomenología y Criterios",
+    "patient": null
   },
   {
     "case_id": "REAL_GEN_SCH_002_A",
@@ -67,7 +68,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -119,7 +120,8 @@
       "Cognitive Systems",
       "Negative Valence Systems"
     ],
-    "display_title": "Psicosis y Criterios Clínicos: Heterogeneidad Clínica"
+    "display_title": "Psicosis y Criterios Clínicos: Heterogeneidad Clínica",
+    "patient": null
   },
   {
     "case_id": "REAL_GEN_SUI_001_A",
@@ -129,7 +131,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -180,7 +182,8 @@
     "rdoc": [
       "Negative Valence Systems",
       "Cognitive Systems"
-    ]
+    ],
+    "patient": null
   },
   {
     "case_id": "REAL_GEN_SUI_002_A",
@@ -190,7 +193,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -239,7 +242,8 @@
     },
     "rdoc": [
       "Negative Valence Systems"
-    ]
+    ],
+    "patient": null
   },
   {
     "case_id": "REAL_GEN_DEP_001_A",
@@ -249,7 +253,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -301,7 +305,8 @@
       "Negative Valence Systems",
       "Arousal/Regulatory Systems"
     ],
-    "display_title": "Adulto con dos semanas de tristeza: ¿qué criterio pesa más?"
+    "display_title": "Adulto con dos semanas de tristeza: ¿qué criterio pesa más?",
+    "patient": null
   },
   {
     "case_id": "REAL_GEN_ADHD_001_A",
@@ -311,7 +316,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -363,7 +368,8 @@
       "Cognitive Systems",
       "Positive Valence Systems"
     ],
-    "display_title": "Trastorno del Neurodesarrollo: Fenotipo y Evolución"
+    "display_title": "Trastorno del Neurodesarrollo: Fenotipo y Evolución",
+    "patient": null
   },
   {
     "case_id": "REAL_GEN_ADHD_002_A",
@@ -373,7 +379,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -423,7 +429,8 @@
     "rdoc": [
       "Cognitive Systems"
     ],
-    "display_title": "Trastorno del Neurodesarrollo: Diagnóstico y Circuitos"
+    "display_title": "Trastorno del Neurodesarrollo: Diagnóstico y Circuitos",
+    "patient": null
   },
   {
     "case_id": "REAL_GEN_DELIR_001_A",
@@ -433,7 +440,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -484,7 +491,8 @@
     "rdoc": [
       "Cognitive Systems",
       "Arousal/Regulatory Systems"
-    ]
+    ],
+    "patient": null
   },
   {
     "case_id": "REAL_GEN_DELIR_002_A",
@@ -494,7 +502,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -545,7 +553,8 @@
     "rdoc": [
       "Cognitive Systems",
       "Arousal/Regulatory Systems"
-    ]
+    ],
+    "patient": null
   },
   {
     "case_id": "REAL_GEN_BIP_001_A",
@@ -555,7 +564,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -611,7 +620,8 @@
       "Cognitive Systems",
       "Negative Valence Systems"
     ],
-    "display_title": "Trastorno del Afecto: Definiciones"
+    "display_title": "Trastorno del Afecto: Definiciones",
+    "patient": null
   },
   {
     "case_id": "REAL_GEN_BIP_002_A",
@@ -621,7 +631,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -675,7 +685,12 @@
       "Arousal/Regulatory Systems",
       "Cognitive Systems"
     ],
-    "display_title": "Trastorno del Afecto: Neurobiología y Manejo"
+    "display_title": "Trastorno del Afecto: Neurobiología y Manejo",
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "REAL_GEN_ASD_001_A",
@@ -685,7 +700,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -734,7 +749,8 @@
     },
     "rdoc": [
       "Social Processes"
-    ]
+    ],
+    "patient": null
   },
   {
     "case_id": "REAL_GEN_ASD_002_A",
@@ -744,7 +760,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -793,7 +809,8 @@
     },
     "rdoc": [
       "Social Processes"
-    ]
+    ],
+    "patient": null
   },
   {
     "case_id": "REAL_GEN_PTSD_001_A",
@@ -803,7 +820,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -852,7 +869,8 @@
     },
     "rdoc": [
       "Negative Valence Systems"
-    ]
+    ],
+    "patient": null
   },
   {
     "case_id": "REAL_GEN_PTSD_002_A",
@@ -862,7 +880,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -911,7 +929,8 @@
     },
     "rdoc": [
       "Negative Valence Systems"
-    ]
+    ],
+    "patient": null
   },
   {
     "case_id": "REAL_GEN_SLEEP_001_A",
@@ -921,7 +940,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -970,7 +989,8 @@
     },
     "rdoc": [
       "Arousal/Regulatory Systems"
-    ]
+    ],
+    "patient": null
   },
   {
     "case_id": "REAL_GEN_SEX_001_A",
@@ -980,7 +1000,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -1029,7 +1049,8 @@
     },
     "rdoc": [
       "Cognitive Systems"
-    ]
+    ],
+    "patient": null
   },
   {
     "case_id": "REAL_GEN_HIST_001_A",
@@ -1039,7 +1060,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -1084,7 +1105,12 @@
       ],
       "take_home": "La psiquiatría moderna no rechaza lo biológico ni lo social, sino que los integra bajo el paraguas de la evidencia científica."
     },
-    "rdoc": []
+    "rdoc": [],
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "EDU_01_HIST",
@@ -1176,7 +1202,12 @@
     },
     "rdoc": [
       "Cognitive Systems"
-    ]
+    ],
+    "patient": {
+      "sprite": "joven",
+      "rhythm": "normal",
+      "label": "Paciente, 28 años"
+    }
   },
   {
     "case_id": "EDU_03_AFECTO",
@@ -1260,7 +1291,12 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Depresión con insomnio terminal y pérdida de peso"
+    "display_title": "Depresión con insomnio terminal y pérdida de peso",
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Paciente, 50 años"
+    }
   },
   {
     "case_id": "EDU_04_ANSIEDAD",
@@ -1343,7 +1379,12 @@
     },
     "rdoc": [
       "Negative Valence Systems"
-    ]
+    ],
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "tachy",
+      "label": "Mujer, 32 años"
+    }
   },
   {
     "case_id": "EDU_05_TEPT",
@@ -1426,7 +1467,12 @@
     },
     "rdoc": [
       "Negative Valence Systems"
-    ]
+    ],
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "EDU_06_NEURO",
@@ -1519,7 +1565,12 @@
     "rdoc": [
       "Social Processes"
     ],
-    "display_title": "Adulto con literalidad y rutinas rígidas desde la infancia"
+    "display_title": "Adulto con literalidad y rutinas rígidas desde la infancia",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Ingeniero, 35 años"
+    }
   },
   {
     "case_id": "EDU_07_TDAH",
@@ -1616,7 +1667,12 @@
       "Cognitive Systems",
       "Positive Valence Systems"
     ],
-    "display_title": "Trastorno del Neurodesarrollo: Fenotipo Adulto"
+    "display_title": "Trastorno del Neurodesarrollo: Fenotipo Adulto",
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Mujer adulta"
+    }
   },
   {
     "case_id": "EDU_08_IMPULSOS",
@@ -1713,7 +1769,12 @@
       "Negative Valence Systems",
       "Positive Valence Systems"
     ],
-    "display_title": "Estallidos de ira breves con remordimiento posterior"
+    "display_title": "Estallidos de ira breves con remordimiento posterior",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Hombre adulto"
+    }
   },
   {
     "case_id": "EDU_09_TOC",
@@ -1806,7 +1867,12 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Ansiedad y Conductas Repetitivas: Función de la Compulsión"
+    "display_title": "Ansiedad y Conductas Repetitivas: Función de la Compulsión",
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "EDU_10_SUBST",
@@ -1902,7 +1968,12 @@
       "Arousal/Regulatory Systems",
       "Cognitive Systems"
     ],
-    "display_title": "Agitación con fiebre a las 48 h de suspender alcohol"
+    "display_title": "Agitación con fiebre a las 48 h de suspender alcohol",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "tachy",
+      "label": "Hombre adulto"
+    }
   },
   {
     "case_id": "EDU_11_PSIC",
@@ -1984,7 +2055,12 @@
     },
     "rdoc": [
       "Cognitive Systems"
-    ]
+    ],
+    "patient": {
+      "sprite": "joven",
+      "rhythm": "normal",
+      "label": "Paciente, 19 años"
+    }
   },
   {
     "case_id": "EDU_12_ORG",
@@ -2070,7 +2146,12 @@
       "Cognitive Systems",
       "Arousal/Regulatory Systems"
     ],
-    "display_title": "Anciano con agitación súbita y fiebre"
+    "display_title": "Anciano con agitación súbita y fiebre",
+    "patient": {
+      "sprite": "anciana",
+      "rhythm": "tachy",
+      "label": "Paciente, 85 años"
+    }
   },
   {
     "case_id": "EDU_16_URGENCIAS",
@@ -2164,7 +2245,12 @@
     "rdoc": [
       "Cognitive Systems"
     ],
-    "display_title": "Urgencias: Toxicidad por Psicofármacos"
+    "display_title": "Urgencias: Toxicidad por Psicofármacos",
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "tachy",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "EDU_17_SEXUAL",
@@ -2258,7 +2344,12 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Sexualidad: Efectos Adversos de Antidepresivos"
+    "display_title": "Sexualidad: Efectos Adversos de Antidepresivos",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "EDU_18_TCA",
@@ -2351,7 +2442,11 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Conducta Alimentaria: Criterios de Ingreso en Trastorno de la Conducta Alimentaria"
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "brady",
+      "label": "Adolescente"
+    }
   },
   {
     "case_id": "EDU_19_PERS",
@@ -2447,7 +2542,11 @@
       "Negative Valence Systems",
       "Positive Valence Systems"
     ],
-    "display_title": "Personalidad: Rasgos de la Personalidad (Trastorno de la Personalidad)"
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Mujer adulta"
+    }
   },
   {
     "case_id": "EDU_20_TALLER",
@@ -2533,7 +2632,12 @@
       "Arousal/Regulatory Systems",
       "Sensorimotor Systems"
     ],
-    "display_title": "Alteraciones Psicomotoras: Diagnóstico y Manejo"
+    "display_title": "Alteraciones Psicomotoras: Diagnóstico y Manejo",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "brady",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "EDU_21_ANSIEDAD_GAD",
@@ -2617,7 +2721,12 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Ansiedad y Preocupación (Trastorno de Ansiedad): Diferencial"
+    "display_title": "Ansiedad y Preocupación (Trastorno de Ansiedad): Diferencial",
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Paciente, 27 años"
+    }
   },
   {
     "case_id": "CLIN_001_PANICO",
@@ -2627,7 +2736,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -2677,7 +2786,8 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Urgencias de Ansiedad: Crisis vs. Ansiedad y Preocupación"
+    "display_title": "Urgencias de Ansiedad: Crisis vs. Ansiedad y Preocupación",
+    "patient": null
   },
   {
     "case_id": "CLIN_002_FOBIA_SOCIAL",
@@ -2687,7 +2797,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -2737,7 +2847,12 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Miedo a exponer en clase y ser evaluado"
+    "display_title": "Miedo a exponer en clase y ser evaluado",
+    "patient": {
+      "sprite": "joven",
+      "rhythm": "normal",
+      "label": "Estudiante"
+    }
   },
   {
     "case_id": "CLIN_003_ANOREXIA",
@@ -2747,7 +2862,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -2797,7 +2912,11 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Trastorno de la Conducta Alimentaria Nerviosa: Criterios Diagnósticos"
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "brady",
+      "label": "Adolescente, 15 años"
+    }
   },
   {
     "case_id": "CLIN_004_BULIMIA",
@@ -2807,7 +2926,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -2857,7 +2976,11 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Caso Clínico: Mujer de 22 años"
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Mujer, 22 años"
+    }
   },
   {
     "case_id": "CLIN_005_TDM_ESPECIFICADOR",
@@ -2867,7 +2990,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -2917,7 +3040,12 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Trastorno del Estado de Ánimo: Especificador Atípico"
+    "display_title": "Trastorno del Estado de Ánimo: Especificador Atípico",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "CLIN_006_TRASTORNO_ADAPTACION",
@@ -2927,7 +3055,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -2977,7 +3105,11 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Caso Clínico: Mujer de 30 años"
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Mujer, 30 años"
+    }
   },
   {
     "case_id": "CLIN_007_TOC_INSIGHT",
@@ -2987,7 +3119,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -3037,7 +3169,12 @@
     "rdoc": [
       "Cognitive Systems"
     ],
-    "display_title": "Niveles de reconocimiento de irracionalidad en TOC"
+    "display_title": "Niveles de reconocimiento de irracionalidad en TOC",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "CLIN_008_HIPOCONDRIA",
@@ -3047,7 +3184,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -3097,7 +3234,12 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Miedo persistente a tener cáncer pese a pruebas negativas"
+    "display_title": "Miedo persistente a tener cáncer pese a pruebas negativas",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "CLIN_009_CONVERSION",
@@ -3107,7 +3249,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -3157,7 +3299,11 @@
     "rdoc": [
       "Sensorimotor Systems"
     ],
-    "display_title": "Caso Clínico: Mujer de 25 años"
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Mujer, 25 años"
+    }
   },
   {
     "case_id": "CLIN_010_TRASTORNO_FACTICIO",
@@ -3167,7 +3313,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -3217,7 +3363,12 @@
     "rdoc": [
       "Cognitive Systems"
     ],
-    "display_title": "Trastorno Facticio (Síndrome de Münchausen)"
+    "display_title": "Trastorno Facticio (Síndrome de Münchausen)",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "CLIN_011_ABSTINENCIA_ALCOHOL",
@@ -3227,7 +3378,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -3279,7 +3430,12 @@
       "Arousal/Regulatory Systems",
       "Negative Valence Systems"
     ],
-    "display_title": "Síndrome de Abstinencia Alcohólica"
+    "display_title": "Síndrome de Abstinencia Alcohólica",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "tachy",
+      "label": "Paciente, 45 años"
+    }
   },
   {
     "case_id": "CLIN_012_DUELO_COMPLICADO",
@@ -3289,7 +3445,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -3339,7 +3495,12 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Reacción ante Pérdidas Afectivas vs. Trastorno del Estado de Ánimo"
+    "display_title": "Reacción ante Pérdidas Afectivas vs. Trastorno del Estado de Ánimo",
+    "patient": {
+      "sprite": "anciano",
+      "rhythm": "normal",
+      "label": "Viudo"
+    }
   },
   {
     "case_id": "CLIN_013_INSOMNIO",
@@ -3349,7 +3510,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -3399,7 +3560,12 @@
     "rdoc": [
       "Arousal/Regulatory Systems"
     ],
-    "display_title": "Trastorno de Alteraciones del Ciclo Vigilia-Sueño: Criterios"
+    "display_title": "Trastorno de Alteraciones del Ciclo Vigilia-Sueño: Criterios",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "CLIN_014_NARCOLEPSIA",
@@ -3409,7 +3575,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -3459,7 +3625,11 @@
     "rdoc": [
       "Arousal/Regulatory Systems"
     ],
-    "display_title": "Caso Clínico: Joven de 20 años"
+    "patient": {
+      "sprite": "joven",
+      "rhythm": "normal",
+      "label": "Joven, 20 años"
+    }
   },
   {
     "case_id": "CLIN_015_TRASTORNO_PERSONALIDAD_LIMITE_CRITERIOS",
@@ -3469,7 +3639,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -3521,7 +3691,12 @@
       "Negative Valence Systems",
       "Positive Valence Systems"
     ],
-    "display_title": "Trastorno de la Personalidad: Criterios DSM-5"
+    "display_title": "Trastorno de la Personalidad: Criterios DSM-5",
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "CLIN_016_TRASTORNO_PERSONALIDAD_ANTISOCIAL",
@@ -3531,7 +3706,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -3581,7 +3756,11 @@
     "rdoc": [
       "Positive Valence Systems"
     ],
-    "display_title": "Caso Clínico: Hombre de 28 años"
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Hombre, 28 años"
+    }
   },
   {
     "case_id": "CLIN_017_EFECTOS_ADVERSOS_ISRS",
@@ -3591,7 +3770,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -3641,7 +3820,12 @@
     "rdoc": [
       "Arousal/Regulatory Systems"
     ],
-    "display_title": "Efectos Adversos de ISRS: Náuseas, Cefalea y Disfunción Sexual"
+    "display_title": "Efectos Adversos de ISRS: Náuseas, Cefalea y Disfunción Sexual",
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "CLIN_018_ANTIPSICOTICOS_METABOLICOS",
@@ -3651,7 +3835,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -3700,7 +3884,12 @@
     },
     "rdoc": [
       "Cognitive Systems"
-    ]
+    ],
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "CLIN_019_LITIO_MONITOREO",
@@ -3710,7 +3899,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -3728,7 +3917,7 @@
       {
         "task_id": "T_CLIN_019_1",
         "type": "mcq_single_best",
-        "instruction": "Paciente en mantenimiento con litio (nivel previo 0.7) inicia ibuprofeno por dolor lumbar. Alos 5 días refiere temblor fino, náuseas y 'sensación de mareo'. ¿Cuál es la causa más probable?",
+        "instruction": "Paciente en mantenimiento con litio (nivel previo 0.7) inicia ibuprofeno por dolor lumbar. A los 5 días refiere temblor fino, náuseas y 'sensación de mareo'. ¿Cuál es la causa más probable?",
         "expected_answer": "Aumento del nivel de litio por interacción con AINE (ibuprofeno)",
         "distractors": [
           "Toxicidad por litio sin relación con otros fármacos",
@@ -3761,7 +3950,12 @@
     "rdoc": [
       "Positive Valence Systems",
       "Cognitive Systems"
-    ]
+    ],
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "CLIN_020_BENZODIACEPINAS_DEPENDENCIA",
@@ -3771,7 +3965,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -3822,7 +4016,12 @@
     "rdoc": [
       "Arousal/Regulatory Systems",
       "Negative Valence Systems"
-    ]
+    ],
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "HOSP_001_DELIRIUM_UCI",
@@ -3832,7 +4031,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -3883,7 +4082,12 @@
     "rdoc": [
       "Cognitive Systems",
       "Arousal/Regulatory Systems"
-    ]
+    ],
+    "patient": {
+      "sprite": "anciano",
+      "rhythm": "tachy",
+      "label": "Paciente, 70 años"
+    }
   },
   {
     "case_id": "HOSP_002_DEMENCIA_VASCULAR",
@@ -3893,7 +4097,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -3943,7 +4147,11 @@
     "rdoc": [
       "Cognitive Systems"
     ],
-    "display_title": "Trastorno Deterioro Cognitivo Vascular: Inicio Escalonado"
+    "patient": {
+      "sprite": "anciana",
+      "rhythm": "normal",
+      "label": "Paciente, 75 años"
+    }
   },
   {
     "case_id": "HOSP_003_DEPRESION_POSTPARTO",
@@ -3953,7 +4161,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -4003,7 +4211,11 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Trastorno del Estado de Ánimo Postparto: 'Maternity Blues' vs. Trastorno del Estado de Ánimo"
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Madre reciente"
+    }
   },
   {
     "case_id": "HOSP_004_MANIA_CRITERIOS",
@@ -4013,7 +4225,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -4065,7 +4277,11 @@
       "Arousal/Regulatory Systems",
       "Positive Valence Systems"
     ],
-    "display_title": "Caso Clínico: Hombre de 30 años"
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "tachy",
+      "label": "Hombre, 30 años"
+    }
   },
   {
     "case_id": "HOSP_005_ESQUIZOFRENIA_PROGNOSTICO",
@@ -4075,7 +4291,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -4125,7 +4341,8 @@
     "rdoc": [
       "Cognitive Systems"
     ],
-    "display_title": "Psicosis y Criterios Clínicos: Factores de Buen Pronóstico"
+    "display_title": "Psicosis y Criterios Clínicos: Factores de Buen Pronóstico",
+    "patient": null
   },
   {
     "case_id": "HOSP_006_TRASTORNO_CORTA_DURACION",
@@ -4135,7 +4352,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -4185,7 +4402,12 @@
     "rdoc": [
       "Cognitive Systems"
     ],
-    "display_title": "Espectro de la Esquizofrenia: Criterios Temporales"
+    "display_title": "Espectro de la Esquizofrenia: Criterios Temporales",
+    "patient": {
+      "sprite": "joven",
+      "rhythm": "tachy",
+      "label": "Estudiante, 20 años"
+    }
   },
   {
     "case_id": "HOSP_007_INDICACIONES_TEC",
@@ -4195,7 +4417,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -4246,7 +4468,8 @@
     "rdoc": [
       "Negative Valence Systems",
       "Positive Valence Systems"
-    ]
+    ],
+    "patient": null
   },
   {
     "case_id": "HOSP_008_SINDROME_NEUROLEPTICO_MALIGNO",
@@ -4256,7 +4479,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -4307,7 +4530,12 @@
     "rdoc": [
       "Arousal/Regulatory Systems",
       "Sensorimotor Systems"
-    ]
+    ],
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "tachy",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "HOSP_009_WERNICKE",
@@ -4317,7 +4545,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -4369,7 +4597,12 @@
       "Cognitive Systems",
       "Arousal/Regulatory Systems"
     ],
-    "display_title": "Encefalopatía de Urgencia Neuro-Nutricional"
+    "display_title": "Encefalopatía de Urgencia Neuro-Nutricional",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "HOSP_010_INTOXICACION_LITIO",
@@ -4379,7 +4612,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -4429,7 +4662,11 @@
     "rdoc": [
       "Cognitive Systems"
     ],
-    "display_title": "Urgencias por Consumo de Sustancias o Fármacos Aguda por Litio: Manejo"
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "brady",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "HOSP_011_PARADIGMA_REDUCCION_DAÑOS",
@@ -4439,7 +4676,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -4489,7 +4726,8 @@
     "rdoc": [
       "Arousal/Regulatory Systems"
     ],
-    "display_title": "Reducción de Daños en Consumo de Sustancias"
+    "display_title": "Reducción de Daños en Consumo de Sustancias",
+    "patient": null
   },
   {
     "case_id": "HOSP_012_CRISIS_AGITACION_AGUDO",
@@ -4499,7 +4737,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -4549,7 +4787,12 @@
     "rdoc": [
       "Arousal/Regulatory Systems"
     ],
-    "display_title": "Protocolo de Agitación Aguda"
+    "display_title": "Protocolo de Agitación Aguda",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "tachy",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "HOSP_013_TCA_BULIMIA_SIGNOS",
@@ -4559,7 +4802,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -4609,7 +4852,11 @@
     "rdoc": [
       "Cognitive Systems"
     ],
-    "display_title": "Signos Físicos en Trastorno de la Conducta Alimentaria Nerviosa"
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "HOSP_014_COMPLICACION_ANTIPSICOTICOS",
@@ -4619,7 +4866,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -4668,7 +4915,12 @@
     },
     "rdoc": [
       "Sensorimotor Systems"
-    ]
+    ],
+    "patient": {
+      "sprite": "joven",
+      "rhythm": "tachy",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "HOSP_015_DELIRIUM_TREMENS_CLINICA",
@@ -4678,7 +4930,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -4729,7 +4981,8 @@
     "rdoc": [
       "Arousal/Regulatory Systems",
       "Cognitive Systems"
-    ]
+    ],
+    "patient": null
   },
   {
     "case_id": "HOSP_016_SINDROME_SEROTONINERGICO_GRAVE",
@@ -4739,7 +4992,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -4789,7 +5042,12 @@
     "rdoc": [
       "Arousal/Regulatory Systems"
     ],
-    "display_title": "Toxicidad por Psicofármacos Severo"
+    "display_title": "Toxicidad por Psicofármacos Severo",
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "tachy",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "HOSP_017_REACCION_COCAINA",
@@ -4799,7 +5057,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -4849,7 +5107,11 @@
     "rdoc": [
       "Arousal/Regulatory Systems"
     ],
-    "display_title": "Urgencias por Consumo de Sustancias o Fármacos por Cocaína: Manejo Inicial"
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "tachy",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "HOSP_018_DEMENCIA_FRONTOTEMPORAL",
@@ -4859,7 +5121,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -4911,7 +5173,11 @@
       "Negative Valence Systems",
       "Cognitive Systems"
     ],
-    "display_title": "Caso Clínico: Hombre de 55 años"
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Hombre, 55 años"
+    }
   },
   {
     "case_id": "HOSP_019_TDAH_NIÑOS_CRITERIOS",
@@ -4921,7 +5187,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -4973,7 +5239,11 @@
       "Cognitive Systems",
       "Positive Valence Systems"
     ],
-    "display_title": "Caso Clínico: Niño de 8 años"
+    "patient": {
+      "sprite": "nino",
+      "rhythm": "normal",
+      "label": "Niño, 8 años"
+    }
   },
   {
     "case_id": "HOSP_020_PSICOSIS_BREVE",
@@ -4983,7 +5253,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -5032,7 +5302,12 @@
     },
     "rdoc": [
       "Cognitive Systems"
-    ]
+    ],
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Mujer, 40 años"
+    }
   },
   {
     "case_id": "REAL_GEN_GAD_001_A",
@@ -5042,7 +5317,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -5092,7 +5367,8 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Preocupación crónica y difusa por todo"
+    "display_title": "Preocupación crónica y difusa por todo",
+    "patient": null
   },
   {
     "case_id": "REAL_GEN_PANIC_001_A",
@@ -5102,7 +5378,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -5152,7 +5428,12 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Crisis súbitas de miedo con pico en minutos"
+    "display_title": "Crisis súbitas de miedo con pico en minutos",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "tachy",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "REAL_GEN_SAD_001_A",
@@ -5162,7 +5443,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -5211,7 +5492,12 @@
     },
     "rdoc": [
       "Negative Valence Systems"
-    ]
+    ],
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "REAL_GEN_OCD_001_A",
@@ -5221,7 +5507,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -5271,7 +5557,12 @@
     "rdoc": [
       "Cognitive Systems"
     ],
-    "display_title": "Ansiedad y Conductas Repetitivas: Obsesiones y Compulsiones"
+    "display_title": "Ansiedad y Conductas Repetitivas: Obsesiones y Compulsiones",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "REAL_GEN_PTSD_003_A",
@@ -5281,7 +5572,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -5330,7 +5621,12 @@
     },
     "rdoc": [
       "Negative Valence Systems"
-    ]
+    ],
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Veterano de guerra"
+    }
   },
   {
     "case_id": "REAL_GEN_BIP_003_A",
@@ -5340,7 +5636,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -5390,7 +5686,12 @@
     "rdoc": [
       "Positive Valence Systems"
     ],
-    "display_title": "Trastorno del Afecto: Episodio Hipomaníaco vs. Maníaco"
+    "display_title": "Trastorno del Afecto: Episodio Hipomaníaco vs. Maníaco",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "REAL_GEN_SUD_001_A",
@@ -5400,7 +5701,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -5450,7 +5751,12 @@
     "rdoc": [
       "Arousal/Regulatory Systems"
     ],
-    "display_title": "Trastorno por Consumo de Sustancias: Criterios"
+    "display_title": "Trastorno por Consumo de Sustancias: Criterios",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "REAL_GEN_NCD_001_A",
@@ -5460,7 +5766,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -5510,7 +5816,11 @@
     "rdoc": [
       "Cognitive Systems"
     ],
-    "display_title": "Trastorno Deterioro Cognitivo Mayor: Trastorno Deterioro Cognitivo"
+    "patient": {
+      "sprite": "anciano",
+      "rhythm": "normal",
+      "label": "Paciente, 72 años"
+    }
   },
   {
     "case_id": "REAL_GEN_ASD_003_A",
@@ -5520,7 +5830,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -5570,7 +5880,11 @@
     "rdoc": [
       "Social Processes"
     ],
-    "display_title": "Caso Clínico: Niño de 4 años"
+    "patient": {
+      "sprite": "nino",
+      "rhythm": "normal",
+      "label": "Niño, 4 años"
+    }
   },
   {
     "case_id": "REAL_GEN_ADHD_003_A",
@@ -5580,7 +5894,7 @@
     "difficulty": "facil",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -5630,7 +5944,12 @@
     "rdoc": [
       "Cognitive Systems"
     ],
-    "display_title": "Trastorno del Neurodesarrollo: Subtipos y Persistencia en Adultos"
+    "display_title": "Trastorno del Neurodesarrollo: Subtipos y Persistencia en Adultos",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Paciente adulto"
+    }
   },
   {
     "case_id": "REAL_GEN_TCA_001_A",
@@ -5640,7 +5959,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -5690,7 +6009,11 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Trastorno por Trastorno Alimentario: Sin Conductas Compensatorias"
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Paciente"
+    }
   },
   {
     "case_id": "HOSP_021_TDPM",
@@ -5700,7 +6023,7 @@
     "difficulty": "media",
     "metadata": {
       "is_real_data": true,
-      "content_kind": "vignette"
+      "content_kind": "teoria"
     },
     "source_chunks": [
       {
@@ -5750,7 +6073,12 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Salud Reproductiva: Síndrome Premenstrual vs. Trastorno Disfórico Premenstrual"
+    "display_title": "Salud Reproductiva: Síndrome Premenstrual vs. Trastorno Disfórico Premenstrual",
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Mujer, 32 años"
+    }
   },
   {
     "case_id": "NEW_001_BDD",
@@ -5813,7 +6141,12 @@
       "Negative Valence Systems",
       "Cognitive Systems"
     ],
-    "display_title": "Espectro Obsesivo-Compulsivo: Trastorno Dismórfico Corporal"
+    "display_title": "Espectro Obsesivo-Compulsivo: Trastorno Dismórfico Corporal",
+    "patient": {
+      "sprite": "joven",
+      "rhythm": "normal",
+      "label": "Joven, 22 años"
+    }
   },
   {
     "case_id": "NEW_002_LEWY",
@@ -5876,7 +6209,11 @@
       "Cognitive Systems",
       "Arousal/Regulatory Systems"
     ],
-    "display_title": "Trastorno Deterioro Cognitivo: Demencia con Cuerpos de Lewy"
+    "patient": {
+      "sprite": "anciano",
+      "rhythm": "brady",
+      "label": "Hombre, 78 años"
+    }
   },
   {
     "case_id": "NEW_003_TOURETTE",
@@ -5937,7 +6274,12 @@
     "rdoc": [
       "Sensorimotor Systems"
     ],
-    "display_title": "Neurodesarrollo: Trastorno de Tourette"
+    "display_title": "Neurodesarrollo: Trastorno de Tourette",
+    "patient": {
+      "sprite": "nino",
+      "rhythm": "normal",
+      "label": "Niño, 10 años"
+    }
   },
   {
     "case_id": "NEW_004_OPIOID_OVERDOSE",
@@ -5998,7 +6340,12 @@
     "rdoc": [
       "Arousal/Regulatory Systems"
     ],
-    "display_title": "Urgencias por Consumo de Sustancias: Sobredosis por Opioides"
+    "display_title": "Urgencias por Consumo de Sustancias: Sobredosis por Opioides",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "brady",
+      "label": "Hombre, 29 años"
+    }
   },
   {
     "case_id": "NEW_005_SOMATIC_SYMPTOM",
@@ -6059,7 +6406,12 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Somatización: Trastorno de Síntomas Somáticos"
+    "display_title": "Somatización: Trastorno de Síntomas Somáticos",
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Mujer, 34 años"
+    }
   },
   {
     "case_id": "NEW_006_PROLONGED_GRIEF",
@@ -6120,7 +6472,12 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Reacción ante Pérdidas: Trastorno de Duelo Prolongado"
+    "display_title": "Reacción ante Pérdidas: Trastorno de Duelo Prolongado",
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Mujer, 45 años"
+    }
   },
   {
     "case_id": "NEW_007_AGORAPHOBIA",
@@ -6181,7 +6538,12 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Ansiedad y Fobias: Agorafobia"
+    "display_title": "Ansiedad y Fobias: Agorafobia",
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Mujer, 29 años"
+    }
   },
   {
     "case_id": "NEW_008_SCHIZOAFFECTIVE",
@@ -6244,6 +6606,11 @@
       "Cognitive Systems",
       "Negative Valence Systems"
     ],
-    "display_title": "Psicosis y Criterios Clínicos: Trastorno Esquizoafectivo"
+    "display_title": "Psicosis y Criterios Clínicos: Trastorno Esquizoafectivo",
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Hombre, 34 años"
+    }
   }
 ]

@@ -20,13 +20,13 @@ Este documento **es** la configuración del juego. Cambia un número o una frase
 - **Monedas de un jugador nuevo:** 150
   - Sólo afecta a quien juega por primera vez.
 - **Segundos por pregunta:** 45
-  - Reloj completo, sin racha.
+  - Reloj completo, sin racha. Los casos largos suman tiempo de lectura (hasta 30 s).
 - **Segundos mínimos con racha larga:** 15
   - La racha nunca baja el reloj de aquí.
 - **Cuánto aprieta la racha al reloj:** 4,5
   - 0 = la racha no acorta el reloj. 4,5 = actual.
 - **Milisegundos antes del avance automático:** 3500
-  - 3500 = 3,5 segundos para leer la retroalimentación.
+  - Mínimo tras un acierto; los textos largos esperan más. Tras un error el juego nunca avanza solo.
 - **Pausa antes de mostrar la retroalimentación (ms):** 450
   - Deja ver qué opción era la correcta.
 - **Monedas por acierto:** 25
@@ -217,11 +217,11 @@ Un nivel por bloque, del mejor al peor. **Desde** es el porcentaje mínimo de ac
 <!-- sección: casos -->
 ## 6. Casos: título y dificultad
 
-El título es lo primero que ve el jugador. **No debe nombrar el diagnóstico si el diagnóstico es la respuesta.** Los casos con ⚠️ tienen palabras del título que también aparecen en la respuesta esperada: revísalos primero.
+El título ya **no se ve mientras se decide**: el juego muestra sólo quién es el paciente, y el título aparece al final, en la lista «Para repasar». Puede nombrar el diagnóstico sin regalar nada. El ⚠️ sólo recuerda que comparte palabras con la respuesta.
 
 Dificultades posibles: fácil, media, difícil.
 
-**Resumen:** 95 casos · 27 con posible spoiler · 28 fácil · 65 media · 2 difícil
+**Resumen:** 95 casos · 35 con posible spoiler · 28 fácil · 65 media · 2 difícil
 
 ### REAL_GEN_SCH_001_A
 - **Título:** Psicosis y Criterios Clínicos: Fenomenología y Criterios
@@ -398,13 +398,13 @@ Dificultades posibles: fácil, media, difícil.
   - ⚠️ El título comparte con la respuesta: efectos, adversos
 
 ### EDU_18_TCA
-- **Título:** Conducta Alimentaria: Criterios de Ingreso en Trastorno de la Conducta Alimentaria
+- **Título:** TCA: Criterios de Ingreso en Anorexia
 - **Dificultad:** media
   - Respuesta 1: Bradicardia severa (<45 lpm) e inestabilidad hemodinámica
   - Respuesta 2: Síndrome de Realimentación (hipofosfatemia, falla cardíaca)
 
 ### EDU_19_PERS
-- **Título:** Personalidad: Rasgos de la Personalidad (Trastorno de la Personalidad)
+- **Título:** Personalidad: Trastorno Límite (TLP)
 - **Dificultad:** media
   - Respuesta 1: Desregulación emocional e impulsividad con relaciones inestables y miedo al abandono
   - Respuesta 2: Evaluar riesgo suicida y crear Plan de Seguridad
@@ -433,12 +433,12 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Trastorno de ansiedad social (fobia social) de tipo actuación
 
 ### CLIN_003_ANOREXIA
-- **Título:** Trastorno de la Conducta Alimentaria Nerviosa: Criterios Diagnósticos
+- **Título:** Anorexia Nerviosa: Criterios Diagnósticos
 - **Dificultad:** fácil
   - Respuesta 1: Distorsión de la imagen corporal
 
 ### CLIN_004_BULIMIA
-- **Título:** Caso Clínico: Mujer de 22 años
+- **Título:** Bulimia Nerviosa: Ciclo Atracón-Compensación
 - **Dificultad:** fácil
   - Respuesta 1: Peso no significativamente bajo
 
@@ -448,10 +448,11 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Con características atípicas
   - ⚠️ El título comparte con la respuesta: atipico
 
-### CLIN_006_TRASTORNO_ADAPTACION
-- **Título:** Caso Clínico: Mujer de 30 años
+### ⚠️ CLIN_006_TRASTORNO_ADAPTACION
+- **Título:** Trastorno de Adaptación: Estrés Psicosocial
 - **Dificultad:** fácil
   - Respuesta 1: Trastorno de adaptación con estado de ánimo depresivo
+  - ⚠️ El título comparte con la respuesta: adaptacion
 
 ### CLIN_007_TOC_INSIGHT
 - **Título:** Niveles de reconocimiento de irracionalidad en TOC
@@ -463,10 +464,11 @@ Dificultades posibles: fácil, media, difícil.
 - **Dificultad:** fácil
   - Respuesta 1: Trastorno de ansiedad por enfermedad (hipocondría)
 
-### CLIN_009_CONVERSION
-- **Título:** Caso Clínico: Mujer de 25 años
+### ⚠️ CLIN_009_CONVERSION
+- **Título:** Trastorno de Conversión (Síntomas Neurológicos Funcionales)
 - **Dificultad:** media
   - Respuesta 1: Trastorno de conversión (síntoma neurológico funcional)
+  - ⚠️ El título comparte con la respuesta: conversion, sintomas, neurologicos, funcionales
 
 ### ⚠️ CLIN_010_TRASTORNO_FACTICIO
 - **Título:** Trastorno Facticio (Síndrome de Münchausen)
@@ -490,20 +492,22 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Trastorno de insomnio (dificultad para iniciar el sueño)
   - ⚠️ El título comparte con la respuesta: sueno
 
-### CLIN_014_NARCOLEPSIA
-- **Título:** Caso Clínico: Joven de 20 años
+### ⚠️ CLIN_014_NARCOLEPSIA
+- **Título:** Narcolepsia: Tetrada Clásica
 - **Dificultad:** media
   - Respuesta 1: Narcolepsia tipo 1 (con cataplejía)
+  - ⚠️ El título comparte con la respuesta: narcolepsia
 
 ### CLIN_015_TRASTORNO_PERSONALIDAD_LIMITE_CRITERIOS
 - **Título:** Trastorno de la Personalidad: Criterios DSM-5
 - **Dificultad:** media
   - Respuesta 1: Al menos 4: inestabilidad afectiva, vacío, autolesiones, miedo al abandono
 
-### CLIN_016_TRASTORNO_PERSONALIDAD_ANTISOCIAL
-- **Título:** Caso Clínico: Hombre de 28 años
+### ⚠️ CLIN_016_TRASTORNO_PERSONALIDAD_ANTISOCIAL
+- **Título:** Trastorno Antisocial de la Personalidad (TASP)
 - **Dificultad:** media
   - Respuesta 1: Trastorno antisocial de la personalidad
+  - ⚠️ El título comparte con la respuesta: antisocial, personalidad
 
 ### ⚠️ CLIN_017_EFECTOS_ADVERSOS_ISRS
 - **Título:** Efectos Adversos de ISRS: Náuseas, Cefalea y Disfunción Sexual
@@ -533,20 +537,22 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Identificar y tratar la causa subyacente (ej. infección, hipoxia, fármacos)
 
 ### ⚠️ HOSP_002_DEMENCIA_VASCULAR
-- **Título:** Trastorno Deterioro Cognitivo Vascular: Inicio Escalonado
+- **Título:** Demencia Vascular: Inicio Escalonado
 - **Dificultad:** media
   - Respuesta 1: Demencia vascular
-  - ⚠️ El título comparte con la respuesta: vascular
+  - ⚠️ El título comparte con la respuesta: demencia, vascular
 
-### HOSP_003_DEPRESION_POSTPARTO
-- **Título:** Trastorno del Estado de Ánimo Postparto: 'Maternity Blues' vs. Trastorno del Estado de Ánimo
+### ⚠️ HOSP_003_DEPRESION_POSTPARTO
+- **Título:** Depresión Postparto: 'Maternity Blues' vs. Depresión
 - **Dificultad:** fácil
   - Respuesta 1: Depresión posparto mayor
+  - ⚠️ El título comparte con la respuesta: depresion
 
-### HOSP_004_MANIA_CRITERIOS
-- **Título:** Caso Clínico: Hombre de 30 años
+### ⚠️ HOSP_004_MANIA_CRITERIOS
+- **Título:** Episodio Maníaco: Criterios DSM-5
 - **Dificultad:** media
   - Respuesta 1: Episodio maníaco (bipolar I)
+  - ⚠️ El título comparte con la respuesta: episodio, maniaco
 
 ### HOSP_005_ESQUIZOFRENIA_PROGNOSTICO
 - **Título:** Psicosis y Criterios Clínicos: Factores de Buen Pronóstico
@@ -574,7 +580,7 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Administrar Tiamina IM o IV
 
 ### HOSP_010_INTOXICACION_LITIO
-- **Título:** Urgencias por Consumo de Sustancias o Fármacos Aguda por Litio: Manejo
+- **Título:** Intoxicación Aguda por Litio: Manejo
 - **Dificultad:** media
   - Respuesta 1: Hemodiálisis urgente por nivel tóxico
 
@@ -589,10 +595,10 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Haloperidol 5 mg + Midazolam 5 mg IM
 
 ### ⚠️ HOSP_013_TCA_BULIMIA_SIGNOS
-- **Título:** Signos Físicos en Trastorno de la Conducta Alimentaria Nerviosa
+- **Título:** Signos Físicos en Bulimia Nerviosa
 - **Dificultad:** fácil
   - Respuesta 1: Bulimia nerviosa con conductas purgativas (vómito)
-  - ⚠️ El título comparte con la respuesta: conducta, nerviosa
+  - ⚠️ El título comparte con la respuesta: bulimia, nerviosa
 
 ### HOSP_014_COMPLICACION_ANTIPSICOTICOS
 - **Título:** Antipsicóticos: Distonía Aguda
@@ -611,17 +617,18 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Síndrome Serotoninérgico
 
 ### HOSP_017_REACCION_COCAINA
-- **Título:** Urgencias por Consumo de Sustancias o Fármacos por Cocaína: Manejo Inicial
+- **Título:** Intoxicación por Cocaína: Manejo Inicial
 - **Dificultad:** media
   - Respuesta 1: Propranolol (Beta-bloqueador)
 
-### HOSP_018_DEMENCIA_FRONTOTEMPORAL
-- **Título:** Caso Clínico: Hombre de 55 años
+### ⚠️ HOSP_018_DEMENCIA_FRONTOTEMPORAL
+- **Título:** Demencia Frontotemporal: Variante Conductual
 - **Dificultad:** media
   - Respuesta 1: Demencia frontotemporal
+  - ⚠️ El título comparte con la respuesta: demencia, frontotemporal
 
 ### HOSP_019_TDAH_NIÑOS_CRITERIOS
-- **Título:** Caso Clínico: Niño de 8 años
+- **Título:** TDAH: Criterios de Escolaridad
 - **Dificultad:** fácil
   - Respuesta 1: No, porque los síntomas no se presentan en dos o más ambientes
 
@@ -671,26 +678,27 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Al menos 4: control deficiente (intentos fallidos y consumo mayor al deseado), deterioro social (incumplimiento de obligaciones y problemas familiares).
   - ⚠️ El título comparte con la respuesta: consumo
 
-### ⚠️ REAL_GEN_NCD_001_A
-- **Título:** Trastorno Deterioro Cognitivo Mayor: Trastorno Deterioro Cognitivo
+### REAL_GEN_NCD_001_A
+- **Título:** Trastorno Neurocognitivo Mayor: Demencia
 - **Dificultad:** media
   - Respuesta 1: El deterioro cognitivo interfiere con la independencia en las actividades cotidianas.
-  - ⚠️ El título comparte con la respuesta: deterioro, cognitivo
 
-### REAL_GEN_ASD_003_A
-- **Título:** Caso Clínico: Niño de 4 años
+### ⚠️ REAL_GEN_ASD_003_A
+- **Título:** TEA: Comunicación Social y Conductas Restrictivas
 - **Dificultad:** media
   - Respuesta 1: Déficits sociales y conductas repetitivas
+  - ⚠️ El título comparte con la respuesta: social, conductas
 
 ### REAL_GEN_ADHD_003_A
 - **Título:** Trastorno del Neurodesarrollo: Subtipos y Persistencia en Adultos
 - **Dificultad:** fácil
   - Respuesta 1: Presentación predominantemente inatenta.
 
-### REAL_GEN_TCA_001_A
-- **Título:** Trastorno por Trastorno Alimentario: Sin Conductas Compensatorias
+### ⚠️ REAL_GEN_TCA_001_A
+- **Título:** Trastorno por Atracón: Sin Conductas Compensatorias
 - **Dificultad:** media
   - Respuesta 1: Trastorno por Atracón (Binge-Eating Disorder)
+  - ⚠️ El título comparte con la respuesta: atracon
 
 ### ⚠️ HOSP_021_TDPM
 - **Título:** Salud Reproductiva: Síndrome Premenstrual vs. Trastorno Disfórico Premenstrual
@@ -704,7 +712,7 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Reconocer que la preocupación es excesiva (insight)
 
 ### ⚠️ NEW_002_LEWY
-- **Título:** Trastorno Deterioro Cognitivo: Demencia con Cuerpos de Lewy
+- **Título:** Demencia con Cuerpos de Lewy: Tríada Clásica
 - **Dificultad:** media
   - Respuesta 1: Demencia con cuerpos de Lewy; la sensibilidad a D2
   - ⚠️ El título comparte con la respuesta: demencia, cuerpos

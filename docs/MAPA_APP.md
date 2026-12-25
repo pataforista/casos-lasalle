@@ -135,22 +135,22 @@ Todas pasan por `SafeStore` (o por `try/catch` en `economy.js`): sin almacenamie
 <!-- AUTO:START -->
 > Bloque generado por `npm run map`. No lo edites a mano: se sobrescribe.
 
-**Huella del runtime:** `77e7f8936e75` · **CACHE_VERSION:** `psycase-v1.8.5`
+**Huella del runtime:** `c421ddbfa79a` · **CACHE_VERSION:** `psycase-v1.9.0`
 
 ### Archivos del runtime
 
 | Archivo | Líneas | KB |
 |---|---|---|
 | `index.html` | 75 | 3.5 |
-| `sw.js` | 143 | 4.7 |
+| `sw.js` | 145 | 4.8 |
 | `manifest.webmanifest` | 41 | 0.9 |
-| `assets/styles.css` | 2477 | 58.5 |
+| `assets/styles.css` | 2633 | 64.0 |
 | `js/boot.js` | 115 | 4.2 |
 | `js/caseLoader.js` | 175 | 5.5 |
 | `js/content.js` | 213 | 6.3 |
 | `js/economy.js` | 165 | 6.0 |
-| `js/game.js` | 2063 | 83.2 |
-| `js/generator.js` | 751 | 58.7 |
+| `js/game.js` | 2116 | 86.3 |
+| `js/generator.js` | 756 | 58.9 |
 
 ### Índice de símbolos
 
@@ -201,88 +201,98 @@ Nivel superior y funciones internas de cada módulo, con su línea. Úsalo para 
 
 </details>
 
-<details><summary><code>js/game.js</code> · 80 símbolos</summary>
+<details><summary><code>js/game.js</code> · 90 símbolos</summary>
 
 - `js/game.js:7` `_lineMemory`
 - `js/game.js:8` `pickLine()`
 - `js/game.js:19` `SPRITE_COLS`
 - `js/game.js:20` `SPRITE_ROWS`
 - `js/game.js:24` `MOOD_FRAMES`
-- `js/game.js:37` `Avatars`
-- `js/game.js:110` `Game`
-- `js/game.js:166` ↳ `newShift()`
-- `js/game.js:173` ↳ `later()`
-- `js/game.js:178` ↳ `setUrgency()`
-- `js/game.js:184` ↳ `stopTurnFx()`
-- `js/game.js:191` ↳ `ScreenManager`
-- `js/game.js:212` ↳ `escapeHtml()`
-- `js/game.js:224` ↳ `FAILED_KEY`
-- `js/game.js:225` ↳ `REVIEW_DELAYS_MS`
-- `js/game.js:226` ↳ `MASTERY_LEVEL`
-- `js/game.js:228` ↳ `getFailedCases()`
-- `js/game.js:250` ↳ `storeFailedCases()`
-- `js/game.js:254` ↳ `getDueFailedCases()`
-- `js/game.js:262` ↳ `pruneFailedCases()`
-- `js/game.js:269` ↳ `saveFailedCase()`
-- `js/game.js:284` ↳ `promoteFailedCase()`
-- `js/game.js:300` ↳ `SENTENCE_RE`
-- `js/game.js:302` ↳ `getBriefFeedback()`
-- `js/game.js:312` ↳ `getWhyNotForTask()`
-- `js/game.js:319` ↳ `getExplanationPayload()`
-- `js/game.js:336` ↳ `getCaseTitle()`
-- `js/game.js:340` ↳ `normalizeCaseText()`
-- `js/game.js:346` ↳ `getStreakMultiplier()`
-- `js/game.js:351` ↳ `getMultiplierLabel()`
-- `js/game.js:359` ↳ `isUntimed()`
-- `js/game.js:365` ↳ `getSpeedInfo()`
-- `js/game.js:375` ↳ `formatMultiplier()`
-- `js/game.js:380` ↳ `pickResident()`
-- `js/game.js:387` ↳ `getResidentPresentLine()`
-- `js/game.js:397` ↳ `BOSS_STATES`
-- `js/game.js:407` ↳ `getBossState()`
-- `js/game.js:411` ↳ `getBossStatus()`
-- `js/game.js:415` ↳ `splitCaseText()`
-- `js/game.js:430` ↳ `withTransition()`
-- `js/game.js:438` ↳ `flashScreen()`
-- `js/game.js:450` ↳ `shakeScreen()`
-- `js/game.js:462` ↳ `floatReward()`
-- `js/game.js:473` ↳ `showComboBanner()`
-- `js/game.js:486` ↳ `showAchievementToasts()`
-- `js/game.js:508` ↳ `pushAchievements()`
-- `js/game.js:512` ↳ `renderMenu()`
-- `js/game.js:701` ↳ `renderGameOver()`
-- `js/game.js:819` ↳ `showReviewSuccess()`
-- `js/game.js:843` ↳ `ensureCasesLoaded()`
-- `js/game.js:856` ↳ `startTurn()`
-- `js/game.js:910` ↳ `renderHUD()`
-- `js/game.js:1122` ↳ `useHint()`
-- `js/game.js:1137` ↳ `buyLife()`
-- `js/game.js:1144` ↳ `buyTime()`
-- `js/game.js:1156` ↳ `pickTask()`
-- `js/game.js:1174` ↳ `getPatientEcgClass()`
-- `js/game.js:1196` ↳ `renderCase()`
-- `js/game.js:1331` ↳ `toggleSign()`
-- `js/game.js:1348` ↳ `beginTask()`
-- `js/game.js:1368` ↳ `prepareTimer()`
-- `js/game.js:1375` ↳ `startTimer()`
-- `js/game.js:1435` ↳ `resolveTimeout()`
-- `js/game.js:1472` ↳ `hasMoreTasks()`
-- `js/game.js:1478` ↳ `recordMistake()`
-- `js/game.js:1488` ↳ `nextCase()`
-- `js/game.js:1555` ↳ `advanceNext()`
-- `js/game.js:1579` ↳ `showRoundReview()`
-- `js/game.js:1658` ↳ `bindFeedbackControls()`
-- `js/game.js:1705` ↳ `renderExpandedFeedback()`
-- `js/game.js:1723` ↳ `showSmartFeedback()`
-- `js/game.js:1800` ↳ `consequenceHtml()`
-- `js/game.js:1812` ↳ `nextLabel()`
-- `js/game.js:1819` ↳ `showTimeoutFeedback()`
-- `js/game.js:1854` ↳ `handleDeath()`
-- `js/game.js:1861` ↳ `checkAnswer()`
-- `js/game.js:1980` ↳ `init()`
-- `js/game.js:2019` ↳ `playSequence()`
-- `js/game.js:2025` ↳ `ensureAudio()`
-- `js/game.js:2039` ↳ `playTone()`
+- `js/game.js:39` `PATIENT_SPRITES`
+- `js/game.js:48` `Avatars`
+- `js/game.js:112` `Game`
+- `js/game.js:168` ↳ `newShift()`
+- `js/game.js:175` ↳ `later()`
+- `js/game.js:180` ↳ `setUrgency()`
+- `js/game.js:186` ↳ `stopTurnFx()`
+- `js/game.js:193` ↳ `ScreenManager`
+- `js/game.js:215` ↳ `escapeHtml()`
+- `js/game.js:227` ↳ `FAILED_KEY`
+- `js/game.js:228` ↳ `REVIEW_DELAYS_MS`
+- `js/game.js:229` ↳ `MASTERY_LEVEL`
+- `js/game.js:231` ↳ `getFailedCases()`
+- `js/game.js:253` ↳ `storeFailedCases()`
+- `js/game.js:257` ↳ `getDueFailedCases()`
+- `js/game.js:265` ↳ `pruneFailedCases()`
+- `js/game.js:272` ↳ `saveFailedCase()`
+- `js/game.js:287` ↳ `promoteFailedCase()`
+- `js/game.js:303` ↳ `SENTENCE_RE`
+- `js/game.js:305` ↳ `getBriefFeedback()`
+- `js/game.js:315` ↳ `getWhyNotForTask()`
+- `js/game.js:322` ↳ `getExplanationPayload()`
+- `js/game.js:339` ↳ `getCaseTitle()`
+- `js/game.js:343` ↳ `normalizeCaseText()`
+- `js/game.js:349` ↳ `getStreakMultiplier()`
+- `js/game.js:354` ↳ `getMultiplierLabel()`
+- `js/game.js:362` ↳ `isUntimed()`
+- `js/game.js:368` ↳ `getSpeedInfo()`
+- `js/game.js:378` ↳ `formatMultiplier()`
+- `js/game.js:383` ↳ `pickResident()`
+- `js/game.js:389` ↳ `countWords()`
+- `js/game.js:396` ↳ `isTheory()`
+- `js/game.js:402` ↳ `isBossQuestion()`
+- `js/game.js:408` ↳ `splitPrompt()`
+- `js/game.js:418` ↳ `getCaseText()`
+- `js/game.js:424` ↳ `refersToText()`
+- `js/game.js:430` ↳ `getReadingBonus()`
+- `js/game.js:440` ↳ `isSignUnlocked()`
+- `js/game.js:446` ↳ `getResidentPresentLine()`
+- `js/game.js:456` ↳ `BOSS_STATES`
+- `js/game.js:467` ↳ `getBossState()`
+- `js/game.js:471` ↳ `getBossStatus()`
+- `js/game.js:476` ↳ `withTransition()`
+- `js/game.js:484` ↳ `flashScreen()`
+- `js/game.js:496` ↳ `shakeScreen()`
+- `js/game.js:508` ↳ `floatReward()`
+- `js/game.js:519` ↳ `showComboBanner()`
+- `js/game.js:532` ↳ `showAchievementToasts()`
+- `js/game.js:554` ↳ `pushAchievements()`
+- `js/game.js:558` ↳ `renderMenu()`
+- `js/game.js:742` ↳ `renderGameOver()`
+- `js/game.js:848` ↳ `showReviewSuccess()`
+- `js/game.js:872` ↳ `ensureCasesLoaded()`
+- `js/game.js:885` ↳ `startTurn()`
+- `js/game.js:936` ↳ `renderHUD()`
+- `js/game.js:1142` ↳ `useHint()`
+- `js/game.js:1157` ↳ `buyLife()`
+- `js/game.js:1164` ↳ `buyTime()`
+- `js/game.js:1176` ↳ `pickTask()`
+- `js/game.js:1194` ↳ `getPatientEcgClass()`
+- `js/game.js:1217` ↳ `renderCase()`
+- `js/game.js:1345` ↳ `toggleSign()`
+- `js/game.js:1362` ↳ `beginTask()`
+- `js/game.js:1384` ↳ `prepareTimer()`
+- `js/game.js:1394` ↳ `startTimer()`
+- `js/game.js:1453` ↳ `resolveTimeout()`
+- `js/game.js:1489` ↳ `hasMoreTasks()`
+- `js/game.js:1495` ↳ `recordMistake()`
+- `js/game.js:1505` ↳ `nextCase()`
+- `js/game.js:1576` ↳ `advanceNext()`
+- `js/game.js:1600` ↳ `showRoundReview()`
+- `js/game.js:1679` ↳ `bindFeedbackControls()`
+- `js/game.js:1730` ↳ `feedbackFace()`
+- `js/game.js:1737` ↳ `renderExpandedFeedback()`
+- `js/game.js:1755` ↳ `showSmartFeedback()`
+- `js/game.js:1838` ↳ `consequenceHtml()`
+- `js/game.js:1850` ↳ `nextLabel()`
+- `js/game.js:1857` ↳ `showTimeoutFeedback()`
+- `js/game.js:1894` ↳ `handleDeath()`
+- `js/game.js:1901` ↳ `checkAnswer()`
+- `js/game.js:2023` ↳ `onVisibilityChange()`
+- `js/game.js:2032` ↳ `init()`
+- `js/game.js:2072` ↳ `playSequence()`
+- `js/game.js:2078` ↳ `ensureAudio()`
+- `js/game.js:2092` ↳ `playTone()`
 
 </details>
 
@@ -302,7 +312,7 @@ Nivel superior y funciones internas de cada módulo, con su línea. Úsalo para 
 
 ### Caché offline (APP_SHELL de `sw.js`)
 
-`./` · `./index.html` · `./manifest.webmanifest` · `./assets/styles.css` · `./js/boot.js` · `./js/content.js` · `./js/economy.js` · `./js/caseLoader.js` · `./js/generator.js` · `./js/game.js` · `./assets/icons/icon-192.png` · `./assets/icons/icon-512.png` · `./data/manifest_v1.json` · `./data/packs/cases_real_v1.json` · `./assets/sprites/aguilar_atlas.png` · `./assets/sprites/castaneda_atlas.png` · `./assets/sprites/celada_atlas.png` · `./assets/sprites/ferrer_atlas.png` · `./assets/sprites/herrera_atlas.png` · `./assets/sprites/mendoza_atlas.png` · `./assets/sprites/rios_atlas.png` · `./assets/sprites/solis_atlas.png` · `./assets/sprites/valdez_atlas.png` · `./assets/sprites/pac1_atlas.png` · `./assets/sprites/pac2_atlas.png` · `./assets/sprites/pac3_atlas.png`
+`./` · `./index.html` · `./manifest.webmanifest` · `./assets/styles.css` · `./js/boot.js` · `./js/content.js` · `./js/economy.js` · `./js/caseLoader.js` · `./js/generator.js` · `./js/game.js` · `./assets/icons/icon-192.png` · `./assets/icons/icon-512.png` · `./data/manifest_v1.json` · `./data/packs/cases_real_v1.json` · `./assets/sprites/aguilar_atlas.png` · `./assets/sprites/castaneda_atlas.png` · `./assets/sprites/celada_atlas.png` · `./assets/sprites/ferrer_atlas.png` · `./assets/sprites/herrera_atlas.png` · `./assets/sprites/mendoza_atlas.png` · `./assets/sprites/rios_atlas.png` · `./assets/sprites/solis_atlas.png` · `./assets/sprites/valdez_atlas.png` · `./assets/sprites/pac1_atlas.png` · `./assets/sprites/pac2_atlas.png` · `./assets/sprites/pac3_atlas.png` · `./assets/sprites/pac4_atlas.png` · `./assets/sprites/pac5_atlas.png`
 
 ### Claves de almacenamiento local
 
@@ -329,12 +339,12 @@ Nivel superior y funciones internas de cada módulo, con su línea. Úsalo para 
 
 Deuda editorial medida automáticamente:
 
-- Casos sin `display_title` neutro: **26**
+- Casos sin `display_title` neutro: **46**
 - Preguntas con `rationale` propio: **16/112** (el resto usa el del caso)
 - Casos `documento_educativo`: **0** (el código los soporta: sin reloj, ECG plano)
 
 ### Coherencia
 
 - ✅ APP_SHELL, scripts de index.html, sprites y manifest coherentes.
-- ✅ Sin clases CSS huérfanas detectables.
+- ⚠️ Clases CSS sin uso aparente (8): `.achievement-badge` `.achievement-list` `.badge` `.caseAside` `.caseHeader-meta` `.feedback-icon` `.game-over-mark` `.narrative-title`
 <!-- AUTO:END -->

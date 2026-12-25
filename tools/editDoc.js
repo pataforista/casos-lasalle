@@ -43,10 +43,10 @@ const SPRITES = path.join(ROOT, "assets/sprites");
 const CONFIG_FIELDS = [
   { key: "maxLives",         label: "Vidas al empezar",                         min: 1,   max: 9,     int: true,  hint: "Entre 1 y 9." },
   { key: "startCoins",       label: "Monedas de un jugador nuevo",              min: 0,   max: 5000,  int: true,  hint: "Sólo afecta a quien juega por primera vez." },
-  { key: "baseTurnSeconds",  label: "Segundos por pregunta",                    min: 10,  max: 300,   int: true,  hint: "Reloj completo, sin racha." },
+  { key: "baseTurnSeconds",  label: "Segundos por pregunta",                    min: 10,  max: 300,   int: true,  hint: "Reloj completo, sin racha. Los casos largos suman tiempo de lectura (hasta 30 s)." },
   { key: "minTurnSeconds",   label: "Segundos mínimos con racha larga",         min: 5,   max: 300,   int: true,  hint: "La racha nunca baja el reloj de aquí." },
   { key: "difficultyScale",  label: "Cuánto aprieta la racha al reloj",         min: 0,   max: 20,    int: false, hint: "0 = la racha no acorta el reloj. 4,5 = actual." },
-  { key: "advanceDelayMs",   label: "Milisegundos antes del avance automático", min: 1000, max: 20000, int: true, hint: "3500 = 3,5 segundos para leer la retroalimentación." },
+  { key: "advanceDelayMs",   label: "Milisegundos antes del avance automático", min: 1000, max: 20000, int: true, hint: "Mínimo tras un acierto; los textos largos esperan más. Tras un error el juego nunca avanza solo." },
   { key: "modalDelayMs",     label: "Pausa antes de mostrar la retroalimentación (ms)", min: 0, max: 3000, int: true, hint: "Deja ver qué opción era la correcta." },
   { key: "baseReward",       label: "Monedas por acierto",                      min: 0,   max: 1000,  int: true,  hint: "Antes de bonos." },
   { key: "baseXP",           label: "Experiencia por acierto",                  min: 0,   max: 1000,  int: true,  hint: "La experiencia sube el rango (R1 → LEYENDA)." },
@@ -238,7 +238,7 @@ function exportDoc(content, cases, notes) {
   o.push("<!-- sección: casos -->");
   o.push("## 6. Casos: título y dificultad");
   o.push("");
-  o.push("El título es lo primero que ve el jugador. **No debe nombrar el diagnóstico si el diagnóstico es la respuesta.** Los casos con ⚠️ tienen palabras del título que también aparecen en la respuesta esperada: revísalos primero.");
+  o.push("El título ya **no se ve mientras se decide**: el juego muestra sólo quién es el paciente, y el título aparece al final, en la lista «Para repasar». Puede nombrar el diagnóstico sin regalar nada. El ⚠️ sólo recuerda que comparte palabras con la respuesta.");
   o.push("");
   o.push(`Dificultades posibles: ${Object.keys(DIFFICULTIES).join(", ")}.`);
   o.push("");

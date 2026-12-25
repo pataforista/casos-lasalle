@@ -220,3 +220,9 @@ un color, porque su cara y su nombre son lo que lo distingue.
 - `npm run map` → regenera el bloque automático de `docs/MAPA_APP.md`
 - `npm run check` → `validate:packs` + mapa al día + coherencia offline (lo mismo que corre la CI)
 - `npm run hooks` → activa el gancho de pre-commit que mantiene el mapa al día
+
+## Paciente y texto de cada caso
+
+- `patient`: `{ "sprite", "rhythm", "label" }`. `sprite` es `joven`, `nino`, `mujer`, `hombre`, `anciana` o `anciano`; `rhythm` es `normal`, `tachy` o `brady`; `label` es lo único que se ve arriba mientras se decide («Mujer, 34 años»). Con `null` pregunta el Dr. Celada.
+- `metadata.content_kind`: `vignette` (describe al paciente, siempre visible) o `teoria` (apunte plegado; se abre solo si la pregunta alude al texto).
+- Sprites: `pac4` y `pac5` se derivan con `tools/make_patient_variants.py`; después, `tools/normalize_sprites.py`.

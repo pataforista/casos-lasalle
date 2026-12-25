@@ -68,6 +68,18 @@ MAX_SHIFT_X = 0.10
 MAX_SHIFT_Y = 0.06
 
 
+# Lado máximo de celda publicado. El retrato más grande mide 84 px CSS: con 326
+# hay de sobra para pantallas de densidad 3 y las hojas de 652 pesaban el triple.
+MAX_CELL = 326
+
+
+def clean_alpha(im):
+    """Alfa a todo o nada: quita el halo del croma (una quinta parte de cada hoja)."""
+    a = np.array(im)
+    a[..., 3] = np.where(a[..., 3] < 128, 0, 255)
+    return Image.fromarray(a)
+
+
 def solid_mask(cell_alpha):
     return cell_alpha > ALPHA_SOLID
 
@@ -151,6 +163,18 @@ def shift_cell(cell, dx, dy):
     h, w = arr.shape[:2]
     trim = max(1, int(round(min(h, w) * BORDER_TRIM)))
     clear_border(arr, trim)
+    # En algunas hojas el marco mide el doble: se quita lo casi negro que quede
+    # pegado arriba y a los lados (abajo está el torso, que sí llega al filo).
+    band = np.zeros((h, w), bool)
+    band[:trim * 3, :] = band[:, :trim * 2] = band[:, -trim * 2:] = True
+    arr[band & (arr[..., :3].max(axis=2) < 56), 3] = 0
+
+    # Si el personaje ya está cortado por ese lado (codo, hombro), moverlo
+    # deja al aire el corte y la réplica lo estira en un churro horizontal.
+    if dx > 0 and (arr[:, trim, 3] > 0).any():
+        dx = 0
+    if dx < 0 and (arr[:, w - trim - 1, 3] > 0).any():
+        dx = 0
 
     if dx:
         arr = np.roll(arr, dx, axis=1)
@@ -168,6 +192,8 @@ def shift_cell(cell, dx, dy):
         else:
             src = h + dy - trim - 1
             arr[src:, :] = arr[src - 1:src, :]
+    # El torso llega siempre al filo inferior: la franja recortada se repone.
+    arr[-trim:, :] = arr[-trim - 1:-trim, :]
 
     return Image.fromarray(arr)
 
@@ -195,7 +221,7 @@ def analyze(path):
 
 
 def normalize(path, out_path):
-    im = Image.open(path).convert("RGBA")
+    im = clean_alpha(Image.open(path).convert("RGBA"))
     W, H = im.size
     cw, ch = W // COLS, H // ROWS
     # Celda cuadrada: el avatar se muestra en un contenedor cuadrado, así el
@@ -238,7 +264,10 @@ def normalize(path, out_path):
 
         atlas.paste(cell, (c * side, r * side))
 
-    atlas.save(out_path)
+    if side > MAX_CELL:
+        side = MAX_CELL
+        atlas = clean_alpha(atlas.resize((side * COLS, side * ROWS), Image.LANCZOS))
+    atlas.save(out_path, optimize=True)
     return side, report
 
 
