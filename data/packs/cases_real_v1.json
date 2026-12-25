@@ -24,35 +24,35 @@
       {
         "task_id": "T_SCH_001_A_1",
         "type": "mcq_single_best",
-        "instruction": "Identifique el descriptor fenomenológico más relevante asociado a los síntomas positivos de la esquizofrenia.",
-        "expected_answer": "Delirios, alucinaciones y/o habla desorganizada",
+        "instruction": "Oye voces, cree que lo persiguen, salta de un tema a otro y ya nada lo motiva. ¿Cuál es un síntoma negativo?",
+        "expected_answer": "Ya nada lo motiva",
         "distractors": [
-          "Aplanamiento afectivo, alogia y abulia",
-          "Deterioro de la memoria y de la atención sostenida",
-          "Ánimo expansivo con menor necesidad de dormir"
+          "Oye voces",
+          "Cree que lo persiguen",
+          "Salta de un tema a otro"
         ]
       }
     ],
     "explanation": {
-      "rationale": "La esquizofrenia se define centralmente por la distorsión de la realidad. Los síntomas positivos incluyen alteraciones del contenido del pensamiento (delirios), de la percepción (alucinaciones) y del curso del pensamiento/lenguaje (habla desorganizada).",
+      "rationale": "Los síntomas negativos son lo que se pierde: motivación, expresión, palabras. Los positivos son lo que se agrega: voces, delirios y habla desorganizada.",
       "evidence_chunks": [
         "CH_SCH_001_A"
       ],
       "why_not": [
         {
-          "option": "Aplanamiento afectivo, alogia y abulia",
-          "reason": "Son síntomas negativos, no positivos."
+          "option": "Oye voces",
+          "reason": "Es una alucinación: algo que se agrega a la experiencia, un síntoma positivo."
         },
         {
-          "option": "Deterioro de la memoria y de la atención sostenida",
-          "reason": "Es un déficit cognitivo, no un síntoma positivo."
+          "option": "Cree que lo persiguen",
+          "reason": "Es un delirio, un síntoma positivo."
         },
         {
-          "option": "Ánimo expansivo con menor necesidad de dormir",
-          "reason": "Sugiere un episodio maníaco, no los síntomas positivos de la esquizofrenia."
+          "option": "Salta de un tema a otro",
+          "reason": "Es habla desorganizada, que se cuenta entre los síntomas positivos."
         }
       ],
-      "take_home": "El diagnóstico requiere la presencia de distorsión de la realidad (síntomas positivos) y persistencia temporal (>6 meses)."
+      "take_home": "Positivo es lo que aparece; negativo es lo que falta."
     },
     "rdoc": [
       "Cognitive Systems"
@@ -86,32 +86,32 @@
       {
         "task_id": "T_SCH_002_A_1",
         "type": "mcq_single_best",
-        "instruction": "¿Qué hallazgo clínico representa la 'exageración de funciones normales' (síntomas positivos) descrita en el texto?",
-        "expected_answer": "Contenido delirante",
+        "instruction": "Ya no oye voces, pero no logra seguir una receta ni organizar su día. ¿Qué lo limita más hoy?",
+        "expected_answer": "El deterioro cognitivo",
         "distractors": [
-          "Insomnio de conciliación",
-          "Crisis de pánico",
-          "Compulsiones de limpieza"
+          "Las alucinaciones",
+          "Los delirios",
+          "El lenguaje desorganizado"
         ]
       }
     ],
     "explanation": {
-      "rationale": "Los síntomas positivos se definen como la presencia de fenómenos que no deberían estar ahí (exageración/distorsión). El contenido delirante es la producción de creencias falsas, ajustándose a esta definición.",
+      "rationale": "Seguir pasos y organizar el día depende de la atención, la memoria de trabajo y la planeación. Esas funciones pueden seguir afectadas aunque las voces desaparezcan, y predicen mejor cómo funcionará la persona.",
       "evidence_chunks": [
         "CH_SCH_002_A"
       ],
       "why_not": [
         {
-          "option": "Insomnio de conciliación",
-          "reason": "Es una alteración del sueño, no un síntoma psicótico nuclear."
+          "option": "Las alucinaciones",
+          "reason": "Ya no oye voces; no explican su dificultad actual."
         },
         {
-          "option": "Crisis de pánico",
-          "reason": "Es una descarga autonómica aguda, no una distorsión cognitiva de la realidad."
+          "option": "Los delirios",
+          "reason": "No hay ideas delirantes en lo que se cuenta."
         },
         {
-          "option": "Compulsiones de limpieza",
-          "reason": "Son conductas repetitivas dirigidas a reducir ansiedad, típicas del espectro obsesivo."
+          "option": "El lenguaje desorganizado",
+          "reason": "El problema está en planear y seguir pasos, no en cómo habla."
         }
       ],
       "take_home": "Diferenciar síntomas positivos (exceso/distorsión) de negativos (déficit) y cognitivos es esencial, ya que estos últimos predicen mejor la funcionalidad."
@@ -149,32 +149,32 @@
       {
         "task_id": "T_SUI_001_A_1",
         "type": "mcq_single_best",
-        "instruction": "Identifique el descriptor fenomenológico que corresponde a pensar en quitarse la vida, sin conducta activa.",
-        "expected_answer": "Ideación suicida",
+        "instruction": "«Quiero morirme y ya junté las pastillas.» No ha tomado ninguna. ¿En qué punto está?",
+        "expected_answer": "Ideación con plan y preparativos",
         "distractors": [
-          "Hipervigilancia",
-          "Fatiga crónica",
-          "Logorrea"
+          "Ideación sin método",
+          "Intento de suicidio",
+          "Autolesión sin intención de morir"
         ]
       }
     ],
     "explanation": {
-      "rationale": "La ideación suicida se refiere exclusivamente al contenido del pensamiento (pensar en quitarse la vida) antes de que exista un acto conductual. Es el término estándar en la OMS, el DSM-5 y la suicidología clínica.",
+      "rationale": "Ya tiene método y se preparó: eso es más que pensarlo y sube mucho el riesgo. Hay que evaluarlo hoy, no dejarlo solo y retirar las pastillas.",
       "evidence_chunks": [
         "CH_SUI_001_A"
       ],
       "why_not": [
         {
-          "option": "Hipervigilancia",
-          "reason": "Es un estado de alerta sensorial aumentado, típico de ansiedad o TEPT."
+          "option": "Ideación sin método",
+          "reason": "Ya eligió un método y lo tiene a la mano."
         },
         {
-          "option": "Fatiga crónica",
-          "reason": "Es un síntoma somático/energético de la depresión, no un pensamiento suicida per se."
+          "option": "Intento de suicidio",
+          "reason": "Todavía no ha hecho nada para dañarse, pero el riesgo es alto."
         },
         {
-          "option": "Logorrea",
-          "reason": "Es un aumento en el flujo del habla, típico de la manía."
+          "option": "Autolesión sin intención de morir",
+          "reason": "No se ha lesionado y dice que quiere morir."
         }
       ],
       "take_home": "Es vital distinguir ideación (pensamiento) de intento (acción), ya que la presencia de planificación marca la transición a alto riesgo."
@@ -210,32 +210,32 @@
       {
         "task_id": "T_SUI_002_A_1",
         "type": "mcq_single_best",
-        "instruction": "Identifique el factor de riesgo dinámico (modificable) mencionado en el texto.",
-        "expected_answer": "Desesperanza persistente",
+        "instruction": "Hombre con un intento previo, padre que murió por suicidio y un arma en casa. ¿Sobre qué puedes actuar hoy?",
+        "expected_answer": "El arma en casa",
         "distractors": [
-          "Historial de intentos previos",
-          "Género masculino",
-          "Antecedentes familiares"
+          "El intento previo",
+          "El antecedente familiar",
+          "Ser hombre"
         ]
       }
     ],
     "explanation": {
-      "rationale": "La desesperanza es un estado cognitivo-emocional fluido que puede cambiar con intervención terapéutica, clasificándose como factor dinámico, a diferencia de la historia personal que es inmutable.",
+      "rationale": "El acceso al arma se puede cambiar hoy mismo; el pasado y la familia, no. Alejar los medios letales es una de las medidas que más protegen durante una crisis.",
       "evidence_chunks": [
         "CH_SUI_002_A"
       ],
       "why_not": [
         {
-          "option": "Historial de intentos previos",
-          "reason": "Es un factor estático (histórico); no se puede borrar lo que ya ocurrió."
+          "option": "El intento previo",
+          "reason": "Pesa mucho en el riesgo, pero ya ocurrió y no se puede cambiar."
         },
         {
-          "option": "Género masculino",
-          "reason": "Se considera un factor demográfico estático en los modelos de riesgo tradicionales."
+          "option": "El antecedente familiar",
+          "reason": "Ayuda a estimar el riesgo, no a reducirlo hoy."
         },
         {
-          "option": "Antecedentes familiares",
-          "reason": "Es un factor genético/histórico inmutable."
+          "option": "Ser hombre",
+          "reason": "Es un factor estático: orienta, pero no se modifica."
         }
       ],
       "take_home": "La intervención en crisis se enfoca en los factores dinámicos (desesperanza, acceso a armas, intoxicación) porque son los únicos que podemos modificar en agudo."
@@ -271,32 +271,32 @@
       {
         "task_id": "T_DEP_001_A_1",
         "type": "mcq_single_best",
-        "instruction": "Identifique uno de los dos síntomas cardinales obligatorios del criterio A para el diagnóstico.",
-        "expected_answer": "Estado de ánimo deprimido o anhedonia",
+        "instruction": "Dos semanas sin dormir, sin hambre, cansado y distraído. ¿Qué falta preguntar para pensar en depresión mayor?",
+        "expected_answer": "Si está triste o perdió el interés",
         "distractors": [
-          "Insomnio o hipersomnia casi todos los días",
-          "Pérdida de peso o disminución del apetito",
-          "Fatiga o pérdida de energía casi diarias"
+          "Si bajó de peso",
+          "Si hay familiares con depresión",
+          "Si despierta de madrugada"
         ]
       }
     ],
     "explanation": {
-      "rationale": "Para diagnosticar TDM, es requisito indispensable ('sine qua non') la presencia de ánimo deprimido o anhedonia (pérdida de interés). Sin uno de estos, no se cumple el criterio A.",
+      "rationale": "Sin tristeza o pérdida de interés no se puede diagnosticar depresión mayor, aunque haya otros síntomas. Aquí ya hay cuatro; falta saber si está uno de los dos indispensables.",
       "evidence_chunks": [
         "CH_DEP_001_A"
       ],
       "why_not": [
         {
-          "option": "Insomnio o hipersomnia casi todos los días",
-          "reason": "Es un síntoma frecuente del episodio, pero no uno de los dos cardinales."
+          "option": "Si bajó de peso",
+          "reason": "Cuenta como síntoma, pero no es de los dos indispensables."
         },
         {
-          "option": "Pérdida de peso o disminución del apetito",
-          "reason": "Es un síntoma acompañante, no uno de los dos cardinales."
+          "option": "Si hay familiares con depresión",
+          "reason": "Es un factor de riesgo, no un criterio diagnóstico."
         },
         {
-          "option": "Fatiga o pérdida de energía casi diarias",
-          "reason": "Es un síntoma acompañante, no uno de los dos cardinales."
+          "option": "Si despierta de madrugada",
+          "reason": "Describe mejor el insomnio, que ya sabemos que tiene."
         }
       ],
       "take_home": "Regla de oro: 5 síntomas por 2 semanas, y uno DEBE ser tristeza o anhedonia."
@@ -334,32 +334,32 @@
       {
         "task_id": "T_ADHD_001_A_1",
         "type": "mcq_single_best",
-        "instruction": "Identifique el descriptor fenomenológico asociado a la dimensión de inatención.",
-        "expected_answer": "Dificultad para sostener la atención en tareas o actividades",
+        "instruction": "No interrumpe ni se levanta, pero pierde los útiles y deja todo a medias, en casa y en la escuela. ¿Qué sospechas?",
+        "expected_answer": "TDAH con predominio de inatención",
         "distractors": [
-          "Dificultad para esperar su turno en situaciones sociales",
-          "Habla excesiva e inquietud motora constante",
-          "Interrumpir o entrometerse en actividades ajenas"
+          "TDAH con predominio hiperactivo",
+          "TDAH combinado",
+          "Nada: sin inquietud no hay TDAH"
         ]
       }
     ],
     "explanation": {
-      "rationale": "El texto define la inatención como desviación de tareas y falta de persistencia, lo cual equivale clínicamente a la dificultad para sostener la atención (vigilancia).",
+      "rationale": "El TDAH también puede ser callado: perder cosas y no terminar tareas apunta a inatención. Que ocurra en casa y en la escuela refuerza la sospecha.",
       "evidence_chunks": [
         "CH_ADHD_001_A"
       ],
       "why_not": [
         {
-          "option": "Dificultad para esperar su turno en situaciones sociales",
-          "reason": "Corresponde a impulsividad, no a inatención."
+          "option": "TDAH con predominio hiperactivo",
+          "reason": "No hay inquietud ni impulsividad en lo que se cuenta."
         },
         {
-          "option": "Habla excesiva e inquietud motora constante",
-          "reason": "Corresponde a hiperactividad, no a inatención."
+          "option": "TDAH combinado",
+          "reason": "Haría falta también hiperactividad e impulsividad."
         },
         {
-          "option": "Interrumpir o entrometerse en actividades ajenas",
-          "reason": "Corresponde a impulsividad, no a inatención."
+          "option": "Nada: sin inquietud no hay TDAH",
+          "reason": "Es un mito: el TDAH puede ser sólo de inatención y por eso pasa desapercibido."
         }
       ],
       "take_home": "En adultos, la hiperactividad se internaliza (inquietud), pero la inatención suele manifestarse como desorganización y falta de persistencia."
@@ -396,32 +396,32 @@
       {
         "task_id": "T_ADHD_002_A_1",
         "type": "mcq_single_best",
-        "instruction": "¿Qué consecuencia clínica se deriva directamente de la desregulación de los circuitos frontoestriatales mencionados?",
-        "expected_answer": "Déficits en funciones ejecutivas y autorregulación",
+        "instruction": "Sus padres piden una resonancia para confirmar el TDAH. ¿Qué respondes?",
+        "expected_answer": "Se diagnostica con la historia y lo que pasa en casa y en la escuela",
         "distractors": [
-          "Deterioro grave de la memoria episódica",
-          "Pérdida progresiva de la capacidad de lenguaje",
-          "Dificultad primaria para reconocer objetos con la vista"
+          "La resonancia lo confirma",
+          "Es mejor un electroencefalograma",
+          "Si mejora con un estimulante, queda confirmado"
         ]
       }
     ],
     "explanation": {
-      "rationale": "Los circuitos frontoestriatales gobiernan las funciones ejecutivas (memoria de trabajo, inhibición, planificación). Su disfunción es la base neurobiológica del TDAH.",
+      "rationale": "Ningún estudio confirma el TDAH: el diagnóstico es clínico. Se construye con la historia y con información de al menos dos ambientes.",
       "evidence_chunks": [
         "CH_ADHD_002_A"
       ],
       "why_not": [
         {
-          "option": "Deterioro grave de la memoria episódica",
-          "reason": "No es la consecuencia directa de la desregulación frontoestriatal."
+          "option": "La resonancia lo confirma",
+          "reason": "Hay diferencias entre grupos, pero ninguna imagen diagnostica a un niño en particular."
         },
         {
-          "option": "Pérdida progresiva de la capacidad de lenguaje",
-          "reason": "Sugiere afasia o un proceso neurodegenerativo, no esta desregulación."
+          "option": "Es mejor un electroencefalograma",
+          "reason": "No confirma TDAH; se pide si se sospechan crisis epilépticas."
         },
         {
-          "option": "Dificultad primaria para reconocer objetos con la vista",
-          "reason": "Es una agnosia visual, de otras redes cerebrales."
+          "option": "Si mejora con un estimulante, queda confirmado",
+          "reason": "Muchas personas sin TDAH también se concentran mejor con estimulantes."
         }
       ],
       "take_home": "El TDAH es un trastorno de las funciones ejecutivas. El diagnóstico es estrictamente clínico y requiere afectación transversal (varios contextos)."
@@ -458,32 +458,32 @@
       {
         "task_id": "T_DELIR_001_A_1",
         "type": "mcq_single_best",
-        "instruction": "Identifique el descriptor fenomenológico cardinal que distingue al delirium de la demencia.",
-        "expected_answer": "Inicio agudo y fluctuación del nivel de conciencia",
+        "instruction": "Cuatro adultos mayores no saben qué día es. ¿Cuál tiene delirium?",
+        "expected_answer": "El que ayer estaba bien y hoy se duerme a ratos",
         "distractors": [
-          "Inicio insidioso con deterioro progresivo de la memoria",
-          "Curso crónico estable con nivel de conciencia conservado",
-          "Alucinaciones auditivas con orientación plenamente conservada"
+          "El que lleva tres años olvidando nombres",
+          "El que olvida citas, pero sigue la plática",
+          "El que está triste hace un mes y contesta «no sé»"
         ]
       }
     ],
     "explanation": {
-      "rationale": "La clave diagnóstica es el perfil temporal: inicio súbito (agudo) y fluctuación (aparece y desaparece en el día). Esto lo separa de procesos neurocognitivos crónicos y estables.",
+      "rationale": "El delirium cambia de un día a otro y va y viene. El dato que lo separa de la demencia es ese inicio brusco, con la atención y el estado de alerta alterados.",
       "evidence_chunks": [
         "CH_DELIR_001_A"
       ],
       "why_not": [
         {
-          "option": "Inicio insidioso con deterioro progresivo de la memoria",
-          "reason": "Describe demencia, no delirium."
+          "option": "El que lleva tres años olvidando nombres",
+          "reason": "Un deterioro lento, de años, orienta a demencia."
         },
         {
-          "option": "Curso crónico estable con nivel de conciencia conservado",
-          "reason": "Es el patrón habitual de la demencia, no del delirium."
+          "option": "El que olvida citas, pero sigue la plática",
+          "reason": "Conserva la atención, que es lo primero que falla en el delirium."
         },
         {
-          "option": "Alucinaciones auditivas con orientación plenamente conservada",
-          "reason": "Orientación y conciencia conservadas apuntan a psicosis primaria, no a delirium."
+          "option": "El que está triste hace un mes y contesta «no sé»",
+          "reason": "Orienta a depresión, que también puede afectar la memoria."
         }
       ],
       "take_home": "Ante una alteración de conciencia aguda y fluctuante, piensa en Delirium (urgencia médica) antes que en Demencia o Psiquiatría."
@@ -520,32 +520,32 @@
       {
         "task_id": "T_DELIR_002_A_1",
         "type": "mcq_single_best",
-        "instruction": "Basado en el texto, ¿cuál es el pilar fundamental del manejo del delirium?",
-        "expected_answer": "Identificar y tratar la causa médica subyacente",
+        "instruction": "Adulto mayor con delirium que toma difenhidramina para dormir. ¿Qué haces primero?",
+        "expected_answer": "Suspenderla y buscar otras causas",
         "distractors": [
-          "Uso rutinario de antipsicóticos como tratamiento base",
-          "Contención física inmediata de todo paciente agitado",
-          "Psicoterapia intensiva centrada en el insight"
+          "Subir la dosis para que descanse",
+          "Agregar haloperidol de rutina",
+          "Sujetarlo a la cama"
         ]
       }
     ],
     "explanation": {
-      "rationale": "Dado que el delirium es secundario a una noxa médica (infección, fármaco), la resolución depende de tratar esa causa. El manejo sintomático es secundario.",
+      "rationale": "La difenhidramina bloquea la acetilcolina y puede causar o empeorar el delirium. Se suspende y se buscan otras causas: infección, dolor, retención urinaria u otros fármacos.",
       "evidence_chunks": [
         "CH_DELIR_002_A"
       ],
       "why_not": [
         {
-          "option": "Uso rutinario de antipsicóticos como tratamiento base",
-          "reason": "Solo se indican si hay agitación severa; no tratan la causa y pueden empeorar el cuadro."
+          "option": "Subir la dosis para que descanse",
+          "reason": "Es un anticolinérgico: más dosis puede empeorar el delirium."
         },
         {
-          "option": "Contención física inmediata de todo paciente agitado",
-          "reason": "Medida de último recurso por riesgo de lesiones y aumento de agitación."
+          "option": "Agregar haloperidol de rutina",
+          "reason": "No trata la causa; se reserva para agitación con riesgo."
         },
         {
-          "option": "Psicoterapia intensiva centrada en el insight",
-          "reason": "El paciente no tiene capacidad atencional para participar en psicoterapia."
+          "option": "Sujetarlo a la cama",
+          "reason": "Las sujeciones pueden aumentar la agitación y causar lesiones."
         }
       ],
       "take_home": "El delirium no es una enfermedad en sí misma, sino un signo de disfunción cerebral aguda. Busca la causa."
@@ -584,32 +584,32 @@
       {
         "task_id": "T_BIP_001_A_1",
         "type": "mcq_single_best",
-        "instruction": "Identifique el descriptor fenomenológico central de la fase maníaca.",
-        "expected_answer": "Ánimo elevado o irritable con aumento de energía",
+        "instruction": "Los cuatro cuentan un cambio de ánimo. ¿Quién tiene manía y no hipomanía?",
+        "expected_answer": "Diez días eufórico, durmiendo 2 horas, y perdió el empleo por eso",
         "distractors": [
-          "Ánimo deprimido y enlentecido",
-          "Eutimia con irritabilidad leve",
-          "Euforia breve sin deterioro"
+          "Cinco días con más energía, sin problemas",
+          "Una tarde eufórico por un ascenso",
+          "Un mes triste y sin energía"
         ]
       }
     ],
     "explanation": {
-      "rationale": "El núcleo de la manía es la alteración del ánimo (elevado, expansivo O irritable) junto con un aumento anormal de la actividad o la energía. Sin esto, no hay diagnóstico de bipolaridad.",
+      "rationale": "La manía dura al menos una semana y rompe la vida diaria; la hipomanía se nota, pero no llega a tanto. Si hace falta hospitalizar, es manía aunque lleve menos días.",
       "evidence_chunks": [
         "CH_BIP_001_A"
       ],
       "why_not": [
         {
-          "option": "Ánimo deprimido y enlentecido",
-          "reason": "Es el polo depresivo del trastorno bipolar, no el descriptor central de la fase maníaca."
+          "option": "Cinco días con más energía, sin problemas",
+          "reason": "Dura menos de una semana y no causa deterioro: orienta a hipomanía."
         },
         {
-          "option": "Eutimia con irritabilidad leve",
-          "reason": "Es un estado de ánimo estable; la fase maníaca exige ánimo elevado, expansivo o irritable de forma marcada."
+          "option": "Una tarde eufórico por un ascenso",
+          "reason": "Es una alegría esperable y pasajera."
         },
         {
-          "option": "Euforia breve sin deterioro",
-          "reason": "Describe un cuadro subumbral (tipo hipomaníaco), no el descriptor central de la manía."
+          "option": "Un mes triste y sin energía",
+          "reason": "Orienta a un episodio depresivo."
         }
       ],
       "take_home": "La diferencia clave entre Bipolar I y II es la intensidad de la elevación: Manía (grave, ≥7 días o cualquier duración si requiere hospitalización) vs Hipomanía (leve, ≥4 días, sin hospitalización)."
@@ -717,32 +717,32 @@
       {
         "task_id": "T_ASD_001_A_1",
         "type": "mcq_single_best",
-        "instruction": "Identifique el descriptor clínico correspondiente al primer dominio diagnóstico mencionado.",
-        "expected_answer": "Dificultades persistentes en la reciprocidad socioemocional",
+        "instruction": "Apenas usa la mirada o gestos, alinea sus coches, huele todo y se angustia si cambia la rutina. ¿Cuál es un dato social?",
+        "expected_answer": "Apenas usa la mirada o gestos",
         "distractors": [
-          "Insistencia en rutinas y patrones ritualizados de conducta",
-          "Hiper o hiporreactividad a estímulos sensoriales",
-          "Intereses muy restringidos y fijos de intensidad anormal"
+          "Alinea sus coches",
+          "Huele todo",
+          "Se angustia si cambia la rutina"
         ]
       }
     ],
     "explanation": {
-      "rationale": "El Criterio A del DSM-5 para TEA exige déficits en la comunicación e interacción social, siendo la reciprocidad (ida y vuelta emocional) un componente clave.",
+      "rationale": "La mirada y los gestos sirven para comunicarse con otros: ése es el dominio social. Alinear, oler y necesitar la rutina pertenecen a los patrones repetitivos.",
       "evidence_chunks": [
         "CH_ASD_001_A"
       ],
       "why_not": [
         {
-          "option": "Insistencia en rutinas y patrones ritualizados de conducta",
-          "reason": "Pertenece al segundo dominio (patrones restrictivos y repetitivos)."
+          "option": "Alinea sus coches",
+          "reason": "Es una conducta repetitiva: corresponde al otro dominio."
         },
         {
-          "option": "Hiper o hiporreactividad a estímulos sensoriales",
-          "reason": "Pertenece al segundo dominio (patrones restrictivos y repetitivos)."
+          "option": "Huele todo",
+          "reason": "Es un interés sensorial inusual: corresponde al otro dominio."
         },
         {
-          "option": "Intereses muy restringidos y fijos de intensidad anormal",
-          "reason": "Pertenece al segundo dominio (patrones restrictivos y repetitivos)."
+          "option": "Se angustia si cambia la rutina",
+          "reason": "Es rigidez: corresponde al otro dominio."
         }
       ],
       "take_home": "El TEA se diagnostica por la díada: Déficit Social + Conductas Repetitivas/Restringidas."
@@ -777,32 +777,32 @@
       {
         "task_id": "T_ASD_002_A_1",
         "type": "mcq_single_best",
-        "instruction": "¿Qué manifestación clínica se deriva directamente de las alteraciones en el procesamiento sensorial descritas?",
-        "expected_answer": "Hiper o hiporreactividad a estímulos sensoriales",
+        "instruction": "Un niño con autismo grita cada vez que encienden la licuadora. ¿Qué es más probable?",
+        "expected_answer": "Hipersensibilidad al sonido",
         "distractors": [
-          "Alucinaciones auditivas complejas de comentario",
-          "Delirios de control e influencia externa",
-          "Aplanamiento afectivo con pobreza de expresión"
+          "Alucinación auditiva",
+          "Berrinche para llamar la atención",
+          "Delirio"
         ]
       }
     ],
     "explanation": {
-      "rationale": "Las alteraciones sensoriales (ej. molestia extrema con ruidos, fascinación con luces) son parte del Criterio B del TEA y reflejan la conectividad atípica.",
+      "rationale": "Para él ese ruido puede ser insoportable: la hipersensibilidad a los sonidos es frecuente en el autismo. Avisarle antes o alejarlo del ruido ayuda más que regañarlo.",
       "evidence_chunks": [
         "CH_ASD_002_A"
       ],
       "why_not": [
         {
-          "option": "Alucinaciones auditivas complejas de comentario",
-          "reason": "Son percepciones sin objeto (psicosis), distintas de la percepción alterada de un estímulo real (TEA)."
+          "option": "Alucinación auditiva",
+          "reason": "El sonido existe: la licuadora está encendida."
         },
         {
-          "option": "Delirios de control e influencia externa",
-          "reason": "Síntoma de primer rango de esquizofrenia."
+          "option": "Berrinche para llamar la atención",
+          "reason": "Ocurre siempre con el mismo estímulo; parece malestar, no una estrategia."
         },
         {
-          "option": "Aplanamiento afectivo con pobreza de expresión",
-          "reason": "Síntoma negativo de esquizofrenia; en TEA hay dificultad expresiva, no necesariamente falta de vivencia afectiva."
+          "option": "Delirio",
+          "reason": "No hay una creencia falsa, sino una reacción a un ruido real."
         }
       ],
       "take_home": "La desregulación sensorial es tan prevalente en TEA que se incorporó formalmente como criterio diagnóstico en el DSM-5."
@@ -837,32 +837,32 @@
       {
         "task_id": "T_PTSD_001_A_1",
         "type": "mcq_single_best",
-        "instruction": "Identifique un síntoma característico del clúster de 'Intrusión'.",
-        "expected_answer": "Recuerdos intrusivos, pesadillas o flashbacks",
+        "instruction": "Tras un choque evita esa calle, salta con cada claxon, se culpa y vuelve a verlo como si ocurriera. ¿Cuál es intrusión?",
+        "expected_answer": "Vuelve a verlo como si ocurriera",
         "distractors": [
-          "Evitación persistente de recuerdos o lugares",
-          "Hipervigilancia y respuesta de sobresalto",
-          "Creencias negativas persistentes sobre uno mismo"
+          "Evita esa calle",
+          "Salta con cada claxon",
+          "Se culpa"
         ]
       }
     ],
     "explanation": {
-      "rationale": "La intrusión se define como la reexperimentación involuntaria del evento traumático. Los flashbacks son la forma más severa de intrusión.",
+      "rationale": "Intrusión es que el trauma regresa sin permiso, como recuerdo, pesadilla o flashback. Los otros tres datos son los demás grupos de síntomas del TEPT.",
       "evidence_chunks": [
         "CH_PTSD_001_A"
       ],
       "why_not": [
         {
-          "option": "Evitación persistente de recuerdos o lugares",
-          "reason": "Pertenece al clúster de evitación."
+          "option": "Evita esa calle",
+          "reason": "Es evitación."
         },
         {
-          "option": "Hipervigilancia y respuesta de sobresalto",
-          "reason": "Pertenece al clúster de activación y reactividad."
+          "option": "Salta con cada claxon",
+          "reason": "Es hiperactivación: un sobresalto exagerado."
         },
         {
-          "option": "Creencias negativas persistentes sobre uno mismo",
-          "reason": "Pertenece al clúster de cogniciones y estado de ánimo negativos."
+          "option": "Se culpa",
+          "reason": "Es un cambio negativo en las ideas y el ánimo."
         }
       ],
       "take_home": "Para diagnosticar TEPT se requiere al menos un síntoma de intrusión; es la 'huella' del trauma que invade el presente."
@@ -897,32 +897,32 @@
       {
         "task_id": "T_PTSD_002_A_1",
         "type": "mcq_single_best",
-        "instruction": "¿Qué manifestación clínica resulta de la falla en la regulación prefrontal sobre la amígdala?",
-        "expected_answer": "Disregulación emocional",
+        "instruction": "Tiene TEPT. Sabe que está a salvo, pero un cohete lo hace tirarse al suelo. ¿Qué lo explica mejor?",
+        "expected_answer": "La alarma se dispara y el freno prefrontal no alcanza",
         "distractors": [
-          "Aplanamiento afectivo total",
-          "Euforia persistente",
-          "Amnesia anterógrada"
+          "Finge",
+          "Perdió contacto con la realidad",
+          "Olvidó el trauma"
         ]
       }
     ],
     "explanation": {
-      "rationale": "El córtex prefrontal normalmente inhibe la amígdala. Si falla, la respuesta de miedo/emoción se vuelve descontrolada y persistente.",
+      "rationale": "La amígdala da la alarma antes de que la corteza prefrontal pueda frenarla. Por eso saber que está a salvo no basta para que el cuerpo se calme.",
       "evidence_chunks": [
         "CH_PTSD_002_A"
       ],
       "why_not": [
         {
-          "option": "Aplanamiento afectivo total",
-          "reason": "El TEPT suele cursar con *exceso* de reactividad emocional (o alternancia con entumecimiento), no aplanamiento constante."
+          "option": "Finge",
+          "reason": "La reacción es automática, no planeada."
         },
         {
-          "option": "Euforia persistente",
-          "reason": "Característica de la manía."
+          "option": "Perdió contacto con la realidad",
+          "reason": "Sabe que está a salvo: no es psicosis."
         },
         {
-          "option": "Amnesia anterógrada",
-          "reason": "Dificultad para crear memorias nuevas (ej. Korsakoff), no típica de TEPT (donde hay amnesia del trauma)."
+          "option": "Olvidó el trauma",
+          "reason": "Reacciona justamente porque su cerebro lo recuerda como peligro."
         }
       ],
       "take_home": "El TEPT es una falla en los mecanismos de extinción del miedo; el cerebro 'no aprende' que ya está a salvo."
@@ -957,32 +957,32 @@
       {
         "task_id": "T_SLEEP_001_A_1",
         "type": "mcq_single_best",
-        "instruction": "Identifique el descriptor fenomenológico central de las parasomnias descrito.",
-        "expected_answer": "Conductas automáticas o complejas durante el sueño",
+        "instruction": "Golpea y grita dormido, como si peleara; al despertar recuerda el sueño. ¿Qué sospechas?",
+        "expected_answer": "Trastorno de conducta del sueño REM",
         "distractors": [
-          "Hipervigilancia nocturna con dificultad para dormir",
-          "Hipersomnia diurna aislada con sueño nocturno normal",
-          "Ronquido con pausas respiratorias durante el sueño"
+          "Sonambulismo",
+          "Apnea del sueño",
+          "Insomnio"
         ]
       }
     ],
     "explanation": {
-      "rationale": "Lo definitorio de la parasomnia es la 'conducta' o 'experiencia' superpuesta al sueño, no la cantidad de sueño (insomnio/hipersomnia).",
+      "rationale": "En el sueño REM el cuerpo debería estar casi paralizado; si no lo está, la persona actúa lo que sueña. Recordar el sueño lo distingue del sonambulismo.",
       "evidence_chunks": [
         "CH_SLEEP_001_A"
       ],
       "why_not": [
         {
-          "option": "Hipervigilancia nocturna con dificultad para dormir",
-          "reason": "Síntoma de insomnio o ansiedad."
+          "option": "Sonambulismo",
+          "reason": "Suele ocurrir en sueño profundo y dejar poco o ningún recuerdo."
         },
         {
-          "option": "Hipersomnia diurna aislada con sueño nocturno normal",
-          "reason": "Sugiere Narcolepsia o Apnea, no parasomnia primariamente."
+          "option": "Apnea del sueño",
+          "reason": "Se sospecha por ronquido y pausas al respirar."
         },
         {
-          "option": "Ronquido con pausas respiratorias durante el sueño",
-          "reason": "Sugiere apnea obstructiva, que es un trastorno respiratorio del sueño y no una parasomnia."
+          "option": "Insomnio",
+          "reason": "El problema es lo que hace dormido, no que le cueste dormir."
         }
       ],
       "take_home": "Es crucial distinguir parasomnias NREM (confusión, amnesia, infancia) de REM (actuación de sueños, riesgo neurodegenerativo)."
@@ -1017,32 +1017,32 @@
       {
         "task_id": "T_SEX_001_A_1",
         "type": "mcq_single_best",
-        "instruction": "Identifique el descriptor fenomenológico esencial de la disfunción sexual.",
-        "expected_answer": "Dificultades en la respuesta sexual o el placer",
+        "instruction": "Casi nunca tiene deseo sexual y no le molesta. ¿Es una disfunción?",
+        "expected_answer": "No necesariamente: falta el malestar",
         "distractors": [
-          "Excitación intensa por objetos o conductas atípicas",
-          "Malestar persistente con la propia identidad de género",
-          "Exhibición de los genitales ante desconocidos"
+          "Sí, basta la falta de deseo",
+          "Sí, si dura 6 meses",
+          "No, el deseo no cuenta"
         ]
       }
     ],
     "explanation": {
-      "rationale": "La definición nuclear es la falla en el ciclo de respuesta sexual humana (Deseo-Excitación-Orgasmo).",
+      "rationale": "Tener poco deseo no es un trastorno si a la persona no le causa malestar. Antes de diagnosticar, pregunta cómo lo vive.",
       "evidence_chunks": [
         "CH_SEX_001_A"
       ],
       "why_not": [
         {
-          "option": "Excitación intensa por objetos o conductas atípicas",
-          "reason": "Describe un trastorno parafílico, no una disfunción sexual."
+          "option": "Sí, basta la falta de deseo",
+          "reason": "Sin malestar no se cumple el diagnóstico."
         },
         {
-          "option": "Malestar persistente con la propia identidad de género",
-          "reason": "Corresponde a disforia de género, no a disfunción sexual."
+          "option": "Sí, si dura 6 meses",
+          "reason": "La duración cuenta, pero no basta sin malestar."
         },
         {
-          "option": "Exhibición de los genitales ante desconocidos",
-          "reason": "Describe un trastorno parafílico (exhibicionismo), no una disfunción sexual."
+          "option": "No, el deseo no cuenta",
+          "reason": "Sí cuenta: hay disfunciones del deseo cuando causan malestar."
         }
       ],
       "take_home": "Para ser trastorno, la disfunción debe causar malestar clínicamente significativo; si no hay distrés, es una variación, no una patología."
@@ -2111,7 +2111,7 @@
       }
     ],
     "explanation": {
-      "rationale": "Un cambio mental agudo con fiebre en un anciano es delirium (causa médica) hasta demostrar lo contrario. Las infecciones son un desencadenante frecuente; la disuria orienta aquí al foco urinario.",
+      "rationale": "Un cambio mental agudo con fiebre en un adulto mayor es delirium (causa médica) hasta demostrar lo contrario. Las infecciones son un desencadenante frecuente; la disuria orienta aquí al foco urinario.",
       "evidence_chunks": [
         "CH_EDU_12_A"
       ],
@@ -2147,7 +2147,7 @@
       "Cognitive Systems",
       "Arousal/Regulatory Systems"
     ],
-    "display_title": "Anciano con agitación súbita y fiebre",
+    "display_title": "Adulto mayor con agitación súbita y fiebre",
     "patient": {
       "sprite": "anciana",
       "rhythm": "tachy",
@@ -4076,7 +4076,7 @@
         },
         {
           "option": "Administrar lorazepam 2 mg IV como primera medida para calmar al paciente",
-          "reason": "Las benzodiacepinas son un factor de riesgo para delirium y suelen causar agitación paradójica en ancianos."
+          "reason": "Las benzodiacepinas son un factor de riesgo para delirium y suelen causar agitación paradójica en adultos mayores."
         },
         {
           "option": "Sujeción mecánica de cuatro puntos inmediata para proteger la sonda",
@@ -4958,35 +4958,35 @@
       {
         "task_id": "T_HOSP_015_1",
         "type": "mcq_single_best",
-        "instruction": "¿Qué síntoma es fundamental para distinguir el Delirium Tremens de la abstinencia alcohólica leve?",
-        "expected_answer": "Desorientación y alteración de la conciencia (delirium)",
+        "instruction": "Dos días sin alcohol y los cuatro tiemblan. ¿Quién tiene delirium tremens?",
+        "expected_answer": "El que no sabe dónde está",
         "distractors": [
-          "Temblor distal fino con sudoración y taquicardia leves",
-          "Ansiedad subjetiva con insomnio de conciliación",
-          "Náuseas leves con anorexia y malestar matutino"
+          "El más ansioso",
+          "El que vomita",
+          "El que no ha dormido"
         ]
       }
     ],
     "explanation": {
-      "rationale": "La desorientación (delirium) y la inestabilidad autonómica severa marcan el paso de abstinencia simple a DT.",
+      "rationale": "La desorientación marca el paso de una abstinencia común a un delirium tremens. Temblor, ansiedad, vómito e insomnio pueden aparecer en ambos.",
       "evidence_chunks": [
         "CH_HOSP_015"
       ],
       "why_not": [
         {
-          "option": "Temblor distal fino con sudoración y taquicardia leves",
-          "reason": "El temblor leve es un síntoma cardinal de la abstinencia alcohólica inicial (6-24 horas), pero no es específico del Delirium Tremens."
+          "option": "El más ansioso",
+          "reason": "La ansiedad es común en la abstinencia sin delirium."
         },
         {
-          "option": "Ansiedad subjetiva con insomnio de conciliación",
-          "reason": "La ansiedad subjetiva aparece tempranamente en la abstinencia leve y es inespecífica; el DT cursa con desorientación franca, delirium e inestabilidad autonómica grave."
+          "option": "El que vomita",
+          "reason": "Las náuseas y el vómito aparecen también en la abstinencia leve."
         },
         {
-          "option": "Náuseas leves con anorexia y malestar matutino",
-          "reason": "Las náuseas leves son parte de los síntomas digestivos de la abstinencia inicial (evaluada en CIWA-Ar), no un indicador de la gravedad y tormenta autonómica del DT."
+          "option": "El que no ha dormido",
+          "reason": "El insomnio es frecuente en cualquier abstinencia alcohólica."
         }
       ],
-      "take_home": "Delirium Tremens: El tiempo pico es al 3er o 4to día sin alcohol."
+      "take_home": "El delirium tremens suele aparecer entre 48 y 96 horas después del último trago."
     },
     "rdoc": [
       "Arousal/Regulatory Systems",
@@ -5346,32 +5346,32 @@
       {
         "task_id": "T_GAD_001_A_1",
         "type": "mcq_single_best",
-        "instruction": "¿Cuál es la característica central y definitoria del Trastorno de Ansiedad Generalizada (TAG)?",
-        "expected_answer": "Preocupación excesiva y difícil de controlar sobre múltiples eventos",
+        "instruction": "Todos nos preocupamos. ¿Qué te haría pensar en ansiedad generalizada?",
+        "expected_answer": "Que lleva meses sin poder frenarlo y le afecta la vida",
         "distractors": [
-          "Ataques de pánico recurrentes e inesperados con miedo a más ataques",
-          "Miedo intenso a ser evaluado negativamente en situaciones sociales",
-          "Conductas repetitivas para neutralizar la ansiedad o una obsesión"
+          "Que tema exponer en público",
+          "Que sólo pase antes de un examen",
+          "Que haya tenido un ataque de pánico"
         ]
       }
     ],
     "explanation": {
-      "rationale": "La preocupación excesiva y difícil de controlar es la característica central del TAG. Los ataques de pánico son propios del trastorno de pánico, el miedo a la evaluación es típico de la ansiedad social y las conductas repetitivas son características del TOC.",
+      "rationale": "La diferencia no es preocuparse, sino no poder parar durante meses y que eso estorbe la vida. En la ansiedad generalizada, además, la preocupación abarca varios temas.",
       "evidence_chunks": [
         "CH_GAD_001_A"
       ],
       "why_not": [
         {
-          "option": "Ataques de pánico recurrentes e inesperados con miedo a más ataques",
-          "reason": "Esta es la característica definitoria del Trastorno de Pánico, no del TAG."
+          "option": "Que tema exponer en público",
+          "reason": "Un miedo centrado en ser juzgado orienta a ansiedad social."
         },
         {
-          "option": "Miedo intenso a ser evaluado negativamente en situaciones sociales",
-          "reason": "Este es el núcleo del Trastorno de Ansiedad Social (Fobia Social)."
+          "option": "Que sólo pase antes de un examen",
+          "reason": "Es una ansiedad esperable y pasajera."
         },
         {
-          "option": "Conductas repetitivas para neutralizar la ansiedad o una obsesión",
-          "reason": "Este es el componente compulsivo del Trastorno Obsesivo-Compulsivo (TOC)."
+          "option": "Que haya tenido un ataque de pánico",
+          "reason": "Un ataque aislado no define ansiedad generalizada."
         }
       ],
       "take_home": "El TAG se define por una preocupación crónica, excesiva e incontrolable que persiste durante al menos seis meses y se acompaña de síntomas somáticos como tensión muscular y fatiga."

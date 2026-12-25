@@ -135,7 +135,7 @@ Todas pasan por `SafeStore` (o por `try/catch` en `economy.js`): sin almacenamie
 <!-- AUTO:START -->
 > Bloque generado por `npm run map`. No lo edites a mano: se sobrescribe.
 
-**Huella del runtime:** `08cba812cdd8` · **CACHE_VERSION:** `psycase-v1.15.0`
+**Huella del runtime:** `1be7c3f11153` · **CACHE_VERSION:** `psycase-v1.16.1`
 
 ### Archivos del runtime
 
@@ -147,9 +147,9 @@ Todas pasan por `SafeStore` (o por `try/catch` en `economy.js`): sin almacenamie
 | `assets/styles.css` | 2705 | 67.0 |
 | `js/boot.js` | 115 | 4.2 |
 | `js/caseLoader.js` | 175 | 5.5 |
-| `js/content.js` | 440 | 13.5 |
-| `js/economy.js` | 165 | 6.0 |
-| `js/game.js` | 2343 | 96.7 |
+| `js/content.js` | 447 | 13.6 |
+| `js/economy.js` | 169 | 6.4 |
+| `js/game.js` | 2359 | 97.5 |
 | `js/generator.js` | 756 | 58.9 |
 
 ### Índice de símbolos
@@ -183,27 +183,29 @@ Nivel superior y funciones internas de cada módulo, con su línea. Úsalo para 
 <details><summary><code>js/content.js</code> · 7 símbolos</summary>
 
 - `js/content.js:8` `GAME_CONFIG`
-- `js/content.js:37` `NARRATIVE`
-- `js/content.js:48` `BOSS_ROUNDS`
-- `js/content.js:103` `ROSTER`
-- `js/content.js:156` `RESIDENT_LINES`
-- `js/content.js:265` `LIGHTNING`
-- `js/content.js:432` `REFLECTIONS`
+- `js/content.js:44` `NARRATIVE`
+- `js/content.js:55` `BOSS_ROUNDS`
+- `js/content.js:110` `ROSTER`
+- `js/content.js:163` `RESIDENT_LINES`
+- `js/content.js:272` `LIGHTNING`
+- `js/content.js:439` `REFLECTIONS`
 
 </details>
 
-<details><summary><code>js/economy.js</code> · 6 símbolos</summary>
+<details><summary><code>js/economy.js</code> · 8 símbolos</summary>
 
 - `js/economy.js:1` `Economy`
 - `js/economy.js:2` ↳ `STORAGE_KEY`
-- `js/economy.js:23` ↳ `num()`
-- `js/economy.js:27` ↳ `load()`
-- `js/economy.js:48` ↳ `save()`
-- `js/economy.js:56` ↳ `ACHIEVEMENTS`
+- `js/economy.js:23` ↳ `RANKS`
+- `js/economy.js:24` ↳ `OLD_RANK_XP`
+- `js/economy.js:29` ↳ `num()`
+- `js/economy.js:33` ↳ `load()`
+- `js/economy.js:55` ↳ `save()`
+- `js/economy.js:63` ↳ `ACHIEVEMENTS`
 
 </details>
 
-<details><summary><code>js/game.js</code> · 101 símbolos</summary>
+<details><summary><code>js/game.js</code> · 102 símbolos</summary>
 
 - `js/game.js:7` `_lineMemory`
 - `js/game.js:8` `pickLine()`
@@ -242,70 +244,71 @@ Nivel superior y funciones internas de cada módulo, con su línea. Úsalo para 
 - `js/game.js:384` ↳ `formatMultiplier()`
 - `js/game.js:392` ↳ `byRole()`
 - `js/game.js:396` ↳ `pickResident()`
-- `js/game.js:405` ↳ `ROLE_LABELS`
-- `js/game.js:408` ↳ `quoteHtml()`
-- `js/game.js:413` ↳ `countWords()`
-- `js/game.js:420` ↳ `isTheory()`
-- `js/game.js:426` ↳ `isBossQuestion()`
-- `js/game.js:432` ↳ `splitPrompt()`
-- `js/game.js:442` ↳ `getCaseText()`
-- `js/game.js:448` ↳ `refersToText()`
-- `js/game.js:453` ↳ `isHardCase()`
-- `js/game.js:459` ↳ `getReadingBonus()`
-- `js/game.js:469` ↳ `isSignUnlocked()`
-- `js/game.js:476` ↳ `voiceHtml()`
-- `js/game.js:491` ↳ `syncModal()`
-- `js/game.js:507` ↳ `getResidentPresentLine()`
-- `js/game.js:518` ↳ `BOSS_STATES`
-- `js/game.js:529` ↳ `getBossState()`
-- `js/game.js:533` ↳ `getBossStatus()`
-- `js/game.js:538` ↳ `withTransition()`
-- `js/game.js:546` ↳ `flashScreen()`
-- `js/game.js:558` ↳ `shakeScreen()`
-- `js/game.js:570` ↳ `floatReward()`
-- `js/game.js:581` ↳ `showComboBanner()`
-- `js/game.js:594` ↳ `showAchievementToasts()`
-- `js/game.js:616` ↳ `pushAchievements()`
-- `js/game.js:620` ↳ `renderMenu()`
-- `js/game.js:814` ↳ `renderGameOver()`
-- `js/game.js:934` ↳ `showReviewSuccess()`
-- `js/game.js:958` ↳ `ensureCasesLoaded()`
-- `js/game.js:971` ↳ `startTurn()`
-- `js/game.js:1022` ↳ `renderHUD()`
-- `js/game.js:1228` ↳ `useHint()`
-- `js/game.js:1248` ↳ `buyLife()`
-- `js/game.js:1255` ↳ `buyTime()`
-- `js/game.js:1267` ↳ `pickTask()`
-- `js/game.js:1285` ↳ `getPatientEcgClass()`
-- `js/game.js:1308` ↳ `renderCase()`
-- `js/game.js:1440` ↳ `toggleSign()`
-- `js/game.js:1457` ↳ `beginTask()`
-- `js/game.js:1479` ↳ `prepareTimer()`
-- `js/game.js:1489` ↳ `startTimer()`
-- `js/game.js:1548` ↳ `resolveTimeout()`
-- `js/game.js:1584` ↳ `hasMoreTasks()`
-- `js/game.js:1590` ↳ `recordMistake()`
-- `js/game.js:1600` ↳ `nextCase()`
-- `js/game.js:1671` ↳ `advanceNext()`
-- `js/game.js:1697` ↳ `showRoundReview()`
-- `js/game.js:1778` ↳ `bindContinue()`
-- `js/game.js:1791` ↳ `shuffled()`
-- `js/game.js:1802` ↳ `pickFlashItems()`
-- `js/game.js:1818` ↳ `startLightning()`
-- `js/game.js:1897` ↳ `bindFeedbackControls()`
-- `js/game.js:1948` ↳ `feedbackFace()`
-- `js/game.js:1955` ↳ `renderExpandedFeedback()`
-- `js/game.js:1973` ↳ `showSmartFeedback()`
-- `js/game.js:2056` ↳ `consequenceHtml()`
-- `js/game.js:2068` ↳ `nextLabel()`
-- `js/game.js:2075` ↳ `showTimeoutFeedback()`
-- `js/game.js:2112` ↳ `handleDeath()`
-- `js/game.js:2119` ↳ `checkAnswer()`
-- `js/game.js:2242` ↳ `onVisibilityChange()`
-- `js/game.js:2251` ↳ `init()`
-- `js/game.js:2299` ↳ `playSequence()`
-- `js/game.js:2305` ↳ `ensureAudio()`
-- `js/game.js:2319` ↳ `playTone()`
+- `js/game.js:407` ↳ `ROLE_LABELS`
+- `js/game.js:410` ↳ `quoteHtml()`
+- `js/game.js:415` ↳ `countWords()`
+- `js/game.js:422` ↳ `isTheory()`
+- `js/game.js:428` ↳ `isBossQuestion()`
+- `js/game.js:434` ↳ `splitPrompt()`
+- `js/game.js:444` ↳ `getCaseText()`
+- `js/game.js:450` ↳ `refersToText()`
+- `js/game.js:455` ↳ `isHardCase()`
+- `js/game.js:461` ↳ `getReadingBonus()`
+- `js/game.js:471` ↳ `isSignUnlocked()`
+- `js/game.js:478` ↳ `voiceHtml()`
+- `js/game.js:493` ↳ `syncModal()`
+- `js/game.js:509` ↳ `getResidentPresentLine()`
+- `js/game.js:520` ↳ `BOSS_STATES`
+- `js/game.js:531` ↳ `getBossState()`
+- `js/game.js:535` ↳ `getBossStatus()`
+- `js/game.js:540` ↳ `withTransition()`
+- `js/game.js:548` ↳ `flashScreen()`
+- `js/game.js:560` ↳ `shakeScreen()`
+- `js/game.js:572` ↳ `floatReward()`
+- `js/game.js:583` ↳ `showComboBanner()`
+- `js/game.js:596` ↳ `showAchievementToasts()`
+- `js/game.js:618` ↳ `pushAchievements()`
+- `js/game.js:622` ↳ `renderMenu()`
+- `js/game.js:816` ↳ `renderGameOver()`
+- `js/game.js:936` ↳ `showReviewSuccess()`
+- `js/game.js:960` ↳ `ensureCasesLoaded()`
+- `js/game.js:973` ↳ `startTurn()`
+- `js/game.js:1024` ↳ `renderHUD()`
+- `js/game.js:1230` ↳ `useHint()`
+- `js/game.js:1252` ↳ `lifeCost()`
+- `js/game.js:1256` ↳ `buyLife()`
+- `js/game.js:1264` ↳ `buyTime()`
+- `js/game.js:1276` ↳ `pickTask()`
+- `js/game.js:1294` ↳ `getPatientEcgClass()`
+- `js/game.js:1317` ↳ `renderCase()`
+- `js/game.js:1456` ↳ `toggleSign()`
+- `js/game.js:1473` ↳ `beginTask()`
+- `js/game.js:1495` ↳ `prepareTimer()`
+- `js/game.js:1505` ↳ `startTimer()`
+- `js/game.js:1564` ↳ `resolveTimeout()`
+- `js/game.js:1600` ↳ `hasMoreTasks()`
+- `js/game.js:1606` ↳ `recordMistake()`
+- `js/game.js:1616` ↳ `nextCase()`
+- `js/game.js:1687` ↳ `advanceNext()`
+- `js/game.js:1713` ↳ `showRoundReview()`
+- `js/game.js:1794` ↳ `bindContinue()`
+- `js/game.js:1807` ↳ `shuffled()`
+- `js/game.js:1818` ↳ `pickFlashItems()`
+- `js/game.js:1834` ↳ `startLightning()`
+- `js/game.js:1913` ↳ `bindFeedbackControls()`
+- `js/game.js:1964` ↳ `feedbackFace()`
+- `js/game.js:1971` ↳ `renderExpandedFeedback()`
+- `js/game.js:1989` ↳ `showSmartFeedback()`
+- `js/game.js:2072` ↳ `consequenceHtml()`
+- `js/game.js:2084` ↳ `nextLabel()`
+- `js/game.js:2091` ↳ `showTimeoutFeedback()`
+- `js/game.js:2128` ↳ `handleDeath()`
+- `js/game.js:2135` ↳ `checkAnswer()`
+- `js/game.js:2258` ↳ `onVisibilityChange()`
+- `js/game.js:2267` ↳ `init()`
+- `js/game.js:2315` ↳ `playSequence()`
+- `js/game.js:2321` ↳ `ensureAudio()`
+- `js/game.js:2335` ↳ `playTone()`
 
 </details>
 

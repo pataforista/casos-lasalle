@@ -15,7 +15,7 @@ vez para saber cuándo esa lectura caducó.
 | Parte manual de `docs/MAPA_APP.md` (arquitectura, flujos, reglas) | A mano, cuando cambie la arquitectura | Nada falla: por eso existe la huella de abajo |
 | Esta guía (checklist, trampas, deuda, registro) | A mano, al cerrar cada revisión | `npm run map` avisa ⚠️ cuando la huella del runtime ya no coincide con la anotada aquí |
 
-**Huella revisada:** `08cba812cdd8`
+**Huella revisada:** `1be7c3f11153`
 
 > La huella es un hash de los archivos del runtime (`index.html`, `sw.js`,
 > `manifest.webmanifest`, `assets/styles.css`, `js/*.js`). Sale en la cabecera
@@ -89,8 +89,7 @@ vez para saber cuándo esa lectura caducó.
 
 | # | Qué | Por qué importa | Esfuerzo |
 |---|---|---|---|
-| 3 | Preguntas de teoría cuya respuesta está casi literal en el apunte (13) | Miden lectura, no razonamiento | Editorial, medio |
-| 4 | Economía: pocas salidas para las monedas; el rango sube sólo con XP acumulado | Las monedas pierden valor tras unas guardias | Diseño, medio |
+| 4 | Las monedas sólo compran ayudas (pista, vida, tiempo). Una tienda quedó fuera por ahora | Con el precio creciente de las vidas ya hay tensión; falta ver si sobran tras varias guardias | Diseño, medio |
 | 5 | `js/game.js` supera las 2 000 líneas | Revisar y probar cuesta cada vez más; candidatos a módulo: repaso espaciado, feedback, HUD | Medio |
 | 7 | `assets/sprites/*_out.png` (entrada de `normalize_sprites.py`) se publican sin que el runtime los use | Peso de despliegue, no de carga (no están en la caché) | Bajo |
 | 8 | `case_type: "documento_educativo"` soportado pero sin contenido | Código sin uso real | Decidir |
@@ -111,3 +110,4 @@ vez para saber cuándo esa lectura caducó.
 | 2026-12-25 | `5cf718814654` | Menús y modales sin arte nuevo | Solis celebra el récord; Aguilar presenta los errores y cierra el repaso; foco contenido en el modal y salida con Esc |
 | 2026-12-25 | `c4fe07161503` | Títulos de casos | 36 títulos de temario pasan a nombrar al paciente. Se conservan 5 de teoría y EDU_06. El título sólo se ve en el resumen final, junto a la respuesta |
 | 2026-12-25 | `08cba812cdd8` | Explicaciones de la segunda pregunta | Las 17 ya tienen `rationale` propio (16 lo tenían; la nota de deuda estaba vencida). 8 abren ahora con el porqué en una frase |
+| 2026-12-25 | `1be7c3f11153` | Preguntas de teoría y economía | Leídas las 70: 18 de definición pasan a miniescenas con el apunte cerrado. Vidas a 100, 200, 400 por guardia; rangos a 500, 2 000, 5 000 y 12 000 sin bajar a nadie (`rankFloor`). La correcta no repite posición más de dos veces seguidas |

@@ -15,8 +15,14 @@ const Economy = (() => {
     fastAnswers: 0,
     signedWins: 0,
     perfectRounds: 0,
-    rescues: 0
+    rescues: 0,
+    // Rango mínimo garantizado: el que ya tenía quien jugó con la escala vieja.
+    rankFloor: 0
   };
+
+  const RANKS = ["R1", "R2", "R3", "JEFE", "LEYENDA"];
+  const OLD_RANK_XP = [100, 400, 1000, 2000];
+  const rankIndex = (xp, thresholds) => thresholds.filter(t => xp > t).length;
 
   let data = load();
 
@@ -36,6 +42,7 @@ const Economy = (() => {
         if (key === 'achievements') return;
         merged[key] = num(parsed[key], defaultData[key]);
       });
+      if (!Number.isFinite(parsed.rankFloor)) merged.rankFloor = rankIndex(merged.xp, OLD_RANK_XP);
       merged.achievements = Array.isArray(parsed.achievements)
         ? parsed.achievements.filter(id => typeof id === 'string')
         : [];
@@ -149,11 +156,8 @@ const Economy = (() => {
     },
 
     getRank: () => {
-      if (data.xp > 2000) return "LEYENDA";
-      if (data.xp > 1000) return "JEFE";
-      if (data.xp > 400) return "R3";
-      if (data.xp > 100) return "R2";
-      return "R1";
+      const thresholds = RANKS.slice(1).map(name => GAME_CONFIG.rankXP[name]);
+      return RANKS[Math.max(data.rankFloor, rankIndex(data.xp, thresholds))] || RANKS[0];
     },
 
     reset: () => {

@@ -166,7 +166,7 @@ const Game = (() => {
   };
 
   function newShift() {
-    return { answered: 0, correct: 0, coins: 0, cases: 0, fast: 0, signed: 0, mistakes: [] };
+    return { answered: 0, correct: 0, coins: 0, cases: 0, fast: 0, signed: 0, livesBought: 0, mistakes: [] };
   }
 
   const $ = (sel) => document.querySelector(sel);
@@ -401,6 +401,8 @@ const Game = (() => {
     const candidates = ROSTER.filter(r => !!r.role === central && r.name !== state.resident?.name);
     return candidates[Math.floor(Math.random() * candidates.length)] || ROSTER[0];
   }
+
+  let lastOkSpots = []; // posición de la correcta en las dos últimas preguntas
 
   const ROLE_LABELS = { urgencias: "Urgencias", interconsulta: "Interconsulta" };
   const fullName = (r) => `${r.title} ${r.name}`;
@@ -1111,8 +1113,8 @@ const Game = (() => {
       ...(state.studyMode ? [] : [
         // La vida sólo aparece cuando hay una que recuperar.
         ...(state.lives >= GAME_CONFIG.maxLives ? [] : [{
-          id: "btnBuyLife", icon: "❤️", label: "Vida", cost: costs.life,
-          desc: "Recupera una vida perdida",
+          id: "btnBuyLife", icon: "❤️", label: "Vida", cost: lifeCost(),
+          desc: "Recupera una vida perdida. La siguiente costará más",
           blocked: "",
           blockedShort: ""
         }]),
@@ -1245,8 +1247,15 @@ const Game = (() => {
     renderHUD(); // Update buttons and coins
   }
 
+  // Cada vida de la misma guardia cuesta más que la anterior: comprarla vuelve
+  // a ser una decisión y no un trámite.
+  function lifeCost() {
+    return Math.round(GAME_CONFIG.costs.life * GAME_CONFIG.lifeCostGrowth ** state.shift.livesBought);
+  }
+
   function buyLife() {
-    if (state.studyMode || state.lives >= GAME_CONFIG.maxLives || !Economy.spend(GAME_CONFIG.costs.life)) return;
+    if (state.studyMode || state.lives >= GAME_CONFIG.maxLives || !Economy.spend(lifeCost())) return;
+    state.shift.livesBought++;
     state.lives++;
     playTone(880, 0.1);
     renderHUD();
@@ -1329,10 +1338,17 @@ const Game = (() => {
       ...(Array.isArray(task.distractors) ? task.distractors : []).map(d => ({ t: d, ok: false }))
     ];
     // Fisher–Yates: barajado uniforme (sort(random-0.5) sesga la posición de la correcta)
-    for (let i = options.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [options[i], options[j]] = [options[j], options[i]];
-    }
+    // El azar puro puede dejar la correcta en el mismo sitio muchas veces
+    // seguidas y parece un patrón: a la tercera se vuelve a barajar.
+    let okAt;
+    do {
+      for (let i = options.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [options[i], options[j]] = [options[j], options[i]];
+      }
+      okAt = options.findIndex(o => o.ok);
+    } while (options.length > 1 && lastOkSpots.length === 2 && lastOkSpots.every(p => p === okAt));
+    lastOkSpots = [...lastOkSpots, okAt].slice(-2);
 
     // Badge: número de paciente y, si el caso tiene varias, de pregunta.
     const tasksCount = c.tasks ? c.tasks.length : 1;

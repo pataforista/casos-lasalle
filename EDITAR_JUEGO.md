@@ -57,8 +57,16 @@ Este documento **es** la configuración del juego. Cambia un número o una frase
 - **Precio de la pista:** 50
   - Descarta una opción incorrecta.
 - **Precio de una vida:** 100
+  - La primera de cada guardia.
+- **Cuánto se encarece cada vida en la misma guardia:** 2
+  - 2 = cada vida cuesta el doble que la anterior (100, 200, 400). 1 = siempre igual. En la guardia siguiente vuelve al precio inicial.
 - **Precio del tiempo extra:** 30
 - **Segundos que compra el tiempo extra:** 30
+- **Experiencia para ser R2:** 500
+  - Nadie pierde un rango que ya tenía.
+- **Experiencia para ser R3:** 2000
+- **Experiencia para ser JEFE:** 5000
+- **Experiencia para ser LEYENDA:** 12000
 
 <!-- sección: briefing -->
 ## 2. Briefing del menú (lo que dice el Dr. Celada)
@@ -285,7 +293,7 @@ Una frase por línea: `- situación | por qué`. La situación se lee en 6 segun
 - Inició haloperidol; está rígido, confuso y con 40 °C | Síndrome neuroléptico maligno
 - Toma litio; temblor grueso y marcha inestable | Toxicidad por litio
 - Piensa matarse hoy y tiene un arma en casa | Riesgo suicida inminente
-- Anciana que amaneció confundida y somnolienta | Delirium: busca la causa médica
+- Adulta mayor que amaneció confundida y somnolienta | Delirium: busca la causa médica
 - Lleva 3 días inmóvil, en silencio, sin comer ni beber | Catatonia con riesgo vital
 - Anorexia y 38 latidos por minuto | Bradicardia grave: requiere ingreso
 - Pupilas puntiformes y 6 respiraciones por minuto | Sobredosis de opioides
@@ -342,58 +350,58 @@ El título ya **no se ve mientras se decide**: el juego muestra sólo quién es 
 
 Dificultades posibles: fácil, media, difícil.
 
-**Resumen:** 103 casos · 10 con posible spoiler · 27 fácil · 61 media · 15 difícil
+**Resumen:** 103 casos · 6 con posible spoiler · 27 fácil · 61 media · 15 difícil
 
 ### REAL_GEN_SCH_001_A
 - **Título:** Psicosis y Criterios Clínicos: Fenomenología y Criterios
 - **Dificultad:** fácil
-  - Respuesta 1: Delirios, alucinaciones y/o habla desorganizada
+  - Respuesta 1: Ya nada lo motiva
 
 ### REAL_GEN_SCH_002_A
 - **Título:** Psicosis y Criterios Clínicos: Heterogeneidad Clínica
 - **Dificultad:** media
-  - Respuesta 1: Contenido delirante
+  - Respuesta 1: El deterioro cognitivo
 
-### ⚠️ REAL_GEN_SUI_001_A
+### REAL_GEN_SUI_001_A
 - **Título:** Suicidio: Fenomenología y Definiciones
 - **Dificultad:** media
-  - Respuesta 1: Ideación suicida
-  - ⚠️ El título comparte con la respuesta: suicidio
+  - Respuesta 1: Ideación con plan y preparativos
 
 ### REAL_GEN_SUI_002_A
 - **Título:** Suicidio: Factores de Riesgo
 - **Dificultad:** media
-  - Respuesta 1: Desesperanza persistente
+  - Respuesta 1: El arma en casa
 
-### REAL_GEN_DEP_001_A
+### ⚠️ REAL_GEN_DEP_001_A
 - **Título:** Adulto con dos semanas de tristeza: ¿qué criterio pesa más?
 - **Dificultad:** fácil
-  - Respuesta 1: Estado de ánimo deprimido o anhedonia
+  - Respuesta 1: Si está triste o perdió el interés
+  - ⚠️ El título comparte con la respuesta: tristeza
 
 ### REAL_GEN_ADHD_001_A
 - **Título:** Trastorno del Neurodesarrollo: Fenotipo y Evolución
 - **Dificultad:** fácil
-  - Respuesta 1: Dificultad para sostener la atención en tareas o actividades
+  - Respuesta 1: TDAH con predominio de inatención
 
 ### REAL_GEN_ADHD_002_A
 - **Título:** Trastorno del Neurodesarrollo: Diagnóstico y Circuitos
 - **Dificultad:** media
-  - Respuesta 1: Déficits en funciones ejecutivas y autorregulación
+  - Respuesta 1: Se diagnostica con la historia y lo que pasa en casa y en la escuela
 
 ### REAL_GEN_DELIR_001_A
 - **Título:** Delirium: Fenomenología Aguda
 - **Dificultad:** media
-  - Respuesta 1: Inicio agudo y fluctuación del nivel de conciencia
+  - Respuesta 1: El que ayer estaba bien y hoy se duerme a ratos
 
 ### REAL_GEN_DELIR_002_A
 - **Título:** Delirium: Fisiopatología y Manejo
 - **Dificultad:** media
-  - Respuesta 1: Identificar y tratar la causa médica subyacente
+  - Respuesta 1: Suspenderla y buscar otras causas
 
 ### REAL_GEN_BIP_001_A
 - **Título:** Trastorno del Afecto: Definiciones
 - **Dificultad:** media
-  - Respuesta 1: Ánimo elevado o irritable con aumento de energía
+  - Respuesta 1: Diez días eufórico, durmiendo 2 horas, y perdió el empleo por eso
 
 ### REAL_GEN_BIP_002_A
 - **Título:** Trastorno del Afecto: Neurobiología y Manejo
@@ -403,34 +411,32 @@ Dificultades posibles: fácil, media, difícil.
 ### REAL_GEN_ASD_001_A
 - **Título:** Autismo: Dominios Nucleares
 - **Dificultad:** fácil
-  - Respuesta 1: Dificultades persistentes en la reciprocidad socioemocional
+  - Respuesta 1: Apenas usa la mirada o gestos
 
 ### REAL_GEN_ASD_002_A
 - **Título:** Autismo: Neurobiología y Clínica
 - **Dificultad:** media
-  - Respuesta 1: Hiper o hiporreactividad a estímulos sensoriales
+  - Respuesta 1: Hipersensibilidad al sonido
 
 ### REAL_GEN_PTSD_001_A
 - **Título:** TEPT: Clusters Sintomáticos
 - **Dificultad:** media
-  - Respuesta 1: Recuerdos intrusivos, pesadillas o flashbacks
+  - Respuesta 1: Vuelve a verlo como si ocurriera
 
-### ⚠️ REAL_GEN_PTSD_002_A
+### REAL_GEN_PTSD_002_A
 - **Título:** TEPT: Neurobiología y Emoción
 - **Dificultad:** media
-  - Respuesta 1: Disregulación emocional
-  - ⚠️ El título comparte con la respuesta: emocion
+  - Respuesta 1: La alarma se dispara y el freno prefrontal no alcanza
 
 ### REAL_GEN_SLEEP_001_A
 - **Título:** Parasomnias: Fenomenología
 - **Dificultad:** media
-  - Respuesta 1: Conductas automáticas o complejas durante el sueño
+  - Respuesta 1: Trastorno de conducta del sueño REM
 
-### ⚠️ REAL_GEN_SEX_001_A
+### REAL_GEN_SEX_001_A
 - **Título:** Disfunciones Sexuales: Definición
 - **Dificultad:** media
-  - Respuesta 1: Dificultades en la respuesta sexual o el placer
-  - ⚠️ El título comparte con la respuesta: sexuales
+  - Respuesta 1: No necesariamente: falta el malestar
 
 ### REAL_GEN_HIST_001_A
 - **Título:** Historia de la Psiquiatría: Evolución Conceptual
@@ -499,7 +505,7 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 2: Espectro de la esquizofrenia y otros trastornos psicóticos
 
 ### EDU_12_ORG
-- **Título:** Anciano con agitación súbita y fiebre
+- **Título:** Adulto mayor con agitación súbita y fiebre
 - **Dificultad:** media
   - Respuesta 1: Buscar y tratar foco infeccioso (prob. urinario)
   - Respuesta 2: Inicio agudo (horas) y fluctuación de la atención
@@ -712,11 +718,10 @@ Dificultades posibles: fácil, media, difícil.
 - **Dificultad:** fácil
   - Respuesta 1: Biperideno o Difenhidramina IM
 
-### ⚠️ HOSP_015_DELIRIUM_TREMENS_CLINICA
+### HOSP_015_DELIRIUM_TREMENS_CLINICA
 - **Título:** Delirium Tremens: Características
 - **Dificultad:** media
-  - Respuesta 1: Desorientación y alteración de la conciencia (delirium)
-  - ⚠️ El título comparte con la respuesta: delirium
+  - Respuesta 1: El que no sabe dónde está
 
 ### HOSP_016_SINDROME_SEROTONINERGICO_GRAVE
 - **Título:** Toxicidad por Psicofármacos Severo
@@ -743,11 +748,10 @@ Dificultades posibles: fácil, media, difícil.
 - **Dificultad:** fácil
   - Respuesta 1: Trastorno psicótico breve con estresor notable
 
-### ⚠️ REAL_GEN_GAD_001_A
+### REAL_GEN_GAD_001_A
 - **Título:** Preocupación crónica y difusa por todo
 - **Dificultad:** fácil
-  - Respuesta 1: Preocupación excesiva y difícil de controlar sobre múltiples eventos
-  - ⚠️ El título comparte con la respuesta: preocupacion
+  - Respuesta 1: Que lleva meses sin poder frenarlo y le afecta la vida
 
 ### REAL_GEN_PANIC_001_A
 - **Título:** Crisis súbitas de miedo con pico en minutos

@@ -31,7 +31,14 @@ const GAME_CONFIG = {
     "life": 100,
     "time": 30
   },
-  "timeBoostSeconds": 30
+  "lifeCostGrowth": 2,
+  "timeBoostSeconds": 30,
+  "rankXP": {
+    "R2": 500,
+    "R3": 2000,
+    "JEFE": 5000,
+    "LEYENDA": 12000
+  }
 };
 
 const NARRATIVE = {
@@ -285,7 +292,7 @@ const LIGHTNING = {
       "why": "Riesgo suicida inminente"
     },
     {
-      "text": "Anciana que amaneció confundida y somnolienta",
+      "text": "Adulta mayor que amaneció confundida y somnolienta",
       "why": "Delirium: busca la causa médica"
     },
     {

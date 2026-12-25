@@ -62,9 +62,14 @@ const CONFIG_FIELDS = [
   { key: "flashSeconds",     label: "Segundos por frase relámpago",             min: 2,   max: 60,    int: true,  hint: "Fallar no quita vidas ni racha." },
   { key: "flashReward",      label: "Monedas por acierto relámpago",            min: 0,   max: 1000,  int: true,  hint: "" },
   { key: "costs.hint",       label: "Precio de la pista",                       min: 0,   max: 1000,  int: true,  hint: "Descarta una opción incorrecta." },
-  { key: "costs.life",       label: "Precio de una vida",                       min: 0,   max: 5000,  int: true,  hint: "" },
+  { key: "costs.life",       label: "Precio de una vida",                       min: 0,   max: 5000,  int: true,  hint: "La primera de cada guardia." },
+  { key: "lifeCostGrowth",   label: "Cuánto se encarece cada vida en la misma guardia", min: 1, max: 10, int: false, hint: "2 = cada vida cuesta el doble que la anterior (100, 200, 400). 1 = siempre igual. En la guardia siguiente vuelve al precio inicial." },
   { key: "costs.time",       label: "Precio del tiempo extra",                  min: 0,   max: 1000,  int: true,  hint: "" },
-  { key: "timeBoostSeconds", label: "Segundos que compra el tiempo extra",      min: 5,   max: 300,   int: true,  hint: "" }
+  { key: "timeBoostSeconds", label: "Segundos que compra el tiempo extra",      min: 5,   max: 300,   int: true,  hint: "" },
+  { key: "rankXP.R2",        label: "Experiencia para ser R2",                  min: 1,   max: 1000000, int: true, hint: "Nadie pierde un rango que ya tenía." },
+  { key: "rankXP.R3",        label: "Experiencia para ser R3",                  min: 1,   max: 1000000, int: true, hint: "" },
+  { key: "rankXP.JEFE",      label: "Experiencia para ser JEFE",                min: 1,   max: 1000000, int: true, hint: "" },
+  { key: "rankXP.LEYENDA",   label: "Experiencia para ser LEYENDA",             min: 1,   max: 1000000, int: true, hint: "" }
 ];
 
 const LINE_GROUPS = [
