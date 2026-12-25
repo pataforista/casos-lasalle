@@ -20,19 +20,23 @@ Este documento **es** la configuración del juego. Cambia un número o una frase
 - **Monedas de un jugador nuevo:** 150
   - Sólo afecta a quien juega por primera vez.
 - **Segundos por pregunta:** 45
-  - Reloj completo, sin racha.
+  - Reloj completo, sin racha. Los casos largos suman tiempo de lectura (hasta 30 s).
 - **Segundos mínimos con racha larga:** 15
   - La racha nunca baja el reloj de aquí.
 - **Cuánto aprieta la racha al reloj:** 4,5
   - 0 = la racha no acorta el reloj. 4,5 = actual.
 - **Milisegundos antes del avance automático:** 3500
-  - 3500 = 3,5 segundos para leer la retroalimentación.
+  - Mínimo tras un acierto; los textos largos esperan más. Tras un error el juego nunca avanza solo.
 - **Pausa antes de mostrar la retroalimentación (ms):** 450
   - Deja ver qué opción era la correcta.
 - **Monedas por acierto:** 25
   - Antes de bonos.
 - **Experiencia por acierto:** 50
   - La experiencia sube el rango (R1 → LEYENDA).
+- **Monedas por acierto en pregunta difícil:** 50
+  - Sustituye a las monedas por acierto en los casos marcados «difícil» (los más específicos).
+- **Experiencia por acierto en pregunta difícil:** 100
+  - Sustituye a la experiencia por acierto en los casos «difícil».
 - **Bono máximo por rapidez:** 30
   - Monedas extra si respondes con el reloj intacto.
 - **Reloj restante para contar como reflejo:** 0,6
@@ -45,11 +49,24 @@ Este documento **es** la configuración del juego. Cambia un número o una frase
   - Firmar dobla lo ganado si aciertas.
 - **Pacientes por pase de visita:** 5
   - Cada cuántos pacientes evalúa el Dr. Celada.
+- **Frases por ronda relámpago:** 5
+  - Van después de cada pase de visita. 0 = sin ronda relámpago.
+- **Segundos por frase relámpago:** 6
+  - Fallar no quita vidas ni racha.
+- **Monedas por acierto relámpago:** 10
 - **Precio de la pista:** 50
   - Descarta una opción incorrecta.
 - **Precio de una vida:** 100
+  - La primera de cada guardia.
+- **Cuánto se encarece cada vida en la misma guardia:** 2
+  - 2 = cada vida cuesta el doble que la anterior (100, 200, 400). 1 = siempre igual. En la guardia siguiente vuelve al precio inicial.
 - **Precio del tiempo extra:** 30
 - **Segundos que compra el tiempo extra:** 30
+- **Experiencia para ser R2:** 500
+  - Nadie pierde un rango que ya tenía.
+- **Experiencia para ser R3:** 2000
+- **Experiencia para ser JEFE:** 5000
+- **Experiencia para ser LEYENDA:** 12000
 
 <!-- sección: briefing -->
 ## 2. Briefing del menú (lo que dice el Dr. Celada)
@@ -58,7 +75,7 @@ Este documento **es** la configuración del juego. Cambia un número o una frase
 - **Regla:** Decide con la información disponible: no siempre tendrás el panorama completo.
 - **Regla:** Responde rápido: el reloj que te sobra se paga en monedas, y cada racha lo acorta.
 - **Regla:** Firma la nota si estás seguro: cobras el doble, o pagas la multa.
-- **Regla:** Cada {pase} pacientes el Dr. Celada pasa lista y reparte bono.
+- **Regla:** Cada {pase} pacientes el Dr. Celada pasa lista y te lanza una ronda relámpago.
 - **Cierre:** El error honesto pesa menos que una decisión mal razonada.
   - `{pase}` se sustituye por el número de «Pacientes por pase de visita».
 
@@ -67,13 +84,20 @@ Este documento **es** la configuración del juego. Cambia un número o una frase
 
 Cada bloque es un residente. Para añadir uno, copia un bloque entero: el sprite debe existir en `assets/sprites/`.
 
+Dos residentes llevan **Papel** y son las voces centrales de la guardia. Cada papel debe tenerlo exactamente una persona:
+
+  - urgencias: presenta a los pacientes agitados y dirige la ronda relámpago.
+  - interconsulta: presenta los casos difíciles, da las pistas y entra al rescate cuando el paciente se descompensa.
+
 ### Dra. Aguilar
 - **Frase propia:** Ya lo interrogué; te resumo lo importante.
 - **Sprite:** aguilar_atlas.png
+- **Papel:** interconsulta
 
-### Dr. Solis
+### Dra. Solis
 - **Frase propia:** Yo ya le hubiera dado algo, pero mejor dime tú.
 - **Sprite:** solis_atlas.png
+- **Papel:** urgencias
 
 ### Dra. Ríos
 - **Frase propia:** Con calma: los datos están completos, la decisión es tuya.
@@ -122,6 +146,18 @@ El juego elige una al azar de cada grupo, sin repetir la última.
 - Lleva horas sin moverse ni comer. Esto no me gusta.
 - Hipoactivo, apenas contesta. ¿Por dónde empezamos?
 
+### Interconsulta: presenta un caso difícil <!-- presentHard -->
+- Este me lo quedé yo porque no es fácil. Piénsalo conmigo.
+- Aquí el detalle importa. Léelo dos veces.
+- Me llamaron a interconsulta. Quiero oír tu razonamiento.
+- Si fuera evidente, no estaría yo aquí. ¿Qué ves?
+
+### Interconsulta: da una pista <!-- hint -->
+- Esa opción no se sostiene. Quítala de la lista.
+- Vuelve al dato principal: esa no lo explica.
+- Descarta esa. Con lo que queda, decides tú.
+- Pedir ayuda también es buena medicina. Esa no es.
+
 ### Tras un acierto <!-- ok -->
 - ¡Eso! Ya lo estamos indicando.
 - De acuerdo, tiene sentido. Procedo.
@@ -155,16 +191,48 @@ El juego elige una al azar de cada grupo, sin repetir la última.
 - No decidimos a tiempo; ya intervino el adscrito.
 - La demora también es una decisión, y esta costó.
 
-### Cuando el paciente se descompensa <!-- decompensated -->
+### Interconsulta: el paciente se descompensa <!-- decompensated -->
 - ¡Se nos está yendo! Necesito una maniobra de rescate ya.
 - Reaccionó mal a lo anterior y ahora está inestable. ¿Qué hacemos?
-- Se descompensó. No hay margen para otra equivocación.
+- Ya estoy aquí. Todavía se puede corregir: ¿qué indicamos?
 - Está peor que hace un minuto. Rápido, ¿qué indicamos?
 
-### Cuando el paciente se estabiliza <!-- rescued -->
+### Interconsulta: el paciente se estabiliza <!-- rescued -->
 - Lo estabilizaste. Respiramos otra vez.
 - Ya remonta. Buen rescate.
 - Vuelve a estar estable. Estuvo cerca.
+- Corregiste a tiempo. Eso también cuenta.
+
+### Urgencias: abre la ronda relámpago <!-- flashStart -->
+- ¡Se llenó urgencias! Dime rápido quién pasa primero.
+- Triaje conmigo: tú clasificas, yo muevo camillas.
+- Cinco en la puerta y una cama. ¿Vamos?
+- Sin pensarlo mucho: ¿quién no puede esperar?
+
+### Urgencias: tras una buena ronda <!-- flashGood -->
+- Así sí. Te quiero en mi triaje.
+- La sala respira. Buen ojo.
+- Nadie se quedó esperando de más. ¡Bien!
+
+### Urgencias: tras una ronda floja <!-- flashBad -->
+- Uf. Menos mal que esta fue de práctica.
+- Se nos coló alguno. La próxima ronda los cachamos.
+- Tranquilidad: el triaje se aprende haciéndolo.
+
+### Urgencias: celebra un récord de guardia <!-- record -->
+- ¡Récord! Hoy la sala avanzó contigo.
+- Nunca habías atendido a tantos. Se notó.
+- Mejor guardia hasta ahora. Vete a dormir, te lo ganaste.
+
+### Interconsulta: presenta los errores al cerrar la guardia <!-- reviewMistakes -->
+- Estos se te fueron. Los vemos con calma.
+- Elige uno y piénsalo antes de irte.
+- Equivocarse aquí sale barato. Aprovéchalo.
+
+### Interconsulta: al terminar el repaso <!-- reviewDone -->
+- Volviste por los que fallaste. Eso hace la diferencia.
+- Los mismos pacientes, mejores decisiones.
+- Al día. Los demás volverán cuando les toque.
 
 <!-- sección: pase -->
 ## 5. Pase de visita del Dr. Celada
@@ -214,65 +282,126 @@ Un nivel por bloque, del mejor al peor. **Desde** es el porcentaje mínimo de ac
   - Caras posibles: normal, habla, piensa, aprueba, euforia, preocupado, shock, agotado, sorprendido, enojado.
   - Colores posibles: perfecto, bueno, regular, malo.
 
+<!-- sección: relampago -->
+## 5.1 Ronda relámpago: ¿urgencia o puede esperar?
+
+Una frase por línea: `- situación | por qué`. La situación se lee en 6 segundos, así que corta. El porqué sólo se ve al fallar.
+
+### Es urgencia <!-- urgent -->
+- Toma clozapina y tiene fiebre de 38.7 °C | Hay que descartar agranulocitosis
+- Dejó el alcohol hace 2 días; ve insectos y no sabe dónde está | Delirium tremens
+- Inició haloperidol; está rígido, confuso y con 40 °C | Síndrome neuroléptico maligno
+- Toma litio; temblor grueso y marcha inestable | Toxicidad por litio
+- Piensa matarse hoy y tiene un arma en casa | Riesgo suicida inminente
+- Adulta mayor que amaneció confundida y somnolienta | Delirium: busca la causa médica
+- Lleva 3 días inmóvil, en silencio, sin comer ni beber | Catatonia con riesgo vital
+- Anorexia y 38 latidos por minuto | Bradicardia grave: requiere ingreso
+- Pupilas puntiformes y 6 respiraciones por minuto | Sobredosis de opioides
+- Hace 2 semanas dio a luz; una voz le ordena dañar al bebé | Psicosis posparto
+- Tomó paracetamol de más hace una hora y «se siente bien» | El daño hepático tarda en dar síntomas
+- Fluoxetina con tramadol: clonus, sudor y fiebre | Síndrome serotoninérgico
+- Dependencia al alcohol; camina mal y mueve mal los ojos | Wernicke: tiamina ya
+- Consumió cocaína y le duele el pecho | Posible isquemia cardiaca
+- Primera dosis de haloperidol; cuello torcido y ojos hacia arriba | Distonía aguda: se trata en el momento
+- Suspendió de golpe el alprazolam y convulsionó | Abstinencia de benzodiacepinas
+- Parece pánico, pero tiene bocio, fiebre y 140 latidos por minuto | Posible tormenta tiroidea
+- Adolescente que envió mensajes de despedida esta noche | Riesgo suicida: se evalúa hoy
+- Inició lamotrigina; tiene ampollas y úlceras en la boca | Posible síndrome de Stevens-Johnson
+- Tomó amitriptilina de más y el QRS está ancho | Cardiotoxicidad: bicarbonato
+
+### Puede esperar <!-- wait -->
+- Náusea leve en el tercer día de sertralina | Suele ceder en 1 o 2 semanas
+- Boca seca con su tricíclico de siempre, sin más molestias | Efecto anticolinérgico leve
+- Le aterra exponer en clase desde la secundaria | Ansiedad social: consulta programada
+- Insomnio de 4 meses, sin otros síntomas | Terapia para insomnio en consulta
+- Olvida dónde deja las llaves; trabaja sin problemas | Sin deterioro: valoración programada
+- Niño inquieto en casa; en la escuela va muy bien | Se estudia con calma
+- Un mes de duelo; llora, pero come, duerme y ve a sus amigos | Duelo esperable: acompañar
+- Algo de sueño por las noches al iniciar quetiapina | Efecto esperable; se vigila
+- Subió 4 kg en 3 meses con olanzapina | Importa, pero se ajusta en consulta
+- Niño con parpadeos y muecas leves desde hace 2 años | Tics: consulta programada
+- Miedo intenso a las arañas | Fobia específica: exposición gradual
+- Revisa la puerta 3 veces antes de dormir; le toma 2 minutos | Sin deterioro: se conversa en consulta
+- Litio en 0.7 mEq/L y sin molestias | Está en rango de mantenimiento
+- Menos deseo sexual con paroxetina; su ánimo está bien | Se ajusta en consulta
+- Un año preocupado por todo; duerme mal y sigue trabajando | Ansiedad generalizada: consulta pronta
+- Nervios la noche antes de un examen | Ansiedad normal
+- Adulto que quiere saber si tiene TDAH | Evaluación programada
+- Niño sano que camina dormido de vez en cuando | Sonambulismo: medidas de seguridad en casa
+- Irritable antes de cada menstruación; mantiene su rutina | Registro de síntomas y consulta
+- Lleva un año bien y quiere dejar su antidepresivo | Se planea una retirada gradual
+
+<!-- sección: reflexion -->
+## 5.2 Pregunta final del Dr. Celada
+
+Sale una al azar al cerrar la guardia, sin puntos ni respuesta correcta. `{caso}` se sustituye por el título del último caso fallado.
+
+- En «{caso}», ¿qué dato te hizo decidir? ¿Y cuál dejaste pasar?
+- Si el paciente de «{caso}» volviera mañana, ¿qué le preguntarías primero?
+- ¿Qué te faltó en «{caso}»: conocimiento, tiempo o detenerte a escuchar?
+- ¿A quién le habrías pedido ayuda en «{caso}»?
+- ¿En qué paciente de hoy acertaste sin estar seguro?
+- ¿Qué le dirías a la familia del último paciente que viste?
+
 <!-- sección: casos -->
 ## 6. Casos: título y dificultad
 
-El título es lo primero que ve el jugador. **No debe nombrar el diagnóstico si el diagnóstico es la respuesta.** Los casos con ⚠️ tienen palabras del título que también aparecen en la respuesta esperada: revísalos primero.
+El título ya **no se ve mientras se decide**: el juego muestra sólo quién es el paciente, y el título aparece al final, en la lista «Para repasar». Puede nombrar el diagnóstico sin regalar nada. El ⚠️ sólo recuerda que comparte palabras con la respuesta.
 
 Dificultades posibles: fácil, media, difícil.
 
-**Resumen:** 95 casos · 27 con posible spoiler · 28 fácil · 65 media · 2 difícil
+**Resumen:** 103 casos · 6 con posible spoiler · 27 fácil · 61 media · 15 difícil
 
 ### REAL_GEN_SCH_001_A
 - **Título:** Psicosis y Criterios Clínicos: Fenomenología y Criterios
 - **Dificultad:** fácil
-  - Respuesta 1: Delirios, alucinaciones y/o habla desorganizada
+  - Respuesta 1: Ya nada lo motiva
 
 ### REAL_GEN_SCH_002_A
 - **Título:** Psicosis y Criterios Clínicos: Heterogeneidad Clínica
 - **Dificultad:** media
-  - Respuesta 1: Contenido delirante
+  - Respuesta 1: El deterioro cognitivo
 
-### ⚠️ REAL_GEN_SUI_001_A
+### REAL_GEN_SUI_001_A
 - **Título:** Suicidio: Fenomenología y Definiciones
 - **Dificultad:** media
-  - Respuesta 1: Ideación suicida
-  - ⚠️ El título comparte con la respuesta: suicidio
+  - Respuesta 1: Ideación con plan y preparativos
 
 ### REAL_GEN_SUI_002_A
 - **Título:** Suicidio: Factores de Riesgo
 - **Dificultad:** media
-  - Respuesta 1: Desesperanza persistente
+  - Respuesta 1: El arma en casa
 
-### REAL_GEN_DEP_001_A
+### ⚠️ REAL_GEN_DEP_001_A
 - **Título:** Adulto con dos semanas de tristeza: ¿qué criterio pesa más?
 - **Dificultad:** fácil
-  - Respuesta 1: Estado de ánimo deprimido o anhedonia
+  - Respuesta 1: Si está triste o perdió el interés
+  - ⚠️ El título comparte con la respuesta: tristeza
 
 ### REAL_GEN_ADHD_001_A
 - **Título:** Trastorno del Neurodesarrollo: Fenotipo y Evolución
 - **Dificultad:** fácil
-  - Respuesta 1: Dificultad para sostener la atención en tareas o actividades
+  - Respuesta 1: TDAH con predominio de inatención
 
 ### REAL_GEN_ADHD_002_A
 - **Título:** Trastorno del Neurodesarrollo: Diagnóstico y Circuitos
 - **Dificultad:** media
-  - Respuesta 1: Déficits en funciones ejecutivas y autorregulación
+  - Respuesta 1: Se diagnostica con la historia y lo que pasa en casa y en la escuela
 
 ### REAL_GEN_DELIR_001_A
 - **Título:** Delirium: Fenomenología Aguda
 - **Dificultad:** media
-  - Respuesta 1: Inicio agudo y fluctuación del nivel de conciencia
+  - Respuesta 1: El que ayer estaba bien y hoy se duerme a ratos
 
 ### REAL_GEN_DELIR_002_A
 - **Título:** Delirium: Fisiopatología y Manejo
 - **Dificultad:** media
-  - Respuesta 1: Identificar y tratar la causa médica subyacente
+  - Respuesta 1: Suspenderla y buscar otras causas
 
 ### REAL_GEN_BIP_001_A
 - **Título:** Trastorno del Afecto: Definiciones
 - **Dificultad:** media
-  - Respuesta 1: Ánimo elevado o irritable
+  - Respuesta 1: Diez días eufórico, durmiendo 2 horas, y perdió el empleo por eso
 
 ### REAL_GEN_BIP_002_A
 - **Título:** Trastorno del Afecto: Neurobiología y Manejo
@@ -282,34 +411,32 @@ Dificultades posibles: fácil, media, difícil.
 ### REAL_GEN_ASD_001_A
 - **Título:** Autismo: Dominios Nucleares
 - **Dificultad:** fácil
-  - Respuesta 1: Dificultades persistentes en la reciprocidad socioemocional
+  - Respuesta 1: Apenas usa la mirada o gestos
 
 ### REAL_GEN_ASD_002_A
 - **Título:** Autismo: Neurobiología y Clínica
 - **Dificultad:** media
-  - Respuesta 1: Hiper o hiporreactividad a estímulos sensoriales
+  - Respuesta 1: Hipersensibilidad al sonido
 
 ### REAL_GEN_PTSD_001_A
 - **Título:** TEPT: Clusters Sintomáticos
 - **Dificultad:** media
-  - Respuesta 1: Recuerdos intrusivos, pesadillas o flashbacks
+  - Respuesta 1: Vuelve a verlo como si ocurriera
 
-### ⚠️ REAL_GEN_PTSD_002_A
+### REAL_GEN_PTSD_002_A
 - **Título:** TEPT: Neurobiología y Emoción
 - **Dificultad:** media
-  - Respuesta 1: Disregulación emocional
-  - ⚠️ El título comparte con la respuesta: emocion
+  - Respuesta 1: La alarma se dispara y el freno prefrontal no alcanza
 
 ### REAL_GEN_SLEEP_001_A
 - **Título:** Parasomnias: Fenomenología
 - **Dificultad:** media
-  - Respuesta 1: Conductas automáticas o complejas durante el sueño
+  - Respuesta 1: Trastorno de conducta del sueño REM
 
-### ⚠️ REAL_GEN_SEX_001_A
+### REAL_GEN_SEX_001_A
 - **Título:** Disfunciones Sexuales: Definición
 - **Dificultad:** media
-  - Respuesta 1: Dificultades en la respuesta sexual o el placer
-  - ⚠️ El título comparte con la respuesta: sexuales
+  - Respuesta 1: No necesariamente: falta el malestar
 
 ### REAL_GEN_HIST_001_A
 - **Título:** Historia de la Psiquiatría: Evolución Conceptual
@@ -319,7 +446,7 @@ Dificultades posibles: fácil, media, difícil.
 ### EDU_01_HIST
 - **Título:** Evaluación: Signos de Psicosis Activa
 - **Dificultad:** media
-  - Respuesta 1: Ideas de autorreferencia con suspicacia
+  - Respuesta 1: Creencia firme de ser vigilado, con autorreferencia
   - Respuesta 2: Biometría hemática, TSH/T4 y tamiz toxicológico
 
 ### EDU_03_AFECTO
@@ -330,7 +457,7 @@ Dificultades posibles: fácil, media, difícil.
 
 ### EDU_04_ANSIEDAD
 - **Título:** Ansiedad: Diagnóstico Diferencial Orgánico
-- **Dificultad:** difícil
+- **Dificultad:** media
   - Respuesta 1: Tirotoxicosis / Tormenta Tiroidea
   - Respuesta 2: Perfil tiroideo (TSH, T4 libre)
 
@@ -359,12 +486,11 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Trastorno Explosivo Intermitente
   - Respuesta 2: Plan de seguridad: identificar disparadores y retirar acceso a armas
 
-### ⚠️ EDU_09_TOC
-- **Título:** Ansiedad y Conductas Repetitivas: Función de la Compulsión
+### EDU_09_TOC
+- **Título:** Se lava las manos para calmar la angustia
 - **Dificultad:** media
   - Respuesta 1: Neutralizar la ansiedad provocada por la obsesión (refuerzo negativo)
-  - Respuesta 2: Tiempo invertido (>1 hora/día) y presencia de daño físico
-  - ⚠️ El título comparte con la respuesta: ansiedad
+  - Respuesta 2: Cuatro horas diarias de rituales, lesiones en la piel y deterioro laboral severo
 
 ### EDU_10_SUBST
 - **Título:** Agitación con fiebre a las 48 h de suspender alcohol
@@ -379,7 +505,7 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 2: Espectro de la esquizofrenia y otros trastornos psicóticos
 
 ### EDU_12_ORG
-- **Título:** Anciano con agitación súbita y fiebre
+- **Título:** Adulto mayor con agitación súbita y fiebre
 - **Dificultad:** media
   - Respuesta 1: Buscar y tratar foco infeccioso (prob. urinario)
   - Respuesta 2: Inicio agudo (horas) y fluctuación de la atención
@@ -390,37 +516,36 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Síndrome Serotoninérgico
   - Respuesta 2: Clonus e hiperreflexia
 
-### ⚠️ EDU_17_SEXUAL
-- **Título:** Sexualidad: Efectos Adversos de Antidepresivos
+### EDU_17_SEXUAL
+- **Título:** Mejoró el ánimo, se fue el deseo
 - **Dificultad:** media
   - Respuesta 1: Efecto adverso serotoninérgico
   - Respuesta 2: La ausencia de anhedonia y tristeza (eutimia)
-  - ⚠️ El título comparte con la respuesta: efectos, adversos
 
 ### EDU_18_TCA
-- **Título:** Conducta Alimentaria: Criterios de Ingreso en Trastorno de la Conducta Alimentaria
-- **Dificultad:** media
+- **Título:** TCA: Criterios de Ingreso en Anorexia
+- **Dificultad:** difícil
   - Respuesta 1: Bradicardia severa (<45 lpm) e inestabilidad hemodinámica
   - Respuesta 2: Síndrome de Realimentación (hipofosfatemia, falla cardíaca)
 
 ### EDU_19_PERS
-- **Título:** Personalidad: Rasgos de la Personalidad (Trastorno de la Personalidad)
+- **Título:** Personalidad: Trastorno Límite (TLP)
 - **Dificultad:** media
   - Respuesta 1: Desregulación emocional e impulsividad con relaciones inestables y miedo al abandono
   - Respuesta 2: Evaluar riesgo suicida y crear Plan de Seguridad
 
 ### EDU_20_TALLER
 - **Título:** Alteraciones Psicomotoras: Diagnóstico y Manejo
-- **Dificultad:** media
+- **Dificultad:** difícil
   - Respuesta 1: Prueba de desafío con Lorazepam (Benzodiacepina)
   - Respuesta 2: Precipitación de Síndrome Neuroléptico Maligno
 
 ### ⚠️ EDU_21_ANSIEDAD_GAD
-- **Título:** Ansiedad y Preocupación (Trastorno de Ansiedad): Diferencial
+- **Título:** Ocho meses preocupándose por todo
 - **Dificultad:** media
   - Respuesta 1: Trastorno de Ansiedad Generalizada (TAG)
   - Respuesta 2: Preocupación persistente difícil de controlar
-  - ⚠️ El título comparte con la respuesta: ansiedad, preocupacion
+  - ⚠️ El título comparte con la respuesta: preocupandose
 
 ### CLIN_001_PANICO
 - **Título:** Urgencias de Ansiedad: Crisis vs. Ansiedad y Preocupación
@@ -433,23 +558,22 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Trastorno de ansiedad social (fobia social) de tipo actuación
 
 ### CLIN_003_ANOREXIA
-- **Título:** Trastorno de la Conducta Alimentaria Nerviosa: Criterios Diagnósticos
+- **Título:** Anorexia Nerviosa: Criterios Diagnósticos
 - **Dificultad:** fácil
   - Respuesta 1: Distorsión de la imagen corporal
 
 ### CLIN_004_BULIMIA
-- **Título:** Caso Clínico: Mujer de 22 años
+- **Título:** Bulimia Nerviosa: Ciclo Atracón-Compensación
 - **Dificultad:** fácil
   - Respuesta 1: Peso no significativamente bajo
 
-### ⚠️ CLIN_005_TDM_ESPECIFICADOR
-- **Título:** Trastorno del Estado de Ánimo: Especificador Atípico
+### CLIN_005_TDM_ESPECIFICADOR
+- **Título:** Se anima con sus amigos, pero duerme 12 horas
 - **Dificultad:** media
   - Respuesta 1: Con características atípicas
-  - ⚠️ El título comparte con la respuesta: atipico
 
 ### CLIN_006_TRASTORNO_ADAPTACION
-- **Título:** Caso Clínico: Mujer de 30 años
+- **Título:** Dos meses después del divorcio
 - **Dificultad:** fácil
   - Respuesta 1: Trastorno de adaptación con estado de ánimo depresivo
 
@@ -464,15 +588,14 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Trastorno de ansiedad por enfermedad (hipocondría)
 
 ### CLIN_009_CONVERSION
-- **Título:** Caso Clínico: Mujer de 25 años
-- **Dificultad:** media
+- **Título:** No puede mover la pierna, pero la fuerza sigue ahí
+- **Dificultad:** difícil
   - Respuesta 1: Trastorno de conversión (síntoma neurológico funcional)
 
-### ⚠️ CLIN_010_TRASTORNO_FACTICIO
-- **Título:** Trastorno Facticio (Síndrome de Münchausen)
+### CLIN_010_TRASTORNO_FACTICIO
+- **Título:** Operado en siete hospitales
 - **Dificultad:** media
   - Respuesta 1: Trastorno facticio (Síndrome de Münchausen)
-  - ⚠️ El título comparte con la respuesta: facticio, sindrome, munchausen
 
 ### CLIN_011_ABSTINENCIA_ALCOHOL
 - **Título:** Síndrome de Abstinencia Alcohólica
@@ -481,17 +604,16 @@ Dificultades posibles: fácil, media, difícil.
 
 ### CLIN_012_DUELO_COMPLICADO
 - **Título:** Reacción ante Pérdidas Afectivas vs. Trastorno del Estado de Ánimo
-- **Dificultad:** media
+- **Dificultad:** difícil
   - Respuesta 1: Trastorno depresivo mayor
 
-### ⚠️ CLIN_013_INSOMNIO
-- **Título:** Trastorno de Alteraciones del Ciclo Vigilia-Sueño: Criterios
+### CLIN_013_INSOMNIO
+- **Título:** Dando vueltas en la cama hasta las 2
 - **Dificultad:** fácil
   - Respuesta 1: Trastorno de insomnio (dificultad para iniciar el sueño)
-  - ⚠️ El título comparte con la respuesta: sueno
 
 ### CLIN_014_NARCOLEPSIA
-- **Título:** Caso Clínico: Joven de 20 años
+- **Título:** Se le doblan las rodillas al reír
 - **Dificultad:** media
   - Respuesta 1: Narcolepsia tipo 1 (con cataplejía)
 
@@ -501,26 +623,25 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Al menos 4: inestabilidad afectiva, vacío, autolesiones, miedo al abandono
 
 ### CLIN_016_TRASTORNO_PERSONALIDAD_ANTISOCIAL
-- **Título:** Caso Clínico: Hombre de 28 años
+- **Título:** “La gente se merece lo que le pasa”
 - **Dificultad:** media
   - Respuesta 1: Trastorno antisocial de la personalidad
 
-### ⚠️ CLIN_017_EFECTOS_ADVERSOS_ISRS
-- **Título:** Efectos Adversos de ISRS: Náuseas, Cefalea y Disfunción Sexual
+### CLIN_017_EFECTOS_ADVERSOS_ISRS
+- **Título:** Náuseas al tercer día de sertralina
 - **Dificultad:** fácil
-  - Respuesta 1: Náuseas/cefalea transitorias; disfunción sexual puede persistir
-  - ⚠️ El título comparte con la respuesta: nauseas, cefalea, disfuncion, sexual
+  - Respuesta 1: Mantener la dosis, explicar que las molestias suelen ceder y vigilar la función sexual
 
 ### CLIN_018_ANTIPSICOTICOS_METABOLICOS
 - **Título:** Antipsicóticos Atípicos: Síndrome Metabólico
 - **Dificultad:** media
-  - Respuesta 1: Peso, glucemia en ayunas, perfil lipídico y presión arterial
+  - Respuesta 1: Peso, perímetro abdominal, glucemia en ayunas, lípidos y presión arterial
 
 ### ⚠️ CLIN_019_LITIO_MONITOREO
-- **Título:** Litio: Niveles Terapéuticos y Tóxicos
+- **Título:** Tomaba litio y le dieron ibuprofeno
 - **Dificultad:** media
   - Respuesta 1: Aumento del nivel de litio por interacción con AINE (ibuprofeno)
-  - ⚠️ El título comparte con la respuesta: litio
+  - ⚠️ El título comparte con la respuesta: litio, ibuprofeno
 
 ### CLIN_020_BENZODIACEPINAS_DEPENDENCIA
 - **Título:** Benzodiacepinas: Tolerancia y Dependencia
@@ -532,19 +653,18 @@ Dificultades posibles: fácil, media, difícil.
 - **Dificultad:** media
   - Respuesta 1: Identificar y tratar la causa subyacente (ej. infección, hipoxia, fármacos)
 
-### ⚠️ HOSP_002_DEMENCIA_VASCULAR
-- **Título:** Trastorno Deterioro Cognitivo Vascular: Inicio Escalonado
+### HOSP_002_DEMENCIA_VASCULAR
+- **Título:** Empeoró de golpe, con la mano débil
 - **Dificultad:** media
   - Respuesta 1: Demencia vascular
-  - ⚠️ El título comparte con la respuesta: vascular
 
 ### HOSP_003_DEPRESION_POSTPARTO
-- **Título:** Trastorno del Estado de Ánimo Postparto: 'Maternity Blues' vs. Trastorno del Estado de Ánimo
+- **Título:** Un mes de llanto con un bebé de 5 semanas
 - **Dificultad:** fácil
-  - Respuesta 1: Depresión posparto mayor
+  - Respuesta 1: Trastorno depresivo mayor con inicio en el periparto
 
 ### HOSP_004_MANIA_CRITERIOS
-- **Título:** Caso Clínico: Hombre de 30 años
+- **Título:** Cinco días sin dormir y tres autos nuevos
 - **Dificultad:** media
   - Respuesta 1: Episodio maníaco (bipolar I)
 
@@ -574,9 +694,9 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Administrar Tiamina IM o IV
 
 ### HOSP_010_INTOXICACION_LITIO
-- **Título:** Urgencias por Consumo de Sustancias o Fármacos Aguda por Litio: Manejo
-- **Dificultad:** media
-  - Respuesta 1: Hemodiálisis urgente por nivel tóxico
+- **Título:** Intoxicación Aguda por Litio: Manejo
+- **Dificultad:** difícil
+  - Respuesta 1: Hemodiálisis urgente por toxicidad neurológica
 
 ### HOSP_011_PARADIGMA_REDUCCION_DAÑOS
 - **Título:** Reducción de Daños en Consumo de Sustancias
@@ -588,22 +708,20 @@ Dificultades posibles: fácil, media, difícil.
 - **Dificultad:** media
   - Respuesta 1: Haloperidol 5 mg + Midazolam 5 mg IM
 
-### ⚠️ HOSP_013_TCA_BULIMIA_SIGNOS
-- **Título:** Signos Físicos en Trastorno de la Conducta Alimentaria Nerviosa
+### HOSP_013_TCA_BULIMIA_SIGNOS
+- **Título:** Mejillas hinchadas y nudillos con cicatrices
 - **Dificultad:** fácil
   - Respuesta 1: Bulimia nerviosa con conductas purgativas (vómito)
-  - ⚠️ El título comparte con la respuesta: conducta, nerviosa
 
 ### HOSP_014_COMPLICACION_ANTIPSICOTICOS
 - **Título:** Antipsicóticos: Distonía Aguda
 - **Dificultad:** fácil
   - Respuesta 1: Biperideno o Difenhidramina IM
 
-### ⚠️ HOSP_015_DELIRIUM_TREMENS_CLINICA
+### HOSP_015_DELIRIUM_TREMENS_CLINICA
 - **Título:** Delirium Tremens: Características
 - **Dificultad:** media
-  - Respuesta 1: Desorientación y alteración de la conciencia (delirium)
-  - ⚠️ El título comparte con la respuesta: delirium
+  - Respuesta 1: El que no sabe dónde está
 
 ### HOSP_016_SINDROME_SEROTONINERGICO_GRAVE
 - **Título:** Toxicidad por Psicofármacos Severo
@@ -611,74 +729,67 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Síndrome Serotoninérgico
 
 ### HOSP_017_REACCION_COCAINA
-- **Título:** Urgencias por Consumo de Sustancias o Fármacos por Cocaína: Manejo Inicial
-- **Dificultad:** media
+- **Título:** Intoxicación por Cocaína: Manejo Inicial
+- **Dificultad:** difícil
   - Respuesta 1: Propranolol (Beta-bloqueador)
 
 ### HOSP_018_DEMENCIA_FRONTOTEMPORAL
-- **Título:** Caso Clínico: Hombre de 55 años
+- **Título:** El hombre educado que perdió los modales
 - **Dificultad:** media
   - Respuesta 1: Demencia frontotemporal
 
 ### HOSP_019_TDAH_NIÑOS_CRITERIOS
-- **Título:** Caso Clínico: Niño de 8 años
+- **Título:** TDAH: Criterios de Escolaridad
 - **Dificultad:** fácil
   - Respuesta 1: No, porque los síntomas no se presentan en dos o más ambientes
 
-### ⚠️ HOSP_020_PSICOSIS_BREVE
-- **Título:** Trastorno Psicótico Breve post-estrés
+### HOSP_020_PSICOSIS_BREVE
+- **Título:** Voces de ángeles después del terremoto
 - **Dificultad:** fácil
   - Respuesta 1: Trastorno psicótico breve con estresor notable
-  - ⚠️ El título comparte con la respuesta: psicotico, breve, estres
 
-### ⚠️ REAL_GEN_GAD_001_A
+### REAL_GEN_GAD_001_A
 - **Título:** Preocupación crónica y difusa por todo
 - **Dificultad:** fácil
-  - Respuesta 1: Preocupación excesiva y difícil de controlar sobre múltiples eventos
-  - ⚠️ El título comparte con la respuesta: preocupacion
+  - Respuesta 1: Que lleva meses sin poder frenarlo y le afecta la vida
 
 ### REAL_GEN_PANIC_001_A
 - **Título:** Crisis súbitas de miedo con pico en minutos
 - **Dificultad:** fácil
   - Respuesta 1: Trastorno de pánico recurrente
 
-### ⚠️ REAL_GEN_SAD_001_A
-- **Título:** Trastorno de Ansiedad Social: Miedo a la Evaluación
+### REAL_GEN_SAD_001_A
+- **Título:** Ni fiestas ni restaurantes, por miedo a ser juzgado
 - **Dificultad:** fácil
   - Respuesta 1: Trastorno de Ansiedad Social (Fobia Social)
-  - ⚠️ El título comparte con la respuesta: ansiedad, social
 
-### ⚠️ REAL_GEN_OCD_001_A
-- **Título:** Ansiedad y Conductas Repetitivas: Obsesiones y Compulsiones
+### REAL_GEN_OCD_001_A
+- **Título:** Manos que nunca parecen limpias
 - **Dificultad:** media
   - Respuesta 1: Trastorno Obsesivo-Compulsivo (TOC)
-  - ⚠️ El título comparte con la respuesta: obsesiones, compulsiones
 
 ### REAL_GEN_PTSD_003_A
 - **Título:** TEPT: Clasificación y Síntomas Nucleares
 - **Dificultad:** media
   - Respuesta 1: Trastorno de Estrés Postraumático (TEPT); las pesadillas pertenecen al cluster de Intrusión.
 
-### ⚠️ REAL_GEN_BIP_003_A
-- **Título:** Trastorno del Afecto: Episodio Hipomaníaco vs. Maníaco
+### REAL_GEN_BIP_003_A
+- **Título:** Cinco días de energía que sus amigos notaron
 - **Dificultad:** media
   - Respuesta 1: Trastorno Bipolar II (episodio hipomaníaco)
-  - ⚠️ El título comparte con la respuesta: episodio, hipomaniaco
 
-### ⚠️ REAL_GEN_SUD_001_A
-- **Título:** Trastorno por Consumo de Sustancias: Criterios
+### REAL_GEN_SUD_001_A
+- **Título:** Quiso dejar el alcohol y no pudo
 - **Dificultad:** media
   - Respuesta 1: Al menos 4: control deficiente (intentos fallidos y consumo mayor al deseado), deterioro social (incumplimiento de obligaciones y problemas familiares).
-  - ⚠️ El título comparte con la respuesta: consumo
 
-### ⚠️ REAL_GEN_NCD_001_A
-- **Título:** Trastorno Deterioro Cognitivo Mayor: Trastorno Deterioro Cognitivo
+### REAL_GEN_NCD_001_A
+- **Título:** Trastorno Neurocognitivo Mayor: Demencia
 - **Dificultad:** media
   - Respuesta 1: El deterioro cognitivo interfiere con la independencia en las actividades cotidianas.
-  - ⚠️ El título comparte con la respuesta: deterioro, cognitivo
 
 ### REAL_GEN_ASD_003_A
-- **Título:** Caso Clínico: Niño de 4 años
+- **Título:** El niño que miraba los ventiladores
 - **Dificultad:** media
   - Respuesta 1: Déficits sociales y conductas repetitivas
 
@@ -688,26 +799,24 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Presentación predominantemente inatenta.
 
 ### REAL_GEN_TCA_001_A
-- **Título:** Trastorno por Trastorno Alimentario: Sin Conductas Compensatorias
+- **Título:** Come y siente que no puede parar
 - **Dificultad:** media
   - Respuesta 1: Trastorno por Atracón (Binge-Eating Disorder)
 
-### ⚠️ HOSP_021_TDPM
-- **Título:** Salud Reproductiva: Síndrome Premenstrual vs. Trastorno Disfórico Premenstrual
-- **Dificultad:** media
+### HOSP_021_TDPM
+- **Título:** Irritable diez días antes de cada menstruación
+- **Dificultad:** difícil
   - Respuesta 1: Síndrome Premenstrual (SPM)
-  - ⚠️ El título comparte con la respuesta: sindrome, premenstrual
 
 ### NEW_001_BDD
-- **Título:** Espectro Obsesivo-Compulsivo: Trastorno Dismórfico Corporal
+- **Título:** Seis horas al día pensando en sus poros
 - **Dificultad:** media
-  - Respuesta 1: Reconocer que la preocupación es excesiva (insight)
+  - Respuesta 1: Trastorno dismórfico corporal con introspección buena o aceptable
 
-### ⚠️ NEW_002_LEWY
-- **Título:** Trastorno Deterioro Cognitivo: Demencia con Cuerpos de Lewy
-- **Dificultad:** media
-  - Respuesta 1: Demencia con cuerpos de Lewy; la sensibilidad a D2
-  - ⚠️ El título comparte con la respuesta: demencia, cuerpos
+### NEW_002_LEWY
+- **Título:** Ve personas que no están y camina rígido
+- **Dificultad:** difícil
+  - Respuesta 1: Demencia con cuerpos de Lewy; la hipersensibilidad a antipsicóticos
 
 ### NEW_003_TOURETTE
 - **Título:** Neurodesarrollo: Trastorno de Tourette
@@ -716,31 +825,70 @@ Dificultades posibles: fácil, media, difícil.
 
 ### NEW_004_OPIOID_OVERDOSE
 - **Título:** Urgencias por Consumo de Sustancias: Sobredosis por Opioides
-- **Dificultad:** fácil
+- **Dificultad:** media
   - Respuesta 1: Naloxona IV/IM con vigilancia por vida media corta
 
-### ⚠️ NEW_005_SOMATIC_SYMPTOM
-- **Título:** Somatización: Trastorno de Síntomas Somáticos
+### NEW_005_SOMATIC_SYMPTOM
+- **Título:** Dieciocho meses viviendo solo para su dolor
 - **Dificultad:** media
   - Respuesta 1: El foco está en el malestar y deterioro causados por el síntoma físico en sí, no en el miedo a una enfermedad subyacente
-  - ⚠️ El título comparte con la respuesta: sintomas
 
 ### ⚠️ NEW_006_PROLONGED_GRIEF
-- **Título:** Reacción ante Pérdidas: Trastorno de Duelo Prolongado
-- **Dificultad:** media
+- **Título:** Su hija murió hace 16 meses y aún la espera
+- **Dificultad:** difícil
   - Respuesta 1: Trastorno de duelo prolongado; síntomas persistentes ≥12 meses después de la muerte en adultos
-  - ⚠️ El título comparte con la respuesta: duelo, prolongado
+  - ⚠️ El título comparte con la respuesta: meses
 
 ### NEW_007_AGORAPHOBIA
 - **Título:** Ansiedad y Fobias: Agorafobia
 - **Dificultad:** fácil
   - Respuesta 1: Miedo a situaciones sin escape o sin ayuda si aparecen síntomas incapacitantes
 
-### ⚠️ NEW_008_SCHIZOAFFECTIVE
-- **Título:** Psicosis y Criterios Clínicos: Trastorno Esquizoafectivo
+### NEW_008_SCHIZOAFFECTIVE
+- **Título:** Delirios, voces y una depresión a la vez
 - **Dificultad:** difícil
   - Respuesta 1: Las 2 semanas de psicosis SIN síntomas afectivos (requisito DSM-5 para esquizoafectivo)
-  - ⚠️ El título comparte con la respuesta: psicosis, esquizoafectivo
+
+### NEW_009_BIPOLAR_DEPRESSION
+- **Título:** Triste hoy, eufórica hace ocho meses
+- **Dificultad:** difícil
+  - Respuesta 1: Trastorno bipolar tipo II; quetiapina
+
+### NEW_010_AKATHISIA
+- **Título:** El joven que no podía quedarse sentado
+- **Dificultad:** difícil
+  - Respuesta 1: Acatisia por antipsicótico; reducir la dosis o cambiar el fármaco y considerar propranolol
+
+### NEW_011_TCA_OVERDOSE
+- **Título:** Intoxicación por Antidepresivos Tricíclicos
+- **Dificultad:** difícil
+  - Respuesta 1: Bicarbonato de sodio IV
+
+### ⚠️ NEW_012_CLOZAPINE_AGRANULOCYTOSIS
+- **Título:** Fiebre y dolor de garganta con clozapina
+- **Dificultad:** difícil
+  - Respuesta 1: Interrumpir la clozapina y pedir biometría hemática urgente con cuenta absoluta de neutrófilos
+  - ⚠️ El título comparte con la respuesta: clozapina
+
+### NEW_013_PSEUDODEMENTIA
+- **Título:** Deterioro Cognitivo Asociado a Depresión
+- **Dificultad:** media
+  - Respuesta 1: Inicio subagudo, conciencia marcada de los fallos y respuestas de «no sé» que mejoran con pistas
+
+### NEW_014_STEROID_PSYCHOSIS
+- **Título:** Lupus, insomnio y un microchip
+- **Dificultad:** difícil
+  - Respuesta 1: Psicosis por corticosteroides; bajar la prednisona gradualmente con reumatología y valorar antipsicótico
+
+### NEW_015_OPIOID_WITHDRAWAL
+- **Título:** Dieciocho horas sin heroína
+- **Dificultad:** media
+  - Respuesta 1: Abstinencia de opioides; muy molesta, pero rara vez letal por sí sola
+
+### NEW_016_SUICIDE_HOSPITALIZATION
+- **Título:** Mensajes de despedida y un arma en casa
+- **Dificultad:** media
+  - Respuesta 1: Indicar hospitalización psiquiátrica involuntaria por riesgo suicida grave e inminente
 
 <!-- sección: notas -->
 ## Notas de revisión

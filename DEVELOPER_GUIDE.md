@@ -116,6 +116,7 @@ abajo dice qué clave interna corresponde a cada etiqueta del documento.
 | Parámetro | Qué controla |
 |---|---|
 | `baseReward` / `baseXP` | Pago fijo por acierto, antes de bonos |
+| `hardReward` / `hardXP` | Lo mismo, para casos con `difficulty: "dificil"` (contenido específico, más de R1 que de pregrado) |
 | `speedBonusMax` | Monedas extra si respondes con el reloj intacto (escala con el tiempo sobrante) |
 | `fastThreshold` | Fracción de reloj restante a partir de la cual cuenta como "reflejo clínico" |
 | `streakStep` / `maxMultiplier` | Cada cuántos aciertos sube el multiplicador y hasta dónde |
@@ -126,7 +127,8 @@ abajo dice qué clave interna corresponde a cada etiqueta del documento.
 
 ### Las cuatro capas de recompensa
 
-1. **Base**: `baseReward` por acierto.
+1. **Base**: `baseReward` por acierto, o `hardReward` si el caso es difícil. La
+   etiqueta «⭐ Difícil» lo avisa antes de decidir.
 2. **Rapidez**: proporcional al reloj que sobra. El tiempo dejó de ser sólo una
    amenaza; ahora también paga.
 3. **Multiplicador de racha**: sube medio punto cada `streakStep` aciertos
@@ -136,7 +138,7 @@ abajo dice qué clave interna corresponde a cada etiqueta del documento.
    recompensa si aciertas y cobra `signFine` si no. Se desactiva sola en modo
    estudio y en documentos educativos.
 
-Fórmula: `monedas = round((baseReward + bonoRapidez) × multiplicador) × (firmada ? 2 : 1)`
+Fórmula: `monedas = round((base + bonoRapidez) × multiplicador) × (firmada ? 2 : 1)`
 
 ### Pase de visita
 
@@ -220,3 +222,9 @@ un color, porque su cara y su nombre son lo que lo distingue.
 - `npm run map` → regenera el bloque automático de `docs/MAPA_APP.md`
 - `npm run check` → `validate:packs` + mapa al día + coherencia offline (lo mismo que corre la CI)
 - `npm run hooks` → activa el gancho de pre-commit que mantiene el mapa al día
+
+## Paciente y texto de cada caso
+
+- `patient`: `{ "sprite", "rhythm", "label" }`. `sprite` es `joven`, `nino`, `mujer`, `hombre`, `anciana` o `anciano`; `rhythm` es `normal`, `tachy` o `brady`; `label` es lo único que se ve arriba mientras se decide («Mujer, 34 años»). Con `null` pregunta el Dr. Celada.
+- `metadata.content_kind`: `vignette` (describe al paciente, siempre visible) o `teoria` (apunte plegado; se abre solo si la pregunta alude al texto).
+- Sprites: `pac4` y `pac5` se derivan con `tools/make_patient_variants.py`; después, `tools/normalize_sprites.py`.

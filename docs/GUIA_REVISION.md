@@ -15,7 +15,7 @@ vez para saber cuándo esa lectura caducó.
 | Parte manual de `docs/MAPA_APP.md` (arquitectura, flujos, reglas) | A mano, cuando cambie la arquitectura | Nada falla: por eso existe la huella de abajo |
 | Esta guía (checklist, trampas, deuda, registro) | A mano, al cerrar cada revisión | `npm run map` avisa ⚠️ cuando la huella del runtime ya no coincide con la anotada aquí |
 
-**Huella revisada:** `e09ca31c6514`
+**Huella revisada:** `b8cc82d6b7c4`
 
 > La huella es un hash de los archivos del runtime (`index.html`, `sw.js`,
 > `manifest.webmanifest`, `assets/styles.css`, `js/*.js`). Sale en la cabecera
@@ -81,21 +81,20 @@ vez para saber cuándo esa lectura caducó.
 | Tiempo agotado se saltaba las preguntas restantes del caso y no contaba al paciente | `showTimeoutFeedback()` llamaba a `nextCase()` directo | `resolveTimeout()` → `advanceNext()` |
 | "¿Por qué no?" explicaba opciones de otra pregunta | `why_not` del caso mezcla las de todas sus preguntas | `getWhyNotForTask()` |
 | Un caso fallado en la pregunta 1 y acertado en la 2 salía del repaso hoy mismo | Ascenso por pregunta, no por caso | `state.caseHadError` |
-| "Basado en el texto…" con la historia clínica plegada | `<details>` siempre cerrado | `refersToText` en `renderCase()` |
+| "Diagnóstico más probable:" sin datos a la vista | La viñeta iba plegada como si fuera teoría | `metadata.content_kind` e `isTheory()` |
 | `cache.addAll()` fallaba entera por una ruta con otro nombre | Lista de `APP_SHELL` escrita a mano | Comprobación de coherencia en `npm run check` |
+| Con un modal abierto, el tabulador llegaba al juego de atrás | Nada marcaba el fondo como inactivo | `syncModal()` pone `inert`; Esc pulsa el botón con `data-esc` |
 
 ## 4. Deuda conocida (priorizada)
 
 | # | Qué | Por qué importa | Esfuerzo |
 |---|---|---|---|
-| 1 | Títulos que nombran el diagnóstico-respuesta. `EDITAR_JUEGO.md` los marca con ⚠️ (sección 6) y se corrigen ahí mismo | Regalan la respuesta en un juego de razonamiento | Editorial, medio |
-| 2 | Ninguna pregunta tiene `rationale` propio: la pregunta 2 de un caso usa el del caso, que explica la 1 | Feedback impreciso en 17 casos multi-pregunta | Editorial, medio |
-| 3 | Distribución de dificultad: 1 solo caso "difícil" | Ese filtro repite el mismo paciente. Se reequilibra cambiando «Dificultad» en `EDITAR_JUEGO.md` | Editorial |
-| 4 | Economía: pocas salidas para las monedas; el rango sube sólo con XP acumulado | Las monedas pierden valor tras unas guardias | Diseño, medio |
+| 4 | Las monedas sólo compran ayudas (pista, vida, tiempo). Una tienda quedó fuera por ahora | Con el precio creciente de las vidas ya hay tensión; falta ver si sobran tras varias guardias | Diseño, medio |
 | 5 | `js/game.js` supera las 2 000 líneas | Revisar y probar cuesta cada vez más; candidatos a módulo: repaso espaciado, feedback, HUD | Medio |
-| 6 | Los modales no atrapan el foco ni cierran con Esc | Accesibilidad con teclado | Bajo |
 | 7 | `assets/sprites/*_out.png` (entrada de `normalize_sprites.py`) se publican sin que el runtime los use | Peso de despliegue, no de carga (no están en la caché) | Bajo |
 | 8 | `case_type: "documento_educativo"` soportado pero sin contenido | Código sin uso real | Decidir |
+| 9 | Sprite de la Dra. Solis (`assets/sprites/solis_atlas.png`): pelo corto y rasgos que pueden leerse como masculinos. Decidir si se conserva o se dibuja una hoja nueva con las mismas 10 poses (5×2) | Es personaje central y sale en el menú, en los pacientes agitados y en la ronda relámpago | Arte, medio |
+| 10 | Arte propio para menús y modales, en el mismo estilo pixel de los personajes. Hoy sólo hay retratos; lo demás son emojis y degradados CSS. Faltan: fondo del menú, iconos (guardia, estudio, monedas, vidas, pista, tiempo, logros) y una ilustración para pase de visita, ronda relámpago, fin de guardia y repaso terminado | Los emojis cambian de aspecto en cada teléfono y desentonan con los sprites | Arte, medio. Cada archivo nuevo va en `APP_SHELL` |
 
 ## 5. Registro de revisiones
 
@@ -104,3 +103,12 @@ vez para saber cuándo esa lectura caducó.
 | 2026-07-10 | — | Diagnóstico inicial (`docs/REVISION_DIAGNOSTICA_2026-07.md`) | B1–B7 corregidos |
 | 2026-10-19 | `160ec91266d3` | Revisión completa: flujo de turno, repaso, SW, animaciones, limpieza de código y repo, creación de este sistema de mapas | Ver sección 3 y commit de la revisión |
 | 2026-10-19 | `e09ca31c6514` | EDITAR_JUEGO.md: contenido y casos editables por humanos, aplicados por `tools/editDoc.js` y la acción de GitHub | Primer uso: título neutro para REAL_GEN_DEP_001_A |
+| 2026-12-25 | `c421ddbfa79a` | Sprites, carga cognitiva y partida completa en móvil | Paciente según el caso (2 sprites nuevos), viñeta siempre visible, título oculto al decidir, tiempo de lectura, errores sin avance automático. Pendiente de criterio clínico: CLIN_017 pregunta por la conducta y su respuesta no es una conducta |
+| 2026-12-25 | `9a8333c15856` | Revisión clínica del banco, 8 casos nuevos (103) y pago por dificultad | 15 casos «difícil» pagan 50 monedas en vez de 25. NEW_016 conserva su texto por decisión editorial: importa reconocer el internamiento, no el marco jurídico |
+| 2026-12-25 | `cd69d0a471dd` | Ritmo de la guardia | Una frase tras cada acierto, ronda relámpago tras el pase (40 frases en `EDITAR_JUEGO.md`) y pregunta final del Dr. Celada |
+| 2026-12-25 | `acbef71d1d83` | Personajes centrales | Dra. Aguilar (interconsulta: casos difíciles, pistas, rescates) y Dra. Solis (urgencias: pacientes agitados, ronda relámpago); campo «Papel» en `EDITAR_JUEGO.md` |
+| 2026-12-25 | `5cf718814654` | Menús y modales sin arte nuevo | Solis celebra el récord; Aguilar presenta los errores y cierra el repaso; foco contenido en el modal y salida con Esc |
+| 2026-12-25 | `c4fe07161503` | Títulos de casos | 36 títulos de temario pasan a nombrar al paciente. Se conservan 5 de teoría y EDU_06. El título sólo se ve en el resumen final, junto a la respuesta |
+| 2026-12-25 | `08cba812cdd8` | Explicaciones de la segunda pregunta | Las 17 ya tienen `rationale` propio (16 lo tenían; la nota de deuda estaba vencida). 8 abren ahora con el porqué en una frase |
+| 2026-12-25 | `1be7c3f11153` | Preguntas de teoría y economía | Leídas las 70: 18 de definición pasan a miniescenas con el apunte cerrado. Vidas a 100, 200, 400 por guardia; rangos a 500, 2 000, 5 000 y 12 000 sin bajar a nadie (`rankFloor`). La correcta no repite posición más de dos veces seguidas |
+| 2026-12-25 | `b8cc82d6b7c4` | Precisión en tres explicaciones | SUI_001 (preparativos), DELIR_001 (atención) y SLEEP_001 (recuerdo del sueño) |

@@ -34,6 +34,17 @@ const MOOD_FRAMES = {
   angry: 9
 };
 
+// Quién es el paciente lo dice el caso (campo `patient` en data/), no el azar:
+// con un hash del identificador una adolescente podía salir como anciana.
+const PATIENT_SPRITES = {
+  joven: "pac1_atlas.png",
+  nino: "pac1_atlas.png",
+  anciana: "pac2_atlas.png",
+  hombre: "pac3_atlas.png",
+  mujer: "pac4_atlas.png",
+  anciano: "pac5_atlas.png"
+};
+
 const Avatars = {
   // Recorta una pose de la hoja normalizada. Como la rejilla es exacta
   // (celdas cuadradas de 5x2), basta aritmética de porcentajes: no hay
@@ -81,31 +92,22 @@ const Avatars = {
     return this._generate("celada_atlas.png", mood, anim, "boss");
   },
 
-  patient(caseId, ecgClass) {
-    let hash = 0;
-    if (caseId) {
-      for (let i = 0; i < caseId.length; i++) {
-        hash = caseId.charCodeAt(i) + ((hash << 5) - hash);
-      }
-    }
-    const index = Math.abs(hash) % 3;
-    const files = ["pac1_atlas.png", "pac2_atlas.png", "pac3_atlas.png"];
-    let mood = "normal";
-    let anim = "";
-    // El fondo del retrato sigue al ritmo, no al azar del identificador: rojo
-    // si va acelerado, azul frío si está hipoactivo, neutro si nada urge.
+  // El retrato sigue al ritmo del monitor: rojo si va acelerado, azul frío si
+  // está hipoactivo, neutro si nada urge. `mood` fuerza una pose (la reacción
+  // a tu decisión).
+  patient(patient, ecgClass, mood) {
+    const kind = patient?.sprite;
+    let pose = "normal";
     let tone = "patient";
-    if (ecgClass === "tachy") {
-      mood = "shock";
-      anim = "shake";
-      tone = "patient-tachy";
-    } else if (ecgClass === "brady" || ecgClass === "flat") {
-      mood = "exhausted";
-      tone = "patient-brady";
-    }
-    return this._generate(files[index], mood, anim, tone);
+    if (ecgClass === "tachy") { pose = "worried"; tone = "patient-tachy"; }
+    else if (ecgClass === "brady") { pose = "exhausted"; tone = "patient-brady"; }
+    if (mood) pose = mood;
+    const anim = pose === "shock" ? "shake" : (pose === "ok" || pose === "streak") ? "bounce" : "";
+    const size = kind === "nino" ? "kawaii-avatar--child" : "";
+    return this._generate(PATIENT_SPRITES[kind] || PATIENT_SPRITES.hombre, pose, `${anim} ${size}`, tone);
   }
 };
+
 
 const Game = (() => {
   const state = {
@@ -121,7 +123,6 @@ const Game = (() => {
     soundEnabled: SafeStore.get('psy_pref_sound') !== 'false',
     solvedCasesCount: 0,
     filters: {
-      educational_level: "",
       difficulty: ""
     },
     resident: ROSTER[0],
@@ -151,6 +152,7 @@ const Game = (() => {
     // Los setTimeout diferidos comprueban que sigue siendo el suyo antes de
     // pintar nada (si no, un feedback podía aparecer encima del menú).
     runId: 0,
+    exitArmed: false,
     // Último reloj anunciado, para avisar cuando la racha lo acorta.
     lastTurnSeconds: GAME_CONFIG.baseTurnSeconds,
     // Apuesta clínica del turno actual: firmar la nota dobla lo que ganas y
@@ -164,7 +166,7 @@ const Game = (() => {
   };
 
   function newShift() {
-    return { answered: 0, correct: 0, coins: 0, cases: 0, fast: 0, signed: 0, mistakes: [] };
+    return { answered: 0, correct: 0, coins: 0, cases: 0, fast: 0, signed: 0, livesBought: 0, mistakes: [] };
   }
 
   const $ = (sel) => document.querySelector(sel);
@@ -191,6 +193,7 @@ const Game = (() => {
   const ScreenManager = {
     showMenu() {
       state.runId++;
+      state.exitArmed = false;
       stopTurnFx();
       PsyBoot.inShift = false;
       // Si llegó una versión nueva durante la guardia, éste es el momento de
@@ -298,12 +301,16 @@ const Game = (() => {
 
   // Separador de oraciones que no corta en decimales ("0.6-1.2 mEq/L")
   const SENTENCE_RE = /(?:[^.!?]|[.!?](?=\d))+(?:[.!?]+|$)/g;
+  const ABBREV_RE = /(?:^|[\s(])(?:ej|p|vs|Dr|aprox|etc)\.$/i;
 
   function getBriefFeedback(caseObj, task) {
     const rationale = task?.rationale || caseObj?.explanation?.rationale || "";
     if (!rationale) return "Evalúa el riesgo inmediato y prioriza lo defendible.";
     const sentences = rationale.match(SENTENCE_RE);
-    return sentences ? sentences[0].trim() : rationale.slice(0, 160) + "…";
+    // "p. ej." y similares no terminan la frase.
+    let first = sentences ? sentences[0] : "";
+    for (let i = 1; sentences && i < sentences.length && ABBREV_RE.test(first); i++) first += sentences[i];
+    return first ? first.trim() : rationale.slice(0, 160) + "…";
   }
 
   // En los casos multi-tarea, why_not mezcla los distractores de todas las
@@ -330,7 +337,9 @@ const Game = (() => {
       const match = whyNot.find(item => normalizeCaseText(item.option || "") === cleanSelected);
       reason = String(match?.reason || "").trim();
     }
-    return { reason: reason || rationale, rationale, takeHome };
+    // Tras un acierto basta una frase: el resto está en «Ver explicación».
+    // Tras un error se lee completo por qué falló la opción elegida.
+    return { reason: reason || getBriefFeedback(caseObj, task), rationale, takeHome, isSpecific: !!reason };
   }
 
   function getCaseTitle(caseObj) {
@@ -377,15 +386,129 @@ const Game = (() => {
   }
 
   // Residente aleatorio evitando repetir el del caso anterior
-  function pickResident() {
-    const candidates = ROSTER.filter(r => r.name !== state.resident?.name);
+  // Dos voces centrales con papel fijo: interconsulta (casos difíciles, pistas
+  // y rescates) y urgencias (pacientes agitados y ronda relámpago). El resto
+  // del equipo se reparte los demás casos.
+  function byRole(role) {
+    return ROSTER.find(r => r.role === role) || ROSTER[0];
+  }
+
+  function pickResident(c) {
+    if (isHardCase(c)) return byRole("interconsulta");
+    if (getPatientEcgClass(c) === "tachy") return byRole("urgencias");
+    // También toman casos comunes: en total, cerca de la mitad de la guardia.
+    const central = Math.random() < 0.35;
+    const candidates = ROSTER.filter(r => !!r.role === central && r.name !== state.resident?.name);
     return candidates[Math.floor(Math.random() * candidates.length)] || ROSTER[0];
+  }
+
+  let lastOkSpots = []; // posición de la correcta en las dos últimas preguntas
+
+  const ROLE_LABELS = { urgencias: "Urgencias", interconsulta: "Interconsulta" };
+  const fullName = (r) => `${r.title} ${r.name}`;
+
+  function quoteHtml(res, line) {
+    return `<strong>${escapeHtml(fullName(res))}:</strong> “${escapeHtml(line)}”`;
+  }
+
+  // --- LECTURA ---
+  function countWords(text) {
+    const t = normalizeCaseText(text);
+    return t ? t.split(" ").length : 0;
+  }
+
+  // Sólo las viñetas describen al paciente. Los textos marcados como teoría
+  // explican el tema (y suelen contener la respuesta): son consulta opcional.
+  function isTheory(c) {
+    return c?.metadata?.content_kind === "teoria";
+  }
+
+  // Sin paciente concreto ("¿qué define al TAG?") quien pregunta es el
+  // adscrito: así ninguna pregunta se queda sin rostro ni finge un enfermo.
+  function isBossQuestion(c) {
+    return !c?.patient && isTheory(c);
+  }
+
+  // Separa el relato de lo que se pregunta. Leer un solo bloque en negritas
+  // obligaba a buscar la pregunta con el reloj corriendo.
+  function splitPrompt(text) {
+    const clean = normalizeCaseText(text);
+    const i = clean.lastIndexOf("¿");
+    if (i <= 0) return { story: "", ask: clean };
+    const before = clean.slice(0, i).trim();
+    // "Con 2 meses de evolución, ¿qué…?" es una sola frase: no se parte.
+    if (!/[.!?:)'"]$/.test(before)) return { story: "", ask: clean };
+    return { story: before, ask: clean.slice(i) };
+  }
+
+  function getCaseText(c) {
+    const sources = Array.isArray(c?.source_chunks) ? c.source_chunks : [];
+    return sources.map(x => normalizeCaseText(x.text_content)).filter(Boolean).join(" ");
+  }
+
+  // La pregunta alude al texto: entonces la teoría deja de ser opcional.
+  function refersToText(question) {
+    return /\b(texto|lectura|fragmento|mencionad[oa]s?|descrit[oa]s?)\b/i.test(question);
+  }
+
+  // Difícil = específica, más propia de R1 que de pregrado: paga más.
+  function isHardCase(c) {
+    return c?.difficulty === "dificil";
+  }
+
+  // Segundos extra por leer. El reloj mide la decisión, no la velocidad de
+  // lectura: 45 s alcanzan para unas 60 palabras y hay casos de más de 130.
+  function getReadingBonus(c, task) {
+    const question = task.question || task.instruction;
+    let words = countWords(question) + countWords(task.expected_answer) +
+      (task.distractors || []).reduce((n, d) => n + countWords(d), 0);
+    if (!isTheory(c) || refersToText(question)) words += countWords(getCaseText(c));
+    return Math.min(30, Math.max(0, Math.ceil((words - 60) / 3.5)));
+  }
+
+  // Firmar es la mecánica más exigente: se presenta cuando ya se domina lo
+  // básico (3 pacientes) o si el jugador ya terminó alguna guardia.
+  function isSignUnlocked() {
+    return state.shift.cases >= 3 || Economy.getStats().gamesPlayed > 0;
   }
 
   // Frase con la que el residente presenta el caso (según el "ritmo" del paciente).
   // A veces usa su frase personal para que cada residente tenga voz propia.
+  // Una de las dos voces centrales, con su retrato, dentro de un modal.
+  function voiceHtml(role, mood, pool, note = "") {
+    const res = byRole(role);
+    return `
+      <div class="voice-line">
+        <div class="avatar">${Avatars.resident(res.name, mood)}</div>
+        <div>
+          <div>${quoteHtml(res, pickLine(pool))}</div>
+          ${note ? `<small>${note}</small>` : ""}
+        </div>
+      </div>`;
+  }
+
+  // Mientras hay un modal abierto, lo de atrás queda inerte: ni el tabulador
+  // ni el lector de pantalla se salen de él. El foco va a la tarjeta y no a un
+  // botón, para que Enter o Espacio no respondan sin querer.
+  function syncModal() {
+    const modal = document.querySelector("#modalRoot > .modal");
+    $("#hudRoot").inert = !!modal;
+    $("#caseRoot").inert = !!modal;
+    if (!modal) return;
+    const card = modal.querySelector(".modalCard");
+    const title = modal.querySelector(".round-title, .hero-title, .flash-score");
+    card.setAttribute("role", "dialog");
+    card.setAttribute("aria-modal", "true");
+    card.setAttribute("aria-label", title ? title.textContent.trim() : "Ronda relámpago");
+    if (!modal.contains(document.activeElement)) {
+      card.tabIndex = -1;
+      card.focus({ preventScroll: true });
+    }
+  }
+
   function getResidentPresentLine(ecgClass) {
     if (state.resident?.signature && Math.random() < 0.25) return state.resident.signature;
+    if (isHardCase(state.current)) return pickLine("presentHard");
     if (ecgClass === "tachy") return pickLine("presentTachy");
     if (ecgClass === "brady") return pickLine("presentBrady");
     return pickLine("presentNormal");
@@ -401,6 +524,7 @@ const Game = (() => {
     { when: () => state.streak >= 5,    label: "ASINTIENDO",    mood: "ok"       },
     { when: () => state.decompensated,  label: "ALERTA",        mood: "surprised"},
     { when: () => state.lives === 2,    label: "TENSO",         mood: "worried"  },
+    { when: () => state.shift.cases >= 15, label: "CANSADO",     mood: "exhausted" },
     { when: () => true,                 label: "VIGILANDO",     mood: "normal"   }
   ];
 
@@ -410,20 +534,6 @@ const Game = (() => {
 
   function getBossStatus() {
     return getBossState().label;
-  }
-
-  function splitCaseText(text) {
-    const clean = normalizeCaseText(text);
-    if (!clean) return { summary: "", details: "" };
-    const sentences = clean.match(SENTENCE_RE) || [];
-    let summary = sentences.slice(0, 2).join(" ").trim();
-    let details = sentences.slice(2).join(" ").trim();
-    if (!summary) summary = clean;
-    if (!details && clean.length > 240) {
-      summary = clean.slice(0, 240).trim() + "…";
-      details = clean.slice(240).trim();
-    }
-    return { summary, details };
   }
 
   // --- RENDERERS & FX ---
@@ -521,10 +631,23 @@ const Game = (() => {
       const unlockedCount = board.filter(a => a.unlocked).length;
       const bestShift = Economy.getBestShift();
       const accuracy = Economy.getAccuracy();
+      const isNewPlayer = Economy.getStats().gamesPlayed === 0;
+      const extras = ROSTER.filter(r => !r.role).sort(() => Math.random() - 0.5);
+      const crewLead = (role) => `
+        <div class="crew-lead">
+          ${Avatars.resident(byRole(role).name, "ok")}
+          <strong>${escapeHtml(fullName(byRole(role)))}</strong>
+          <span>${ROLE_LABELS[role]}</span>
+        </div>`;
 
     root.innerHTML = `
       <div class="miami-card hero-card">
         <div class="hero-title">PsyCase</div>
+        <div class="crew-strip">
+          ${extras[0] ? Avatars.resident(extras[0].name, "normal") : ""}
+          ${crewLead("interconsulta")}${crewLead("urgencias")}
+          ${extras[1] ? Avatars.resident(extras[1].name, "normal") : ""}
+        </div>
         <div class="hero-subtitle">Guardia crítica · decide en segundos</div>
 
         <div class="hero-meta">
@@ -581,33 +704,27 @@ const Game = (() => {
         </div>
       </div>
 
-      <div class="miami-card">
-        <div class="narrative-title" style="margin-bottom:12px;">📊 FILTRAR CASOS (OPCIONAL)</div>
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
-          <div>
-            <label class="stat-label" style="display:block; margin-bottom:6px;" for="selectLevel">Nivel Educativo</label>
-            <select class="miami-select" id="selectLevel">
-              <option value="">Todos los niveles</option>
-              <option value="licenciatura">Licenciatura</option>
-            </select>
-          </div>
-          <div>
-            <label class="stat-label" style="display:block; margin-bottom:6px;" for="selectDifficulty">Dificultad</label>
-            <select class="miami-select" id="selectDifficulty">
-              <option value="">Todas</option>
-              <option value="facil">Fácil</option>
-              <option value="media">Media</option>
-              <option value="dificil">Difícil</option>
-            </select>
+      <!-- Las reglas se abren solas la primera vez; después estorban. -->
+      <div class="miami-card briefing-card">
+        <div class="briefing-head">
+          <div class="avatar">${Avatars.boss("speaking")}</div>
+          <div class="briefing-who">
+            <div class="hud-person-role">Adscrito de guardia</div>
+            <div class="hud-person-name">Dr. Celada</div>
           </div>
         </div>
-        <div class="pool-info" id="poolInfo" aria-live="polite"></div>
+        <div class="briefing-quote">“${escapeHtml(NARRATIVE.intro)}”</div>
+        <details class="menu-details" ${isNewPlayer ? "open" : ""}>
+          <summary>Cómo se juega</summary>
+          <div class="briefing-rules">
+            ${NARRATIVE.rules.map(r => `<div class="briefing-rule">${escapeHtml(r.replaceAll("{pase}", GAME_CONFIG.casesPerRound))}</div>`).join("")}
+          </div>
+          <div class="briefing-sign">${escapeHtml(NARRATIVE.consequence)}</div>
+        </details>
       </div>
 
-      <!-- La vitrina hace visible lo que antes sólo aparecía al morir: hay
-           metas concretas que perseguir entre guardia y guardia. -->
-      <div class="miami-card">
-        <div class="narrative-title" style="margin-bottom:12px;">🏅 VITRINA DE LOGROS · ${unlockedCount}/${board.length}</div>
+      <details class="miami-card menu-details">
+        <summary>🏅 Logros · ${unlockedCount}/${board.length}</summary>
         <div class="achievement-shelf">
           ${board.map(a => `
             <div class="achievement-chip ${a.unlocked ? "achievement-chip--on" : ""}"
@@ -619,31 +736,27 @@ const Game = (() => {
               </span>
             </div>`).join("")}
         </div>
-      </div>
+      </details>
 
-      <!-- Briefing en vez de temario: las mismas reglas, pero dichas por el
-           adscrito y con su cara delante. Una lista de viñetas bajo el título
-           "Bienvenida a la guardia" se leía como el encuadre de una clase. -->
-      <div class="miami-card briefing-card">
-        <div class="briefing-head">
-          <div class="avatar">${Avatars.boss("speaking")}</div>
-          <div class="briefing-who">
-            <div class="hud-person-role">Adscrito de guardia</div>
-            <div class="hud-person-name">Dr. Celada</div>
-          </div>
-        </div>
-        <div class="briefing-quote">“${escapeHtml(NARRATIVE.intro)}”</div>
-        <div class="briefing-rules">
-          ${NARRATIVE.rules.map(r => `<div class="briefing-rule">${escapeHtml(r.replaceAll("{pase}", GAME_CONFIG.casesPerRound))}</div>`).join("")}
-        </div>
-        <div class="briefing-sign">${escapeHtml(NARRATIVE.consequence)}</div>
-      </div>
+      <details class="miami-card menu-details" ${state.filters.difficulty ? "open" : ""}>
+        <summary>⚙️ Opciones</summary>
+        <label class="stat-label" style="display:block; margin-bottom:6px;" for="selectDifficulty">Dificultad</label>
+        <select class="miami-select" id="selectDifficulty">
+          <option value="">Todas</option>
+          <option value="facil">Fácil</option>
+          <option value="media">Media</option>
+          <option value="dificil">Difícil</option>
+        </select>
+        <div class="pool-info" id="poolInfo" aria-live="polite"></div>
+        <label class="menu-check">
+          <input type="checkbox" id="chkAutoAdvance" ${state.autoAdvance ? "checked" : ""}>
+          <span>Avanzar solo tras un acierto <small>(tras un error siempre decides tú)</small></span>
+        </label>
+      </details>
     `;
 
     // Reflejar los filtros vigentes y mostrar cuántos casos reales cubre la combinación
-    const selectLevel = $("#selectLevel");
     const selectDifficulty = $("#selectDifficulty");
-    selectLevel.value = state.filters.educational_level;
     selectDifficulty.value = state.filters.difficulty;
 
     // Cada opción de dificultad dice cuántos casos tiene con el nivel elegido.
@@ -653,7 +766,7 @@ const Game = (() => {
       Array.from(selectDifficulty.options).forEach(opt => {
         if (!opt.dataset.base) opt.dataset.base = opt.textContent;
         if (!state.casesReady) { opt.textContent = opt.dataset.base; return; }
-        const n = CaseDB.getPoolSize({ educational_level: selectLevel.value, difficulty: opt.value });
+        const n = CaseDB.getPoolSize({ difficulty: opt.value });
         opt.textContent = `${opt.dataset.base} (${n})`;
       });
     };
@@ -668,7 +781,6 @@ const Game = (() => {
         return;
       }
       const n = CaseDB.getPoolSize({
-        educational_level: selectLevel.value,
         difficulty: selectDifficulty.value
       });
       let msg = n > 0
@@ -678,7 +790,10 @@ const Game = (() => {
       info.textContent = msg;
       info.classList.toggle("pool-info--warn", n === 0);
     };
-    selectLevel.onchange = updatePoolInfo;
+    $("#chkAutoAdvance").onchange = (e) => {
+      state.autoAdvance = e.target.checked;
+      SafeStore.set('psy_pref_autoadvance', state.autoAdvance);
+    };
     selectDifficulty.onchange = updatePoolInfo;
     ensureCasesLoaded().then(updatePoolInfo);
 
@@ -709,7 +824,6 @@ const Game = (() => {
     // registerGame puede desbloquear logros (primer turno, turno largo,
     // veterano): antes se marcaban en silencio y nadie se enteraba.
     pushAchievements();
-    const unlocked = Economy.getUnlockedAchievements();
     const sh = state.shift;
     const accuracy = sh.answered ? Math.round((sh.correct / sh.answered) * 100) : 0;
 
@@ -723,6 +837,7 @@ const Game = (() => {
     const mistakesHtml = mistakes.length ? `
       <div class="shift-mistakes">
         <div class="stat-label" style="color:var(--miami-pink);">Para repasar</div>
+        ${voiceHtml("interconsulta", "thinking", "reviewMistakes")}
         ${mistakes.map(m => `
           <div class="shift-mistake">
             <div class="shift-mistake-title">${escapeHtml(m.title)}${m.timeout ? " · ⏰" : ""}</div>
@@ -731,16 +846,28 @@ const Game = (() => {
           </div>`).join("")}
       </div>` : "";
 
+    // Una pregunta para pensar, sin puntos ni respuesta correcta.
+    const lastMistake = sh.mistakes[sh.mistakes.length - 1];
+    const questions = REFLECTIONS.filter(q => lastMistake || !q.includes("{caso}"));
+    const reflection = questions.length
+      ? questions[Math.floor(Math.random() * questions.length)].replace("{caso}", () => lastMistake?.title || "")
+      : "";
+    const reflectionHtml = reflection && sh.answered ? `
+      <div class="shift-reflection">
+        <div class="stat-label">El Dr. Celada te pregunta</div>
+        <div class="shift-reflection-q">${escapeHtml(reflection)}</div>
+      </div>` : "";
+
     modal.innerHTML = `
       <div class="modal">
         <div class="modalCard game-over-card">
-          <div class="game-over-mark" aria-hidden="true">🌅</div>
+          <div class="avatar avatar--center">${Avatars.boss(accuracy >= 80 ? "ok" : accuracy >= 50 ? "exhausted" : "worried")}</div>
           <h2 class="hero-title" style="color:#ff0055; margin:0;">GUARDIA TERMINADA</h2>
           <div style="color:var(--ink-2);">${sh.cases > 0
             ? `Atendiste a ${sh.cases} ${sh.cases === 1 ? "paciente" : "pacientes"} antes del cambio de turno.`
             : "El turno se cerró antes del primer paciente."}</div>
 
-          ${isRecord && sh.cases > 0 ? `<div class="record-flag">🏅 ¡NUEVO RÉCORD DE GUARDIA!</div>` : ""}
+          ${isRecord && sh.cases > 0 ? `<div class="record-flag">🏅 ¡NUEVO RÉCORD DE GUARDIA!</div>${voiceHtml("urgencias", "streak", "record")}` : ""}
 
           <!-- Cerrar una guardia sin saber cómo te fue es lo mismo que no
                jugarla. El resumen es la parte que se recuerda. -->
@@ -764,23 +891,13 @@ const Game = (() => {
           </div>
 
           <div class="shift-extras">
-            <span class="reward-chip reward-chip--fast">⚡ ${sh.fast === 1 ? "1 decisión veloz" : `${sh.fast} decisiones veloces`}</span>
-            <span class="reward-chip reward-chip--sign">✍️ ${sh.signed === 1 ? "1 nota firmada" : `${sh.signed} notas firmadas`}</span>
+            ${sh.fast ? `<span class="reward-chip reward-chip--fast">⚡ ${sh.fast === 1 ? "1 decisión veloz" : `${sh.fast} decisiones veloces`}</span>` : ""}
+            ${sh.signed ? `<span class="reward-chip reward-chip--sign">✍️ ${sh.signed === 1 ? "1 nota firmada" : `${sh.signed} notas firmadas`}</span>` : ""}
             <span class="reward-chip">🏅 Récord: ${Economy.getBestShift()} pacientes</span>
           </div>
           
-          ${unlocked.length ? `
-            <div style="margin:10px 0;">
-              <div class="stat-label" style="color:#ffd700;">Vitrina · ${unlocked.length} ${unlocked.length === 1 ? "logro" : "logros"}</div>
-              <div class="achievement-list">
-                ${unlocked.map(a => `
-                  <div class="achievement-badge" title="${escapeHtml(a.name)}">${escapeHtml(a.icon)}</div>
-                `).join("")}
-              </div>
-            </div>
-          ` : ""}
-
           ${mistakesHtml}
+          ${reflectionHtml}
 
           <div class="stat-label">Rango Actual: ${Economy.getRank()}</div>
           
@@ -794,7 +911,7 @@ const Game = (() => {
                   : `Repaso al día (${failedList.length} en maestría)`}
               </button>
             ` : ""}
-            <button class="btn-action btn-action--ghost" id="btnMenu">Volver al menú</button>
+            <button class="btn-action btn-action--ghost" id="btnMenu" data-esc>Volver al menú</button>
           </div>
         </div>
       </div>
@@ -821,12 +938,12 @@ const Game = (() => {
     modal.innerHTML = `
       <div class="modal">
         <div class="modalCard game-over-card" style="border-color:#39ff14; box-shadow: 0 0 50px rgba(57, 255, 20, 0.25);">
-          <div style="font-size:48px;">🏆</div>
-          <div class="hero-title" style="color:#39ff14;">¡ERRORES DEPURADOS!</div>
-          <div style="color:rgba(255,255,255,0.7); margin-bottom:10px;">No quedan casos pendientes de repaso por hoy. Los que aún están en maestría volverán cuando les toque.</div>
-          <div style="color:var(--miami-cyan); font-weight:700; margin-bottom:20px;">¡Excelente trabajo clínico!</div>
+          <div class="avatar avatar--center">${Avatars.resident(byRole("interconsulta").name, "streak")}</div>
+          <h2 class="hero-title" style="color:#39ff14; margin:0;">REPASO AL DÍA</h2>
+          <div style="color:var(--ink-2);">No te queda ningún caso por repasar hoy.</div>
+          <div style="margin-bottom:12px;">${quoteHtml(byRole("interconsulta"), pickLine("reviewDone"))}</div>
           <div style="display:grid; gap:10px;">
-            <button class="btn-action" id="btnSuccessMenu">Volver al Menú</button>
+            <button class="btn-action" id="btnSuccessMenu" data-esc>Volver al menú</button>
           </div>
         </div>
       </div>
@@ -884,13 +1001,10 @@ const Game = (() => {
 
     // Read filters — review mode ignores filters to avoid excluding valid failed cases
     if (reviewMode) {
-      state.filters.educational_level = "";
       state.filters.difficulty = "";
     } else {
       // Si los selects no están en el DOM (ej. reinicio desde Game Over), conservar los filtros previos
-      const selectLevel = $("#selectLevel");
       const selectDifficulty = $("#selectDifficulty");
-      if (selectLevel) state.filters.educational_level = selectLevel.value;
       if (selectDifficulty) state.filters.difficulty = selectDifficulty.value;
     }
 
@@ -910,6 +1024,7 @@ const Game = (() => {
   function renderHUD() {
     const hud = $("#hudRoot");
     if (!hud) return;
+    state.exitArmed = false;
 
     const untimed = isUntimed();
     const coins = Economy.getCoins();
@@ -991,22 +1106,23 @@ const Game = (() => {
         id: "btnHint", icon: "💡", label: "Pista", cost: costs.hint,
         desc: "Descarta una opción incorrecta",
         blocked: lockedReason || (state.hintUsedInTurn ? "Ya usaste la pista en esta pregunta" : ""),
-        blockedShort: state.locked ? "Decidido" : "Ya usada"
+        blockedShort: state.locked ? "—" : "Usada"
       },
       // En modo estudio no hay vidas ni reloj que comprar: los botones sólo
       // ocupaban sitio con un "Al máximo" que no significaba nada.
       ...(state.studyMode ? [] : [
-        {
-          id: "btnBuyLife", icon: "❤️", label: "Vida", cost: costs.life,
-          desc: "Recupera una vida perdida",
-          blocked: state.lives >= GAME_CONFIG.maxLives ? "Ya tienes todas tus vidas" : "",
-          blockedShort: "Al máximo"
-        },
+        // La vida sólo aparece cuando hay una que recuperar.
+        ...(state.lives >= GAME_CONFIG.maxLives ? [] : [{
+          id: "btnBuyLife", icon: "❤️", label: "Vida", cost: lifeCost(),
+          desc: "Recupera una vida perdida. La siguiente costará más",
+          blocked: "",
+          blockedShort: ""
+        }]),
         {
           id: "btnBuyTime", icon: "⏱️", label: `+${GAME_CONFIG.timeBoostSeconds}s`, cost: costs.time,
           desc: `Suma ${GAME_CONFIG.timeBoostSeconds} segundos al reloj`,
           blocked: untimed ? "Este caso no tiene reloj" : lockedReason,
-          blockedShort: untimed ? "Sin reloj" : "Decidido"
+          blockedShort: untimed ? "Sin reloj" : "—"
         }
       ])
     ];
@@ -1040,7 +1156,7 @@ const Game = (() => {
           <div class="hudBox">
             <div class="avatar" id="resBox">${Avatars.resident(res.name, state.residentMood)}</div>
             <div class="hud-person">
-              <div class="hud-person-role">Residente</div>
+              <div class="hud-person-role">${ROLE_LABELS[res.role] || "Residente"}</div>
               <div class="hud-person-name">${escapeHtml(res.title)} ${escapeHtml(res.name)}</div>
               <div class="hud-lives" aria-label="${escapeHtml(state.studyMode ? "Vidas ilimitadas" : `${state.lives} vidas`)}">${livesText}</div>
             </div>
@@ -1068,12 +1184,6 @@ const Game = (() => {
                     aria-label="${state.soundEnabled ? "Sonido activado. Silenciar" : "Sonido silenciado. Activar"}"
                     title="${state.soundEnabled ? "Silenciar sonido" : "Activar sonido"}">
               <span aria-hidden="true">${state.soundEnabled ? "🔊" : "🔇"}</span>
-            </button>
-            <button class="btn-tool" id="btnAutoToggle"
-                    aria-pressed="${state.autoAdvance}"
-                    aria-label="${state.autoAdvance ? "Avance automático activado. Pasar a manual" : "Avance manual. Activar automático"}"
-                    title="${state.autoAdvance ? "El caso avanza solo tras la retroalimentación" : "Tú decides cuándo avanzar"}">
-              <span aria-hidden="true">${state.autoAdvance ? "▶️" : "⏸️"}</span>
             </button>
             <button class="btn-tool btn-tool--exit" id="btnMenuFromGame"
                     aria-label="Salir al menú principal" title="Salir al menú principal">
@@ -1103,19 +1213,17 @@ const Game = (() => {
       };
     }
 
-    const autoBtn = $("#btnAutoToggle");
-    if (autoBtn) {
-      autoBtn.onclick = () => {
-        state.autoAdvance = !state.autoAdvance;
-        SafeStore.set('psy_pref_autoadvance', state.autoAdvance);
-        renderHUD();
-        playTone(660, 0.05);
-      };
-    }
-
     const menuBtn = $("#btnMenuFromGame");
     if (menuBtn) {
-      menuBtn.onclick = () => ScreenManager.showMenu();
+      // Dos toques para salir: un roce no puede tirar una guardia entera.
+      menuBtn.onclick = () => {
+        if (state.studyMode || state.exitArmed) return ScreenManager.showMenu();
+        state.exitArmed = true;
+        menuBtn.classList.add("btn-tool--armed");
+        menuBtn.textContent = "¿Salir?";
+        menuBtn.setAttribute("aria-label", "Pulsa otra vez para abandonar la guardia");
+        later(() => { state.exitArmed = false; renderHUD(); }, 2500);
+      };
     }
   }
 
@@ -1130,12 +1238,24 @@ const Game = (() => {
     target.classList.add("hint-used");
     target.disabled = true;
     target.setAttribute("aria-label", "Descartada por la pista");
+    const quote = $("#caseQuote");
+    if (quote) {
+      quote.innerHTML = quoteHtml(byRole("interconsulta"), pickLine("hint"));
+      quote.hidden = false;
+    }
     playTone(600, 0.05);
     renderHUD(); // Update buttons and coins
   }
 
+  // Cada vida de la misma guardia cuesta más que la anterior: comprarla vuelve
+  // a ser una decisión y no un trámite.
+  function lifeCost() {
+    return Math.round(GAME_CONFIG.costs.life * GAME_CONFIG.lifeCostGrowth ** state.shift.livesBought);
+  }
+
   function buyLife() {
-    if (state.studyMode || state.lives >= GAME_CONFIG.maxLives || !Economy.spend(GAME_CONFIG.costs.life)) return;
+    if (state.studyMode || state.lives >= GAME_CONFIG.maxLives || !Economy.spend(lifeCost())) return;
+    state.shift.livesBought++;
     state.lives++;
     playTone(880, 0.1);
     renderHUD();
@@ -1175,6 +1295,7 @@ const Game = (() => {
     if (!c) return "normal";
     if (c.case_type === "documento_educativo") return "flat"; // Documentos teóricos = línea plana tranquila (no animada)
     if (state.decompensated) return "tachy"; // Si está descompensado por error previo, taquicardia inmediata!
+    if (c.patient?.rhythm) return c.patient.rhythm;
     
     const id = String(c.case_id || "").toUpperCase();
     const title = String(c.title || c.display_title || "").toUpperCase();
@@ -1203,26 +1324,31 @@ const Game = (() => {
     root.classList.add("slide-up", "screen-transition");
 
     const c = state.current;
-    const sources = Array.isArray(c.source_chunks) ? c.source_chunks : [];
-    const text = sources.map(x => normalizeCaseText(x.text_content)).filter(Boolean).join("\n\n");
     const task = pickTask(c, state.currentTaskIndex);
-    const bodyText = text || task.instruction;
-    const { summary, details } = splitCaseText(bodyText);
+    const theory = isTheory(c);
+    const text = getCaseText(c);
     const questionText = normalizeCaseText(task.question || task.instruction);
-    const consequenceText = state.streak >= 3 && !state.studyMode ? NARRATIVE.consequence : "";
-    // "Basado en el texto…" con la historia plegada obligaba a responder a
-    // ciegas: si la pregunta alude al texto, la historia se abre sola.
-    const refersToText = /\b(texto|lectura|fragmento)\b/i.test(questionText);
+    const { story, ask } = splitPrompt(questionText);
+    // La viñeta va siempre a la vista: plegada, "Diagnóstico más probable:"
+    // había que contestarlo a ciegas.
+    const vignette = [theory ? "" : text, story].filter(Boolean).join(" ");
 
     const options = [
       { t: task.expected_answer, ok: true },
       ...(Array.isArray(task.distractors) ? task.distractors : []).map(d => ({ t: d, ok: false }))
     ];
     // Fisher–Yates: barajado uniforme (sort(random-0.5) sesga la posición de la correcta)
-    for (let i = options.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [options[i], options[j]] = [options[j], options[i]];
-    }
+    // El azar puro puede dejar la correcta en el mismo sitio muchas veces
+    // seguidas y parece un patrón: a la tercera se vuelve a barajar.
+    let okAt;
+    do {
+      for (let i = options.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [options[i], options[j]] = [options[j], options[i]];
+      }
+      okAt = options.findIndex(o => o.ok);
+    } while (options.length > 1 && lastOkSpots.length === 2 && lastOkSpots.every(p => p === okAt));
+    lastOkSpots = [...lastOkSpots, okAt].slice(-2);
 
     // Badge: número de paciente y, si el caso tiene varias, de pregunta.
     const tasksCount = c.tasks ? c.tasks.length : 1;
@@ -1230,12 +1356,16 @@ const Game = (() => {
     if (c.case_type === "documento_educativo") {
       progressBadge = "Lectura Didáctica";
     } else {
-      progressBadge = `Caso ${state.solvedCasesCount + 1}` +
-        (tasksCount > 1 ? ` · ${state.currentTaskIndex + 1}/${tasksCount}` : "");
+      progressBadge = `#${state.solvedCasesCount + 1}` +
+        (tasksCount > 1 ? ` · pregunta ${state.currentTaskIndex + 1}/${tasksCount}` : "");
     }
     // Transparencia: avisar cuando el caso no proviene del banco clínico real
     const isSynthetic = c.metadata?.is_real_data === false || String(c.case_id || "").startsWith("MODULAR_");
     if (isSynthetic) progressBadge += " · Sintético";
+    // Las preguntas más específicas pagan más, y se avisa antes de decidir.
+    const hardBadge = isHardCase(c)
+      ? `<div class="caseBadge caseBadge--hard">⭐ Difícil${isUntimed() ? "" : ` · +${GAME_CONFIG.hardReward} 🪙`}</div>`
+      : "";
 
     const ecgClass = getPatientEcgClass(c);
     const ecgSvg = `
@@ -1253,49 +1383,44 @@ const Game = (() => {
     const isUrgent = !!task.urgent;
     // La apuesta sólo existe donde hay algo en juego: nada de firmar notas en
     // modo estudio ni en una lectura didáctica.
-    const canSign = !state.studyMode && c.case_type !== "documento_educativo";
+    const canSign = !state.studyMode && c.case_type !== "documento_educativo" && isSignUnlocked();
+    const fromBoss = isBossQuestion(c);
     if (!canSign) state.signed = false;
     let presentLine = "";
     if (isUrgent) {
       presentLine = pickLine("decompensated");
-    } else if (state.currentTaskIndex === 0 && c.case_type !== "documento_educativo") {
+    } else if (state.currentTaskIndex === 0 && !fromBoss && c.case_type !== "documento_educativo") {
       presentLine = getResidentPresentLine(ecgClass);
     }
 
     root.innerHTML = `
       <div class="miami-card case-card ${isUrgent ? "case-card--critical" : ""}">
+        <!-- El título del caso nombra a menudo el diagnóstico: mientras se
+             decide sólo se dice quién es el paciente. -->
         <div class="caseHeader">
-          ${Avatars.patient(c.case_id, ecgClass)}
+          <div id="caseFace">${fromBoss ? Avatars.boss("thinking") : Avatars.patient(c.patient, ecgClass, isUrgent ? "shock" : "")}</div>
           <div class="caseHeader-main">
-            <div class="caseTitle">${escapeHtml(getCaseTitle(c))}</div>
-            <div class="caseHeader-meta">
-              ${ecgSvg}
-              <div class="caseBadge">${escapeHtml(progressBadge)}</div>
+            <div class="caseHeader-top">
+              <div class="caseTitle">${escapeHtml(fromBoss ? "El Dr. Celada pregunta" : (c.patient?.label || "Paciente"))}</div>
+              <div class="caseBadges">${hardBadge}<div class="caseBadge">${escapeHtml(progressBadge)}</div></div>
             </div>
+            ${fromBoss ? "" : ecgSvg}
+            <div class="residentQuote" id="caseQuote" aria-live="polite" ${presentLine ? "" : "hidden"}>${presentLine ? quoteHtml(res, presentLine) : ""}</div>
           </div>
         </div>
         ${isUrgent ? `
           <div class="case-alert" role="alert">
             <span class="case-alert-icon" aria-hidden="true">🚨</span>
-            <span class="case-alert-text">
-              <strong>El paciente se descompensó</strong>
-              Tu conducta anterior lo empeoró. Esta decisión es de rescate.
-            </span>
+            <span class="case-alert-text"><strong>El paciente se descompensó.</strong> Esta decisión es de rescate.</span>
           </div>` : ""}
-        
-        <details class="caseDetails" ${refersToText ? "open" : ""}>
-          <summary>📋 Ver Historia Clínica</summary>
-          <div class="caseBody" style="margin-top: 12px;">
-            ${escapeHtml(summary)}
-            ${details ? `<br><br>${escapeHtml(details)}` : ""}
-          </div>
-        </details>
-
-        ${presentLine ? `<div class="residentQuote">💬 <strong>${escapeHtml(res.title)} ${escapeHtml(res.name)}:</strong> “${escapeHtml(presentLine)}”</div>` : ""}
-        ${consequenceText ? `<div class="caseAside">${escapeHtml(consequenceText)}</div>` : ""}
+        ${vignette ? `<div class="caseBody">${escapeHtml(vignette)}</div>` : ""}
+        ${theory && text ? `
+        <details class="caseDetails" ${refersToText(questionText) ? "open" : ""}>
+          <summary>📖 Apunte de teoría</summary>
+          <div class="caseBody">${escapeHtml(text)}</div>
+        </details>` : ""}
+        <div class="caseQuestion">${escapeHtml(ask)}</div>
       </div>
-      
-      ${questionText ? `<div class="caseQuestion">${escapeHtml(questionText)}</div>` : ""}
       ${canSign ? `
         <button class="sign-toggle ${state.signed ? "sign-toggle--on" : ""}" id="btnSignNote"
                 aria-pressed="${state.signed}"
@@ -1356,6 +1481,8 @@ const Game = (() => {
     }
     renderHUD();
     renderCase();
+    // Sin esto la pregunta nueva nacía escondida bajo el marcador fijo.
+    window.scrollTo(0, 0);
     if (isUntimed()) {
       setUrgency(false, false);
     } else {
@@ -1368,7 +1495,10 @@ const Game = (() => {
   function prepareTimer() {
     // Dificultad logarítmica: cada acierto seguido recorta el reloj un poco menos.
     const reduction = Math.floor(Math.log2(state.streak + 1) * GAME_CONFIG.difficultyScale);
-    state.turnSeconds = Math.max(GAME_CONFIG.minTurnSeconds, GAME_CONFIG.baseTurnSeconds - reduction);
+    // El ritmo (lo que aprieta la racha) va aparte del tiempo de lectura.
+    state.paceSeconds = Math.max(GAME_CONFIG.minTurnSeconds, GAME_CONFIG.baseTurnSeconds - reduction);
+    state.turnSeconds = state.paceSeconds +
+      getReadingBonus(state.current, pickTask(state.current, state.currentTaskIndex));
     state.timeLeft = state.turnSeconds;
   }
 
@@ -1379,18 +1509,18 @@ const Game = (() => {
     // lo dijera. Se anuncia cuando el recorte acumulado llega a 3 s (avisar de
     // cada segundo era ruido); si la racha se rompe, el reloj vuelve a crecer
     // y la cuenta se reinicia en silencio.
-    if (state.turnSeconds > state.lastTurnSeconds) {
-      state.lastTurnSeconds = state.turnSeconds;
-    } else if (state.lastTurnSeconds - state.turnSeconds >= 3) {
-      floatReward(`⏱️ ${state.turnSeconds}s · la racha aprieta`, "clock");
-      state.lastTurnSeconds = state.turnSeconds;
+    if (state.paceSeconds > state.lastTurnSeconds) {
+      state.lastTurnSeconds = state.paceSeconds;
+    } else if (state.lastTurnSeconds - state.paceSeconds >= 3) {
+      floatReward(`⏱️ −${state.lastTurnSeconds - state.paceSeconds}s · la racha aprieta`, "clock");
+      state.lastTurnSeconds = state.paceSeconds;
     }
 
     state.timeLeft = state.turnSeconds;
     state.timerStart = Date.now();
-    state.residentWorried = false;
 
     state.timer = setInterval(() => {
+      if (document.hidden) return;
       const elapsed = (Date.now() - state.timerStart) / 1000;
       state.timeLeft = Math.max(0, state.turnSeconds - elapsed);
       const pct = Math.min(100, (state.timeLeft / state.turnSeconds) * 100);
@@ -1407,13 +1537,12 @@ const Game = (() => {
       const isCritical = state.timeLeft <= 5;
       setUrgency(isHot, isCritical);
 
-      // El residente se pone nervioso al entrar en la zona caliente y se
-      // recompone si compras tiempo. Sólo se escribe en la transición: el
-      // tick corre diez veces por segundo.
-      if (isHot !== state.residentWorried) {
-        state.residentWorried = isHot;
-        state.residentMood = isHot ? "worried" : "speaking";
-        Avatars.setMood($("#resBox"), state.residentMood);
+      // El residente presenta, piensa contigo y se pone nervioso al final.
+      // Sólo se escribe en la transición: el tick corre diez veces por segundo.
+      const mood = isHot ? "worried" : (pct <= 75 ? "thinking" : "speaking");
+      if (mood !== state.residentMood) {
+        state.residentMood = mood;
+        Avatars.setMood($("#resBox"), mood);
       }
 
       const track = b ? b.parentElement : null;
@@ -1455,7 +1584,6 @@ const Game = (() => {
     // No decidir no es equivocarse: el residente se queda preocupado, no en
     // shock, y el adscrito no se enoja por una decisión concreta.
     state.residentMood = "worried";
-    state.residentWorried = true;
 
     document.querySelectorAll(".option-btn").forEach(b => {
       b.disabled = true;
@@ -1492,7 +1620,6 @@ const Game = (() => {
     const overlay = $("#modalRoot");
     if (overlay) overlay.innerHTML = "";
 
-    state.resident = pickResident();
     // El residente entra presentando el caso, así que la pose es la de hablar:
     // el retrato acompaña a la frase que aparece justo debajo.
     state.residentMood = "speaking";
@@ -1523,6 +1650,10 @@ const Game = (() => {
       if (state.reviewMode) {
         queryFilters.includeCaseIds = state.failedCaseIds;
       }
+      // Los tres primeros pacientes son fáciles: se aprende el juego antes de
+      // que apriete. Si el jugador eligió dificultad, manda su elección.
+      const warmUp = !state.reviewMode && !state.studyMode && state.shift.cases < 3 && !state.filters.difficulty;
+      if (warmUp) queryFilters.difficulty = "facil";
       state.current = await CaseDB.pickRandomCase(queryFilters);
     } catch (err) {
       if (state.reviewMode) {
@@ -1549,6 +1680,7 @@ const Game = (() => {
       if (state.recentCases.length > 30) state.recentCases.length = 30;
     }
 
+    state.resident = pickResident(state.current);
     beginTask();
   }
 
@@ -1557,6 +1689,8 @@ const Game = (() => {
 
     if (hasMoreTasks()) {
       state.currentTaskIndex++;
+      // El rescate lo toma interconsulta, y se queda hasta cerrar el caso.
+      if (state.decompensated) state.resident = byRole("interconsulta");
       beginTask();
       return;
     }
@@ -1586,6 +1720,7 @@ const Game = (() => {
     const perfect = r.answered > 0 && r.correct === r.answered;
     const line = tier.lines[Math.floor(Math.random() * tier.lines.length)];
 
+    const flash = GAME_CONFIG.flashCount > 0;
     const bonus = tier.bonus;
     if (bonus > 0) Economy.add(bonus, Math.round(bonus / 2));
     const healed = !!tier.heal && state.lives < GAME_CONFIG.maxLives;
@@ -1635,27 +1770,147 @@ const Game = (() => {
           </div>
           ${healed ? `<div class="round-bonus round-bonus--heal">💖 <strong>Recuperas una vida.</strong></div>` : ""}
 
-          <button class="btn-action" id="btnRoundContinue" style="margin-top:16px;">Continuar la guardia</button>
+          ${flash ? `
+          ${voiceHtml("urgencias", "speaking", "flashStart",
+            `⚡ Ronda relámpago: ${GAME_CONFIG.flashCount} frases de ${GAME_CONFIG.flashSeconds} segundos. ¿Urgencia o puede esperar?`)}` : ""}
+          <button class="btn-action" id="btnRoundContinue" style="margin-top:16px;">${flash ? "⚡ ¡Vamos!" : "Continuar la guardia"}</button>
+          ${flash ? `<button class="btn-action btn-action--ghost" id="btnFlashSkip" data-esc style="margin-top:8px;">Saltar</button>` : ""}
         </div>
       </div>
     `;
 
     pushAchievements();
 
-    const continueBtn = $("#btnRoundContinue");
-    try { continueBtn.focus({ preventScroll: true }); } catch { /* navegadores viejos */ }
-    continueBtn.onclick = () => {
-      if (continueBtn.disabled) return; // Enter repetido no abre dos bloques
-      continueBtn.disabled = true;
+    const continueShift = () => {
       modal.innerHTML = "";
       state.round = { answered: 0, correct: 0, coins: 0, cases: 0, index: r.index + 1 };
       nextCase();
     };
+    bindContinue(() => flash ? startLightning(continueShift) : continueShift());
+    const skipBtn = $("#btnFlashSkip");
+    if (skipBtn) skipBtn.onclick = continueShift;
+  }
+
+  function bindContinue(fn) {
+    const btn = $("#btnRoundContinue");
+    try { btn.focus({ preventScroll: true }); } catch { /* navegadores viejos */ }
+    btn.onclick = () => {
+      if (btn.disabled) return; // Enter repetido no abre dos bloques
+      btn.disabled = true;
+      fn();
+    };
+  }
+
+  // --- RONDA RELÁMPAGO ---
+  // Cambio de ritmo tras el pase: frases de una línea, dos botones y sin
+  // castigo. Fallar no quita vidas ni racha; el porqué sólo se ve al fallar.
+  function shuffled(list) {
+    const a = [...list];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // Frases ya vistas en esta visita, para que dos rondas seguidas no se repitan.
+  const seenFlash = new Set();
+  function pickFlashItems() {
+    const n = GAME_CONFIG.flashCount;
+    // Cuántas urgencias tocan varía: si fuera fijo, la última se deduce.
+    const min = Math.floor(n / 3);
+    const urgentN = min + Math.floor(Math.random() * (n - 2 * min + 1));
+    const take = (key, count) => {
+      const pool = LIGHTNING[key];
+      if (pool.filter(f => !seenFlash.has(f.text)).length < count) pool.forEach(f => seenFlash.delete(f.text));
+      return shuffled(pool.filter(f => !seenFlash.has(f.text))).slice(0, count)
+        .map(f => ({ ...f, urgent: key === "urgent" }));
+    };
+    const items = shuffled([...take("urgent", urgentN), ...take("wait", n - urgentN)]);
+    items.forEach(f => seenFlash.add(f.text));
+    return items;
+  }
+
+  function startLightning(onDone) {
+    const modal = $("#modalRoot");
+    const host = byRole("urgencias");
+    const items = pickFlashItems();
+    const results = [];
+
+    const ask = () => {
+      const i = results.length;
+      const item = items[i];
+      let timer = null;
+      modal.innerHTML = `
+        <div class="modal">
+          <div class="modalCard flash-card">
+            <div class="avatar avatar--center" id="flashFace">${Avatars.resident(host.name, "speaking")}</div>
+            <div class="flash-dots" role="img" aria-label="Frase ${i + 1} de ${items.length}">
+              ${items.map((_, k) => `<span class="flash-dot ${k === i ? "flash-dot--now" : k < i ? (results[k] ? "flash-dot--ok" : "flash-dot--bad") : ""}"></span>`).join("")}
+            </div>
+            <div class="flash-bar" style="--flash-ms:${GAME_CONFIG.flashSeconds * 1000}ms"></div>
+            <div class="flash-text" aria-live="assertive">${escapeHtml(item.text)}</div>
+            <div class="flash-verdict" role="status"></div>
+            <div class="flash-actions">
+              <button class="flash-btn flash-btn--urgent" data-index="1" data-ok="${item.urgent ? 1 : 0}">🚨 Urgencia</button>
+              <button class="flash-btn flash-btn--wait" data-index="2" data-ok="${item.urgent ? 0 : 1}">🕒 Puede esperar</button>
+            </div>
+          </div>
+        </div>`;
+
+      const resolve = (btn) => {
+        clearTimeout(timer);
+        const ok = btn?.dataset.ok === "1";
+        results.push(ok);
+        document.querySelectorAll(".flash-btn").forEach(b => {
+          b.disabled = true;
+          if (b.dataset.ok === "1") b.classList.add("flash-btn--right");
+        });
+        $(".flash-bar").classList.add("flash-bar--stop");
+        Avatars.setMood($("#flashFace"), ok ? "ok" : "worried");
+        const verdict = $(".flash-verdict");
+        verdict.classList.add(ok ? "flash-verdict--ok" : "flash-verdict--bad");
+        verdict.textContent = ok ? `+${GAME_CONFIG.flashReward} 🪙` : `${btn ? "" : "⏰ "}${item.why}`;
+        if (ok) Economy.add(GAME_CONFIG.flashReward, GAME_CONFIG.flashReward);
+        if (state.soundEnabled) playSequence(ok ? [784, 1175] : [294, 220], 0.06, 0.1);
+        later(results.length < items.length ? ask : finish, ok ? 650 : 2000);
+      };
+      const timeUp = () => {
+        // Una llamada no cuenta como fallo: se espera a que vuelva.
+        if (document.hidden) timer = later(timeUp, 1000);
+        else resolve(null);
+      };
+      timer = later(timeUp, GAME_CONFIG.flashSeconds * 1000);
+      document.querySelectorAll(".flash-btn").forEach(b => { b.onclick = () => resolve(b); });
+    };
+
+    const finish = () => {
+      const hits = results.filter(Boolean).length;
+      const all = hits === items.length;
+      const good = hits * 2 >= items.length;
+      const coins = hits * GAME_CONFIG.flashReward;
+      state.shift.coins += coins;
+      pushAchievements();
+      if (all && state.soundEnabled) playSequence([523, 659, 784, 1046], 0.08, 0.16);
+      modal.innerHTML = `
+        <div class="modal">
+          <div class="modalCard flash-card">
+            <div class="avatar avatar--center">${Avatars.resident(host.name, all ? "streak" : good ? "ok" : "exhausted")}</div>
+            <div class="flash-score">${hits}/${items.length}</div>
+            ${coins ? `<div class="flash-score-coins">+${coins} 🪙</div>` : ""}
+            <div class="flash-score-label">${quoteHtml(host, pickLine(good ? "flashGood" : "flashBad"))}</div>
+            <button class="btn-action" id="btnRoundContinue" style="margin-top:16px;">Continuar la guardia</button>
+          </div>
+        </div>`;
+      bindContinue(onDone);
+    };
+
+    ask();
   }
 
   // Botones "Siguiente" / "Ver explicación" y auto-avance, comunes al
   // feedback de respuesta y al de tiempo agotado.
-  function bindFeedbackControls(root) {
+  function bindFeedbackControls(root, autoOk) {
     const timerBar = $("#feedbackTimerBar");
     const panel = root.querySelector(".feedback-overlay");
     let done = false;
@@ -1673,9 +1928,13 @@ const Game = (() => {
       }, 180);
     };
 
-    const useAutoAdvance = state.autoAdvance && !isUntimed();
+    // Sólo un acierto avanza solo, y con tiempo para leerlo (unas 4 palabras
+    // por segundo). Un error es la lección: espera a que el jugador la cierre.
+    const useAutoAdvance = autoOk && state.autoAdvance && !isUntimed();
+    const words = countWords(root.querySelector(".feedback-reason")?.textContent);
+    const delay = Math.max(GAME_CONFIG.advanceDelayMs, 1500 + words * 250);
     if (timerBar) {
-      if (useAutoAdvance) timerBar.style.setProperty("--advance-ms", `${GAME_CONFIG.advanceDelayMs}ms`);
+      if (useAutoAdvance) timerBar.style.setProperty("--advance-ms", `${delay}ms`);
       else timerBar.style.display = "none";
     }
 
@@ -1697,8 +1956,15 @@ const Game = (() => {
     }
 
     if (useAutoAdvance) {
-      state.recentFeedbackTimer = later(advance, GAME_CONFIG.advanceDelayMs);
+      state.recentFeedbackTimer = later(advance, delay);
     }
+  }
+
+  // La cara de quien preguntó: el efecto de la decisión se ve antes de leerse.
+  function feedbackFace(mood) {
+    return `<div class="feedback-face">${isBossQuestion(state.current)
+      ? Avatars.boss(mood === "ok" ? "ok" : mood === "exhausted" ? "worried" : "angry")
+      : Avatars.patient(state.current?.patient, getPatientEcgClass(state.current), mood)}</div>`;
   }
 
   // Bloque desplegable común: rationale completo, take-home y "¿por qué no?".
@@ -1732,7 +1998,7 @@ const Game = (() => {
     const res = state.resident || ROSTER[0];
     const rw = state.lastReward;
     const wasSigned = !!(rw && rw.signed);
-    const reactLine = state.justRescued
+    const reactLine = isBossQuestion(state.current) ? "" : state.justRescued
       ? pickLine("rescued")
       : (wasSigned
         ? pickLine(ok ? "okSigned" : "errorSigned")
@@ -1744,7 +2010,7 @@ const Game = (() => {
     if (rw && (rw.coins > 0 || rw.fine > 0)) {
       const parts = [];
       if (rw.coins > 0) {
-        parts.push(`<span class="reward-chip">+${rw.base} base</span>`);
+        parts.push(`<span class="reward-chip ${rw.hard ? "reward-chip--sign" : ""}">+${rw.base} ${rw.hard ? "⭐ difícil" : "base"}</span>`);
         if (rw.speed > 0) {
           parts.push(`<span class="reward-chip ${rw.fast ? "reward-chip--fast" : ""}">+${rw.speed} rapidez</span>`);
         }
@@ -1776,12 +2042,18 @@ const Game = (() => {
     root.innerHTML = `
       <div class="feedback-overlay feedback-overlay--${tone} show" role="status" aria-live="assertive">
         <div class="feedback-header">
-          <div class="feedback-icon" aria-hidden="true">${headerIcon}</div>
-          <div class="feedback-status feedback-status--${tone}">${headerText}</div>
+          ${feedbackFace(ok ? (state.justRescued ? "streak" : "ok") : (state.decompensated ? "shock" : "worried"))}
+          <div class="feedback-header-text">
+            <div class="feedback-status feedback-status--${tone}">${headerIcon} ${headerText}</div>
+            ${reactLine ? `<div class="feedback-resident">${escapeHtml(res.title)} ${escapeHtml(res.name)}: “${escapeHtml(reactLine)}”</div>` : ""}
+          </div>
         </div>
         ${consequenceNote}
         ${rewardStrip}
-        ${reactLine ? `<div class="feedback-resident">${escapeHtml(res.title)} ${escapeHtml(res.name)}: “${escapeHtml(reactLine)}”</div>` : ""}
+        ${ok ? "" : `
+        <div class="feedback-label">Respuesta correcta</div>
+        <div class="modalFeedback feedback-answer">${escapeHtml(task.expected_answer)}</div>
+        ${details.isSpecific ? `<div class="feedback-label">Por qué no la tuya</div>` : ""}`}
         <div class="modalFeedback feedback-reason">${escapeHtml(details.reason || brief)}</div>
         ${renderExpandedFeedback(details, whyNotList)}
 
@@ -1794,7 +2066,7 @@ const Game = (() => {
       </div>
     `;
 
-    bindFeedbackControls(root);
+    bindFeedbackControls(root, ok);
   }
 
   function consequenceHtml() {
@@ -1829,11 +2101,13 @@ const Game = (() => {
     root.innerHTML = `
       <div class="feedback-overlay feedback-overlay--timeout show" role="status" aria-live="assertive">
         <div class="feedback-header">
-          <div class="feedback-icon" aria-hidden="true">⏰</div>
-          <div class="feedback-status feedback-status--timeout">TIEMPO AGOTADO</div>
+          ${feedbackFace("exhausted")}
+          <div class="feedback-header-text">
+            <div class="feedback-status feedback-status--timeout">⏰ TIEMPO AGOTADO</div>
+            ${timeoutLine ? `<div class="feedback-resident">${escapeHtml(res.title)} ${escapeHtml(res.name)}: “${escapeHtml(timeoutLine)}”</div>` : ""}
+          </div>
         </div>
         ${consequenceHtml()}
-        ${timeoutLine ? `<div class="feedback-resident">${escapeHtml(res.title)} ${escapeHtml(res.name)}: “${escapeHtml(timeoutLine)}”</div>` : ""}
         <div class="feedback-label">Respuesta correcta</div>
         <div class="modalFeedback feedback-answer">${escapeHtml(task.expected_answer)}</div>
         <div class="modalFeedback feedback-rationale">${escapeHtml(brief)}</div>
@@ -1848,7 +2122,7 @@ const Game = (() => {
       </div>
     `;
 
-    bindFeedbackControls(root);
+    bindFeedbackControls(root, false);
   }
 
   function handleDeath() {
@@ -1887,16 +2161,17 @@ const Game = (() => {
         state.maxStreak = Math.max(state.maxStreak, state.streak);
 
         const mult = getStreakMultiplier(state.streak);
-        const base = GAME_CONFIG.baseReward;
+        const hard = isHardCase(state.current);
+        const base = hard ? GAME_CONFIG.hardReward : GAME_CONFIG.baseReward;
         let coins = Math.round((base + speed.coins) * mult);
-        let xp = Math.round(GAME_CONFIG.baseXP * mult);
+        let xp = Math.round((hard ? GAME_CONFIG.hardXP : GAME_CONFIG.baseXP) * mult);
         if (signed) {
           coins *= 2;
           xp = Math.round(xp * 1.5);
         }
         Economy.add(coins, xp);
 
-        state.lastReward = { base, speed: speed.coins, mult, signed, coins, xp, fine: 0, fast: speed.fast };
+        state.lastReward = { base, hard, speed: speed.coins, mult, signed, coins, xp, fine: 0, fast: speed.fast };
         state.round.answered++; state.round.correct++; state.round.coins += coins;
         state.shift.answered++; state.shift.correct++; state.shift.coins += coins;
         if (speed.fast) state.shift.fast++;
@@ -1977,14 +2252,34 @@ const Game = (() => {
     later(() => showSmartFeedback(ok, task, selectedText), GAME_CONFIG.modalDelayMs);
   }
 
+  // Contestar una llamada no debe costar una vida: con la app en segundo plano
+  // el reloj se detiene y al volver sigue donde iba.
+  let hiddenAt = 0;
+  function onVisibilityChange() {
+    if (document.hidden) {
+      hiddenAt = Date.now();
+    } else if (hiddenAt) {
+      state.timerStart += Date.now() - hiddenAt;
+      hiddenAt = 0;
+    }
+  }
+
   function init() {
+    new MutationObserver(syncModal).observe($("#modalRoot"), { childList: true });
     ScreenManager.showMenu();
+    document.addEventListener("visibilitychange", onVisibilityChange);
     window.addEventListener("keydown", (e) => {
       // Ctrl+1 cambia de pestaña, no responde un caso. Y una tecla mantenida
       // no debe saltar feedback y pase de visita de un tirón.
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
       const tag = e.target && e.target.tagName;
       if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
+
+      // Esc cierra el modal por su salida natural: saltar o volver al menú.
+      if (e.key === "Escape") {
+        document.querySelector("#modalRoot [data-esc]")?.click();
+        return;
+      }
 
       // Enter/Espacio avanza la retroalimentación o cierra el pase de visita.
       // Si el foco está en otro botón (p. ej. "Ver explicación"), manda ese.
@@ -2008,7 +2303,8 @@ const Game = (() => {
       }
 
       if (/^[1-9]$/.test(e.key)) {
-        const b = document.querySelector(`.option-btn[data-index="${e.key}"]`);
+        const inFlash = document.querySelector(".flash-btn");
+        const b = document.querySelector(`${inFlash ? ".flash-btn" : ".option-btn"}[data-index="${e.key}"]`);
         if (b && !b.disabled) b.click();
       }
     });

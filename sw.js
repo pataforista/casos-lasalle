@@ -5,7 +5,7 @@
    - Limpieza de caches: borra TODO lo que no sea el cache actual
    ============================================================================ */
 
-   const CACHE_VERSION = "psycase-v1.8.5";
+   const CACHE_VERSION = "psycase-v1.16.2";
    const CACHE_NAME = `psycase-${CACHE_VERSION}`;
    
    const APP_SHELL = [
@@ -41,7 +41,9 @@
      "./assets/sprites/valdez_atlas.png",
      "./assets/sprites/pac1_atlas.png",
      "./assets/sprites/pac2_atlas.png",
-     "./assets/sprites/pac3_atlas.png"
+     "./assets/sprites/pac3_atlas.png",
+     "./assets/sprites/pac4_atlas.png",
+     "./assets/sprites/pac5_atlas.png"
    ];
    
    /* ----------------------------- INSTALL ----------------------------- */

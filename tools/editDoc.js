@@ -43,37 +43,66 @@ const SPRITES = path.join(ROOT, "assets/sprites");
 const CONFIG_FIELDS = [
   { key: "maxLives",         label: "Vidas al empezar",                         min: 1,   max: 9,     int: true,  hint: "Entre 1 y 9." },
   { key: "startCoins",       label: "Monedas de un jugador nuevo",              min: 0,   max: 5000,  int: true,  hint: "Sólo afecta a quien juega por primera vez." },
-  { key: "baseTurnSeconds",  label: "Segundos por pregunta",                    min: 10,  max: 300,   int: true,  hint: "Reloj completo, sin racha." },
+  { key: "baseTurnSeconds",  label: "Segundos por pregunta",                    min: 10,  max: 300,   int: true,  hint: "Reloj completo, sin racha. Los casos largos suman tiempo de lectura (hasta 30 s)." },
   { key: "minTurnSeconds",   label: "Segundos mínimos con racha larga",         min: 5,   max: 300,   int: true,  hint: "La racha nunca baja el reloj de aquí." },
   { key: "difficultyScale",  label: "Cuánto aprieta la racha al reloj",         min: 0,   max: 20,    int: false, hint: "0 = la racha no acorta el reloj. 4,5 = actual." },
-  { key: "advanceDelayMs",   label: "Milisegundos antes del avance automático", min: 1000, max: 20000, int: true, hint: "3500 = 3,5 segundos para leer la retroalimentación." },
+  { key: "advanceDelayMs",   label: "Milisegundos antes del avance automático", min: 1000, max: 20000, int: true, hint: "Mínimo tras un acierto; los textos largos esperan más. Tras un error el juego nunca avanza solo." },
   { key: "modalDelayMs",     label: "Pausa antes de mostrar la retroalimentación (ms)", min: 0, max: 3000, int: true, hint: "Deja ver qué opción era la correcta." },
   { key: "baseReward",       label: "Monedas por acierto",                      min: 0,   max: 1000,  int: true,  hint: "Antes de bonos." },
   { key: "baseXP",           label: "Experiencia por acierto",                  min: 0,   max: 1000,  int: true,  hint: "La experiencia sube el rango (R1 → LEYENDA)." },
+  { key: "hardReward",       label: "Monedas por acierto en pregunta difícil",  min: 0,   max: 1000,  int: true,  hint: "Sustituye a las monedas por acierto en los casos marcados «difícil» (los más específicos)." },
+  { key: "hardXP",           label: "Experiencia por acierto en pregunta difícil", min: 0, max: 1000, int: true,  hint: "Sustituye a la experiencia por acierto en los casos «difícil»." },
   { key: "speedBonusMax",    label: "Bono máximo por rapidez",                  min: 0,   max: 1000,  int: true,  hint: "Monedas extra si respondes con el reloj intacto." },
   { key: "fastThreshold",    label: "Reloj restante para contar como reflejo",  min: 0,   max: 1,     int: false, hint: "Entre 0 y 1. 0,6 = con el 60 % del reloj aún por gastar." },
   { key: "streakStep",       label: "Aciertos seguidos para subir el multiplicador", min: 1, max: 20, int: true, hint: "Cada escalón suma ×0,5." },
   { key: "maxMultiplier",    label: "Multiplicador máximo",                     min: 1,   max: 10,    int: false, hint: "3 = la racha triplica como mucho." },
   { key: "signFine",         label: "Multa por firmar una nota equivocada",     min: 0,   max: 1000,  int: true,  hint: "Firmar dobla lo ganado si aciertas." },
   { key: "casesPerRound",    label: "Pacientes por pase de visita",             min: 1,   max: 50,    int: true,  hint: "Cada cuántos pacientes evalúa el Dr. Celada." },
+  { key: "flashCount",       label: "Frases por ronda relámpago",               min: 0,   max: 20,    int: true,  hint: "Van después de cada pase de visita. 0 = sin ronda relámpago." },
+  { key: "flashSeconds",     label: "Segundos por frase relámpago",             min: 2,   max: 60,    int: true,  hint: "Fallar no quita vidas ni racha." },
+  { key: "flashReward",      label: "Monedas por acierto relámpago",            min: 0,   max: 1000,  int: true,  hint: "" },
   { key: "costs.hint",       label: "Precio de la pista",                       min: 0,   max: 1000,  int: true,  hint: "Descarta una opción incorrecta." },
-  { key: "costs.life",       label: "Precio de una vida",                       min: 0,   max: 5000,  int: true,  hint: "" },
+  { key: "costs.life",       label: "Precio de una vida",                       min: 0,   max: 5000,  int: true,  hint: "La primera de cada guardia." },
+  { key: "lifeCostGrowth",   label: "Cuánto se encarece cada vida en la misma guardia", min: 1, max: 10, int: false, hint: "2 = cada vida cuesta el doble que la anterior (100, 200, 400). 1 = siempre igual. En la guardia siguiente vuelve al precio inicial." },
   { key: "costs.time",       label: "Precio del tiempo extra",                  min: 0,   max: 1000,  int: true,  hint: "" },
-  { key: "timeBoostSeconds", label: "Segundos que compra el tiempo extra",      min: 5,   max: 300,   int: true,  hint: "" }
+  { key: "timeBoostSeconds", label: "Segundos que compra el tiempo extra",      min: 5,   max: 300,   int: true,  hint: "" },
+  { key: "rankXP.R2",        label: "Experiencia para ser R2",                  min: 1,   max: 1000000, int: true, hint: "Nadie pierde un rango que ya tenía." },
+  { key: "rankXP.R3",        label: "Experiencia para ser R3",                  min: 1,   max: 1000000, int: true, hint: "" },
+  { key: "rankXP.JEFE",      label: "Experiencia para ser JEFE",                min: 1,   max: 1000000, int: true, hint: "" },
+  { key: "rankXP.LEYENDA",   label: "Experiencia para ser LEYENDA",             min: 1,   max: 1000000, int: true, hint: "" }
 ];
 
 const LINE_GROUPS = [
   { key: "presentNormal", label: "Presenta un paciente estable" },
   { key: "presentTachy",  label: "Presenta un paciente agitado" },
   { key: "presentBrady",  label: "Presenta un paciente hipoactivo" },
+  { key: "presentHard",   label: "Interconsulta: presenta un caso difícil" },
+  { key: "hint",          label: "Interconsulta: da una pista" },
   { key: "ok",            label: "Tras un acierto" },
   { key: "okStreak",      label: "Tras un acierto en racha (3 o más)" },
   { key: "okSigned",      label: "Tras acertar con la nota firmada" },
   { key: "error",         label: "Tras un error" },
   { key: "errorSigned",   label: "Tras fallar con la nota firmada" },
   { key: "timeout",       label: "Cuando se agota el reloj" },
-  { key: "decompensated", label: "Cuando el paciente se descompensa" },
-  { key: "rescued",       label: "Cuando el paciente se estabiliza" }
+  { key: "decompensated", label: "Interconsulta: el paciente se descompensa" },
+  { key: "rescued",       label: "Interconsulta: el paciente se estabiliza" },
+  { key: "flashStart",    label: "Urgencias: abre la ronda relámpago" },
+  { key: "flashGood",     label: "Urgencias: tras una buena ronda" },
+  { key: "flashBad",      label: "Urgencias: tras una ronda floja" },
+  { key: "record",        label: "Urgencias: celebra un récord de guardia" },
+  { key: "reviewMistakes", label: "Interconsulta: presenta los errores al cerrar la guardia" },
+  { key: "reviewDone",    label: "Interconsulta: al terminar el repaso" }
+];
+
+// Papeles fijos: uno y sólo un residente por papel.
+const ROLES = {
+  urgencias: "presenta a los pacientes agitados y dirige la ronda relámpago",
+  interconsulta: "presenta los casos difíciles, da las pistas y entra al rescate cuando el paciente se descompensa"
+};
+
+const FLASH_GROUPS = [
+  { key: "urgent", label: "Es urgencia" },
+  { key: "wait",   label: "Puede esperar" }
 ];
 
 // Nombres amables para las poses del sprite y el color del pase de visita.
@@ -98,7 +127,7 @@ function readContent() {
   const ctx = {};
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(CONTENT, "utf8") +
-    ";this.out={GAME_CONFIG,NARRATIVE,BOSS_ROUNDS,ROSTER,RESIDENT_LINES};", ctx);
+    ";this.out={GAME_CONFIG,NARRATIVE,BOSS_ROUNDS,ROSTER,RESIDENT_LINES,LIGHTNING,REFLECTIONS};", ctx);
   return JSON.parse(JSON.stringify(ctx.out));
 }
 
@@ -195,10 +224,15 @@ function exportDoc(content, cases, notes) {
   o.push("");
   o.push("Cada bloque es un residente. Para añadir uno, copia un bloque entero: el sprite debe existir en `assets/sprites/`.");
   o.push("");
+  o.push("Dos residentes llevan **Papel** y son las voces centrales de la guardia. Cada papel debe tenerlo exactamente una persona:");
+  o.push("");
+  for (const [k, v] of Object.entries(ROLES)) o.push(`  - ${k}: ${v}.`);
+  o.push("");
   for (const r of content.ROSTER) {
     o.push(`### ${r.title} ${r.name}`);
     o.push(`- **Frase propia:** ${r.signature}`);
     o.push(`- **Sprite:** ${r.sprite}`);
+    if (r.role) o.push(`- **Papel:** ${r.role}`);
     o.push("");
   }
 
@@ -234,11 +268,32 @@ function exportDoc(content, cases, notes) {
   o.push(`  - Colores posibles: ${Object.keys(TONES).join(", ")}.`);
   o.push("");
 
+  // 5.1 Ronda relámpago
+  o.push("<!-- sección: relampago -->");
+  o.push("## 5.1 Ronda relámpago: ¿urgencia o puede esperar?");
+  o.push("");
+  o.push("Una frase por línea: `- situación | por qué`. La situación se lee en 6 segundos, así que corta. El porqué sólo se ve al fallar.");
+  o.push("");
+  for (const g of FLASH_GROUPS) {
+    o.push(`### ${g.label} <!-- ${g.key} -->`);
+    for (const f of content.LIGHTNING[g.key]) o.push(`- ${f.text} | ${f.why}`);
+    o.push("");
+  }
+
+  // 5.2 Pregunta final
+  o.push("<!-- sección: reflexion -->");
+  o.push("## 5.2 Pregunta final del Dr. Celada");
+  o.push("");
+  o.push("Sale una al azar al cerrar la guardia, sin puntos ni respuesta correcta. `{caso}` se sustituye por el título del último caso fallado.");
+  o.push("");
+  for (const q of content.REFLECTIONS) o.push(`- ${q}`);
+  o.push("");
+
   // 6. Casos
   o.push("<!-- sección: casos -->");
   o.push("## 6. Casos: título y dificultad");
   o.push("");
-  o.push("El título es lo primero que ve el jugador. **No debe nombrar el diagnóstico si el diagnóstico es la respuesta.** Los casos con ⚠️ tienen palabras del título que también aparecen en la respuesta esperada: revísalos primero.");
+  o.push("El título ya **no se ve mientras se decide**: el juego muestra sólo quién es el paciente, y el título aparece al final, en la lista «Para repasar». Puede nombrar el diagnóstico sin regalar nada. El ⚠️ sólo recuerda que comparte palabras con la respuesta.");
   o.push("");
   o.push(`Dificultades posibles: ${Object.keys(DIFFICULTIES).join(", ")}.`);
   o.push("");
@@ -289,7 +344,7 @@ function parseDoc(text) {
     if (current) sections[current].push({ text: raw, no: i + 1 });
   });
 
-  for (const s of ["ajustes", "briefing", "residentes", "frases", "pase", "casos"]) {
+  for (const s of ["ajustes", "briefing", "residentes", "frases", "pase", "relampago", "reflexion", "casos"]) {
     if (!sections[s]) errors.push(`falta la marca <!-- sección: ${s} -->. No borres los comentarios que separan las secciones.`);
   }
   if (errors.length) throw new DocError(errors.join("\n"));
@@ -383,14 +438,21 @@ function parseDoc(text) {
         r.sprite = text1(f);
         if (!/^[\w-]+_atlas\.png$/.test(r.sprite)) fail(f.no, "el sprite debe llamarse `nombre_atlas.png`.");
         else if (!fs.existsSync(path.join(SPRITES, r.sprite))) fail(f.no, `no existe assets/sprites/${r.sprite}.`);
-      } else fail(ln.no, "en un residente sólo valen «Frase propia» y «Sprite».");
+      } else if (label === "papel") {
+        r.role = f.value.toLowerCase();
+        if (!ROLES[r.role]) fail(f.no, `papel desconocido «${f.value}». Posibles: ${Object.keys(ROLES).join(", ")}.`);
+      } else fail(ln.no, "en un residente sólo valen «Frase propia», «Sprite» y «Papel».");
     }
     if (!r.signature) fail(b.no, `${b.title}: falta «Frase propia».`);
     if (!r.sprite) fail(b.no, `${b.title}: falta «Sprite».`);
     if (roster.some(x => x.name === r.name)) fail(b.no, `hay dos residentes llamados ${r.name}.`);
     roster.push(r);
   }
-  if (roster.length < 2) errors.push("Residentes: hacen falta al menos dos (el juego evita repetir el del caso anterior).");
+  for (const role of Object.keys(ROLES)) {
+    const n = roster.filter(x => x.role === role).length;
+    if (n !== 1) errors.push(`Residentes: el papel «${role}» debe tenerlo exactamente una persona; ahora lo tienen ${n}.`);
+  }
+  if (roster.filter(x => !x.role).length < 2) errors.push("Residentes: hacen falta al menos dos sin papel (el juego evita repetir el del caso anterior).");
 
   // 4. Frases
   const residentLines = {};
@@ -436,6 +498,26 @@ function parseDoc(text) {
   tiers.sort((a, b) => (b.min ?? 0) - (a.min ?? 0));
   if (!tiers.some(t => t.min === 0)) errors.push("Pase de visita: tiene que haber un nivel con «Desde: 0 %», si no un bloque malo no tendría evaluación.");
 
+  // 5.1 Ronda relámpago
+  const lightning = {};
+  for (const b of blocks(sections.relampago)) {
+    if (!FLASH_GROUPS.some(g => g.key === b.key)) { fail(b.no, `grupo relámpago desconocido: «${b.title}». No borres el comentario del título.`); continue; }
+    lightning[b.key] = [];
+    for (const ln of b.lines) {
+      if (!isBullet(ln)) continue;
+      const [text, why, ...rest] = ln.text.replace(/^-\s+/, "").split("|").map(x => x.trim());
+      if (!text || !why || rest.length) fail(ln.no, "formato esperado: `- situación | por qué`.");
+      else lightning[b.key].push({ text, why });
+    }
+  }
+  for (const g of FLASH_GROUPS) {
+    if ((lightning[g.key] || []).length < config.flashCount) errors.push(`Ronda relámpago: «${g.label}» necesita al menos ${config.flashCount} frases.`);
+  }
+
+  // 5.2 Pregunta final
+  const reflections = sections.reflexion.filter(isBullet).map(ln => ln.text.replace(/^-\s+/, "").trim()).filter(Boolean);
+  if (!reflections.length) errors.push("Pregunta final: hace falta al menos una.");
+
   // 6. Casos
   const cases = {};
   for (const b of blocks(sections.casos)) {
@@ -467,7 +549,9 @@ function parseDoc(text) {
       NARRATIVE: narrative,
       BOSS_ROUNDS: tiers,
       ROSTER: roster,
-      RESIDENT_LINES: Object.fromEntries(LINE_GROUPS.map(g => [g.key, residentLines[g.key]]))
+      RESIDENT_LINES: Object.fromEntries(LINE_GROUPS.map(g => [g.key, residentLines[g.key]])),
+      LIGHTNING: Object.fromEntries(FLASH_GROUPS.map(g => [g.key, lightning[g.key]])),
+      REFLECTIONS: reflections
     },
     cases,
     notes
@@ -496,6 +580,10 @@ const BOSS_ROUNDS = ${js(content.BOSS_ROUNDS)};
 const ROSTER = ${js(content.ROSTER)};
 
 const RESIDENT_LINES = ${js(content.RESIDENT_LINES)};
+
+const LIGHTNING = ${js(content.LIGHTNING)};
+
+const REFLECTIONS = ${js(content.REFLECTIONS)};
 `;
 }
 

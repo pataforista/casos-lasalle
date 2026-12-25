@@ -712,6 +712,10 @@ const Generator = (() => {
     const story = `Paciente de ${age}, ${name}, se encuentra ${context}. Presenta el siguiente cuadro: "${selectedSymptoms}"\n\n[Datos Clínicos/Paraclínicos] ${labText}`;
 
     const taskData = mod.tasks.licenciatura;
+    const isFemale = /a$/i.test(name.split(" ")[0]);
+    const years = parseInt(age, 10);
+    const sprite = years >= 60 ? (isFemale ? "anciana" : "anciano")
+      : isFemale ? "mujer" : (years < 25 ? "joven" : "hombre");
 
     return {
       case_id: `MODULAR_${mod.type}_${Date.now()}_${Math.floor(Math.random()*1000)}`,
@@ -721,6 +725,7 @@ const Generator = (() => {
       educational_level: "licenciatura",
       difficulty: difficulty,
       case_type: "razonamiento_clinico",
+      patient: { sprite, label: `${name}, ${age}` },
       metadata: { is_real_data: false, module_type: mod.type },
       source_chunks: [
         { 

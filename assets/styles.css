@@ -2474,3 +2474,231 @@ summary:focus-visible {
   outline: 2px solid var(--miami-cyan);
   outline-offset: 2px;
 }
+
+/* ============================================================================
+   Menos carga, más paciente
+   Objetivo: en un teléfono de 390×844 caben a la vez el reloj, el caso, la
+   pregunta y las cuatro opciones. Va al final a propósito: ajusta lo anterior.
+   ============================================================================ */
+
+/* Los retratos reaccionan y se calman: moverse sin parar junto a un texto que
+   hay que leer distrae. */
+.kawaii-avatar { animation-iteration-count: 2; }
+.bounce { animation-duration: 0.7s; }
+
+/* `scale` va aparte de `transform`, que ya lo usa la respiración. */
+.kawaii-avatar--child .sprite-frame {
+  scale: 0.8;
+  transform-origin: 50% 100%;
+}
+
+.avatar--center { display: flex; justify-content: center; }
+.avatar--center .kawaii-avatar { width: 84px; height: 84px; }
+
+/* --- Menú --- */
+.crew-strip { display: flex; justify-content: center; align-items: center; gap: 12px; }
+.crew-lead { display: grid; justify-items: center; font-size: 12px; line-height: 1.3; color: var(--ink-2); }
+.crew-lead strong { margin-top: 4px; font-size: 13px; color: var(--ink-1); }
+.crew-strip .crew-lead .kawaii-avatar { width: 72px; height: 72px; border-radius: 18px; }
+.crew-strip > .kawaii-avatar { opacity: 0.7; }
+.crew-strip .kawaii-avatar { width: 48px; height: 48px; border-radius: 14px; }
+
+.menu-details > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.menu-details > summary::-webkit-details-marker { display: none; }
+.menu-details > summary::after { content: "▼"; font-size: 9px; color: var(--ink-3); }
+.menu-details[open] > summary::after { content: "▲"; }
+.menu-details[open] > summary { margin-bottom: 10px; }
+
+.menu-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.menu-check input { width: 20px; height: 20px; flex: none; accent-color: var(--miami-pink); }
+.menu-check small { color: rgba(244, 244, 248, 0.6); }
+
+/* --- Marcador --- */
+.hud-card { gap: 8px; padding: 12px 12px 10px; margin-bottom: 8px; }
+.hud-actions { flex-wrap: nowrap; }
+.hud-actions .hud-help-group {
+  flex: 1 1 0;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+}
+.btn-help { min-height: 44px; padding: 4px 6px; }
+.btn-tool { width: 44px; height: 44px; }
+.btn-tool--armed {
+  width: auto;
+  padding: 0 12px;
+  font-weight: 800;
+  font-size: 13px;
+  color: #fff;
+  background: rgba(255, 0, 85, 0.55);
+}
+
+/* --- Caso: el paciente es el protagonista --- */
+.case-card { padding: 12px 14px; margin-bottom: 8px; }
+.caseHeader { flex-wrap: nowrap; align-items: center; gap: 12px; }
+.caseHeader .kawaii-avatar { width: 72px; height: 72px; border-radius: 16px; }
+.caseHeader-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.caseHeader .caseTitle { width: auto; font-size: 15px; color: var(--ink-1); }
+.caseHeader .caseBadge { padding: 3px 9px; font-size: 11px; letter-spacing: 0.3px; text-transform: none; }
+.caseBadges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+.caseHeader .caseBadge--hard { color: #ffd700; border-color: rgba(255, 215, 0, 0.45); }
+.caseHeader .ecg-svg { display: block; width: 100%; height: 16px; margin: 2px 0; }
+.caseHeader .residentQuote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.case-card .case-alert { margin: 10px 0 0; padding: 8px 12px; }
+.case-card > .caseBody {
+  margin-top: 10px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: rgba(244, 244, 248, 0.88);
+}
+.caseDetails { margin-top: 10px; padding-top: 6px; }
+.caseDetails summary { min-height: 32px; display: flex; align-items: center; }
+.caseDetails .caseBody { font-size: 14.5px; line-height: 1.5; }
+
+/* La pregunta cierra la misma tarjeta: una sola cosa que leer, de arriba abajo. */
+.case-card .caseQuestion {
+  margin: 10px 0 0;
+  padding: 0 0 0 12px;
+  background: none;
+  border: 0;
+  border-left: 3px solid var(--miami-pink);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  animation: none;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.sign-toggle { margin: 0 0 8px; padding: 5px 12px; min-height: 44px; }
+.sign-toggle-icon { font-size: 18px; }
+.sign-toggle-text { flex-direction: row; align-items: baseline; flex-wrap: wrap; column-gap: 8px; }
+
+.options { gap: 8px; }
+.option-btn { font-family: inherit; padding: 10px 12px; gap: 12px; }
+.option-text { line-height: 1.3; }
+
+/* --- Retroalimentación: cara, veredicto y lección --- */
+.feedback-face .kawaii-avatar { width: 72px; height: 72px; border-radius: 16px; }
+.feedback-header { align-items: center; }
+.feedback-header-text { min-width: 0; flex: 1; }
+.feedback-header-text .feedback-resident { margin: 4px 0 0; padding: 0; border: 0; background: none; font-size: 13px; }
+.feedback-label { margin-top: 10px; color: rgba(244, 244, 248, 0.65); }
+.reward-strip { padding: 6px 12px; margin: 6px 0 8px; }
+
+/* Tres ayudas más sonido y salida tienen que caber sin empujar el botón de casa. */
+.hud-actions .hud-help-group { min-width: 0; grid-auto-columns: minmax(0, 1fr); }
+.btn-help { min-width: 0; overflow: hidden; gap: 6px; }
+.btn-help-text { min-width: 0; }
+@media (max-width: 480px) {
+  .hud-actions { gap: 6px; }
+  .btn-help { padding: 4px 3px; }
+  .btn-help-icon { font-size: 15px; }
+  .btn-help-label { font-size: 12px; }
+}
+@media (max-width: 380px) {
+  .btn-help-icon { display: none; }
+}
+
+/* En táctil el "hover" se queda pegado donde se tocó por última vez: parecía
+   que una opción de la pregunta nueva venía señalada. */
+@media (hover: none) {
+  .option-btn:hover:not(:disabled) { border-color: var(--line-strong); background: var(--surface-1); }
+  .option-btn:hover:not(:disabled) .option-index { background: rgba(0, 243, 255, 0.08); color: var(--miami-cyan); }
+}
+
+/* --- Ronda relámpago: una frase, dos botones, sin castigo --- */
+.voice-line { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 14px; line-height: 1.4; color: var(--ink-1); }
+.voice-line small { display: block; margin-top: 4px; font-size: 12.5px; color: var(--ink-2); }
+.flash-card .flash-dots { margin-top: 10px; }
+.flash-score-coins { font-size: 15px; font-weight: 700; color: #ffd700; }
+.flash-card { text-align: center; }
+.flash-dots { display: flex; justify-content: center; gap: 8px; }
+.flash-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+.flash-dot--now { background: #ffd700; }
+.flash-dot--ok { background: #39ff14; }
+.flash-dot--bad { background: #ff0055; }
+.flash-bar {
+  height: 6px;
+  margin-top: 14px;
+  border-radius: 3px;
+  background: #ffd700;
+  transform-origin: left;
+  animation: flash-drain var(--flash-ms, 6000ms) linear forwards;
+}
+.flash-bar--stop { animation-play-state: paused; }
+@keyframes flash-drain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.flash-text {
+  display: grid;
+  place-items: center;
+  min-height: 96px;
+  margin-top: 10px;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--ink-1);
+}
+.flash-verdict { min-height: 44px; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.flash-verdict--ok { color: #39ff14; }
+.flash-verdict--bad { color: #ff8fb1; }
+.flash-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.flash-btn {
+  min-height: 64px;
+  padding: 8px;
+  border-radius: 16px;
+  border: 2px solid;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.flash-btn--urgent { border-color: #ff0055; }
+.flash-btn--wait { border-color: var(--miami-cyan); }
+.flash-btn:active { transform: scale(0.97); }
+.flash-btn:disabled { opacity: 0.4; cursor: default; }
+.flash-btn--right:disabled { opacity: 1; border-color: #39ff14; background: rgba(57, 255, 20, 0.16); }
+.flash-score { margin-top: 8px; font-size: 44px; font-weight: 900; color: #ffd700; }
+.flash-score-label { font-size: 15px; color: var(--ink-2); }
+
+.shift-reflection {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--miami-cyan);
+  text-align: left;
+}
+.shift-reflection-q { margin-top: 4px; font-size: 16px; font-weight: 700; line-height: 1.4; color: var(--ink-1); }
+.modalCard:focus { outline: none; }
+.voice-line { text-align: left; }
+.shift-mistakes .voice-line, .game-over-card > .voice-line { margin-top: 0; }
