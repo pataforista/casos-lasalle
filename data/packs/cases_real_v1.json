@@ -170,7 +170,7 @@
         },
         {
           "option": "Intento de suicidio",
-          "reason": "Todavía no ha hecho nada para dañarse, pero el riesgo es alto."
+          "reason": "Se preparó, pero todavía no empieza a dañarse; el riesgo es alto."
         },
         {
           "option": "Autolesión sin intención de morir",
@@ -479,7 +479,7 @@
         },
         {
           "option": "El que olvida citas, pero sigue la plática",
-          "reason": "Conserva la atención, que es lo primero que falla en el delirium."
+          "reason": "Conserva la atención, que es lo que más se altera en el delirium."
         },
         {
           "option": "El que está triste hace un mes y contesta «no sé»",
@@ -967,7 +967,7 @@
       }
     ],
     "explanation": {
-      "rationale": "En el sueño REM el cuerpo debería estar casi paralizado; si no lo está, la persona actúa lo que sueña. Recordar el sueño lo distingue del sonambulismo.",
+      "rationale": "En el sueño REM el cuerpo debería estar casi paralizado; si no lo está, la persona actúa lo que sueña. Recordar el sueño ayuda a distinguirlo del sonambulismo.",
       "evidence_chunks": [
         "CH_SLEEP_001_A"
       ],

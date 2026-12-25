@@ -135,7 +135,7 @@ Todas pasan por `SafeStore` (o por `try/catch` en `economy.js`): sin almacenamie
 <!-- AUTO:START -->
 > Bloque generado por `npm run map`. No lo edites a mano: se sobrescribe.
 
-**Huella del runtime:** `1be7c3f11153` · **CACHE_VERSION:** `psycase-v1.16.1`
+**Huella del runtime:** `b8cc82d6b7c4` · **CACHE_VERSION:** `psycase-v1.16.2`
 
 ### Archivos del runtime
 
