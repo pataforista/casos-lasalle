@@ -97,6 +97,7 @@ vez para saber cuándo esa lectura caducó.
 | 7 | `assets/sprites/*_out.png` (entrada de `normalize_sprites.py`) se publican sin que el runtime los use | Peso de despliegue, no de carga (no están en la caché) | Bajo |
 | 8 | `case_type: "documento_educativo"` soportado pero sin contenido | Código sin uso real | Decidir |
 | 9 | Sprite de la Dra. Solis (`assets/sprites/solis_atlas.png`): pelo corto y rasgos que pueden leerse como masculinos. Decidir si se conserva o se dibuja una hoja nueva con las mismas 10 poses (5×2) | Es personaje central y sale en el menú, en los pacientes agitados y en la ronda relámpago | Arte, medio |
+| 10 | Arte propio para menús y modales, en el mismo estilo pixel de los personajes. Hoy sólo hay retratos; lo demás son emojis y degradados CSS. Faltan: fondo del menú, iconos (guardia, estudio, monedas, vidas, pista, tiempo, logros) y una ilustración para pase de visita, ronda relámpago, fin de guardia y repaso terminado | Los emojis cambian de aspecto en cada teléfono y desentonan con los sprites | Arte, medio. Cada archivo nuevo va en `APP_SHELL` |
 
 ## 5. Registro de revisiones
 
