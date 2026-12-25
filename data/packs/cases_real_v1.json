@@ -1728,7 +1728,7 @@
           "Sedación forzada preventiva de todo paciente con ira intensa",
           "Confrontación directa y verbal durante la crisis de ira"
         ],
-        "rationale": "En el trastorno explosivo intermitente, el objetivo de seguridad es identificar disparadores y retirar el acceso a medios letales (armas). Ignorar el riesgo por la culpa, la sedación preventiva no indicada y la confrontación durante la crisis aumentan el riesgo."
+        "rationale": "La culpa no evita el siguiente estallido; conocer el disparador y alejar las armas reduce el peligro. En el trastorno explosivo intermitente, el objetivo de seguridad es identificar disparadores y retirar el acceso a medios letales (armas). Ignorar el riesgo por la culpa, la sedación preventiva no indicada y la confrontación durante la crisis aumentan el riesgo."
       }
     ],
     "explanation": {
@@ -1928,7 +1928,7 @@
           "Antidepresivos de acción rápida",
           "Betabloqueadores como único fármaco"
         ],
-        "rationale": "El pilar del manejo del delirium tremens son las benzodiacepinas a dosis respuesta (protocolo sintomático). Los antipsicóticos en monoterapia, los antidepresivos y los betabloqueadores aislados no previenen convulsiones ni tratan la hiperactividad autonómica."
+        "rationale": "Las benzodiacepinas suplen el freno que daba el alcohol y previenen convulsiones. El pilar del manejo del delirium tremens son las benzodiacepinas a dosis respuesta (protocolo sintomático). Los antipsicóticos en monoterapia, los antidepresivos y los betabloqueadores aislados no previenen convulsiones ni tratan la hiperactividad autonómica."
       }
     ],
     "explanation": {
@@ -2017,7 +2017,8 @@
           "Trastorno depresivo mayor, episodio recurrente grave",
           "Trastorno de ansiedad generalizada con insomnio crónico",
           "Trastornos de síntomas somáticos y trastornos relacionados"
-        ]
+        ],
+        "rationale": "Siete meses de voces y delirios, sin depresión ni manía descritas, apuntan al espectro de la esquizofrenia."
       }
     ],
     "explanation": {
@@ -2106,7 +2107,7 @@
           "La presencia de desorientación temporoespacial",
           "El antecedente de demencia de varios años"
         ],
-        "rationale": "El delirium se distingue de la demencia por su inicio agudo (horas a días) y la fluctuación de la atención. La edad, la desorientación y el antecedente de demencia son datos de fondo que no marcan el cambio agudo."
+        "rationale": "La demencia suele avanzar en meses o años; si cambió en horas y la atención va y viene, piensa en delirium. El delirium se distingue de la demencia por su inicio agudo (horas a días) y la fluctuación de la atención. La edad, la desorientación y el antecedente de demencia son datos de fondo que no marcan el cambio agudo."
       }
     ],
     "explanation": {
@@ -2403,7 +2404,7 @@
           "Desarrollo de diabetes mellitus tipo 2 por resistencia a la insulina",
           "Hipotiroidismo secundario a la ganancia de peso"
         ],
-        "rationale": "En anorexia grave, la realimentación sin monitoreo de electrolitos puede precipitar el síndrome de realimentación (hipofosfatemia, falla cardíaca), sobre todo en la primera semana y con menos del 70 % del IMC mediano para la edad y el sexo. La ganancia de peso, la diabetes tipo 2 y el hipotiroidismo no son riesgos agudos de la realimentación."
+        "rationale": "Al volver a comer, la insulina mete el fósforo a las células; si baja demasiado en sangre, el corazón puede fallar. En anorexia grave, la realimentación sin monitoreo de electrolitos puede precipitar el síndrome de realimentación (hipofosfatemia, falla cardíaca), sobre todo en la primera semana y con menos del 70 % del IMC mediano para la edad y el sexo. La ganancia de peso, la diabetes tipo 2 y el hipotiroidismo no son riesgos agudos de la realimentación."
       }
     ],
     "explanation": {
@@ -2502,7 +2503,7 @@
           "Hospitalización involuntaria inmediata sin evaluar",
           "Prescribir benzodiacepinas sin límite de plazo"
         ],
-        "rationale": "Ante autolesiones en el trastorno límite, la prioridad es evaluar el riesgo suicida y establecer un plan de seguridad. Hospitalizar involuntariamente de entrada o prescribir benzodiacepinas sin límite no son conductas seguras."
+        "rationale": "La autolesión puede aliviar tensión sin buscar la muerte, pero aumenta el riesgo de suicidio: hay que preguntar siempre. Ante autolesiones en el trastorno límite, la prioridad es evaluar el riesgo suicida y establecer un plan de seguridad. Hospitalizar involuntariamente de entrada o prescribir benzodiacepinas sin límite no son conductas seguras."
       }
     ],
     "explanation": {
@@ -2592,7 +2593,7 @@
           "Mejoría inmediata y completa del cuadro",
           "Aumento de peso y alteraciones metabólicas"
         ],
-        "rationale": "En catatonia no tratada, los antipsicóticos pueden precipitar un síndrome neuroléptico maligno. La sedación excesiva, la mejoría inmediata y el aumento de peso no son los riesgos relevantes."
+        "rationale": "La catatonia ya es un estado vulnerable; bloquear la dopamina puede desencadenar un síndrome neuroléptico maligno. En catatonia no tratada, los antipsicóticos pueden precipitar un síndrome neuroléptico maligno. La sedación excesiva, la mejoría inmediata y el aumento de peso no son los riesgos relevantes."
       }
     ],
     "explanation": {
@@ -2682,7 +2683,7 @@
           "Compulsiones para aliviar la ansiedad",
           "Evitación social por miedo al juicio de los demás"
         ],
-        "rationale": "El síntoma cardinal del TAG es la preocupación persistente y difícil de controlar sobre múltiples áreas. El miedo a morir inminente es del pánico; las compulsiones, del TOC; la evitación social, de la fobia social."
+        "rationale": "En el TAG la preocupación salta de un tema a otro; en el pánico, el TOC o la fobia social el miedo tiene un foco más definido. El síntoma cardinal del TAG es la preocupación persistente y difícil de controlar sobre múltiples áreas. El miedo a morir inminente es del pánico; las compulsiones, del TOC; la evitación social, de la fobia social."
       }
     ],
     "explanation": {

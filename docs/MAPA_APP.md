@@ -135,7 +135,7 @@ Todas pasan por `SafeStore` (o por `try/catch` en `economy.js`): sin almacenamie
 <!-- AUTO:START -->
 > Bloque generado por `npm run map`. No lo edites a mano: se sobrescribe.
 
-**Huella del runtime:** `c4fe07161503` · **CACHE_VERSION:** `psycase-v1.14.0`
+**Huella del runtime:** `08cba812cdd8` · **CACHE_VERSION:** `psycase-v1.15.0`
 
 ### Archivos del runtime
 
@@ -353,7 +353,7 @@ Nivel superior y funciones internas de cada módulo, con su línea. Úsalo para 
 Deuda editorial medida automáticamente:
 
 - Casos sin `display_title` neutro: **33**
-- Preguntas con `rationale` propio: **16/120** (el resto usa el del caso)
+- Preguntas con `rationale` propio: **17/120** (el resto usa el del caso)
 - Casos `documento_educativo`: **0** (el código los soporta: sin reloj, ECG plano)
 
 ### Coherencia
