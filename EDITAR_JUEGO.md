@@ -342,7 +342,7 @@ El título ya **no se ve mientras se decide**: el juego muestra sólo quién es 
 
 Dificultades posibles: fácil, media, difícil.
 
-**Resumen:** 103 casos · 42 con posible spoiler · 27 fácil · 61 media · 15 difícil
+**Resumen:** 103 casos · 10 con posible spoiler · 27 fácil · 61 media · 15 difícil
 
 ### REAL_GEN_SCH_001_A
 - **Título:** Psicosis y Criterios Clínicos: Fenomenología y Criterios
@@ -480,12 +480,11 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Trastorno Explosivo Intermitente
   - Respuesta 2: Plan de seguridad: identificar disparadores y retirar acceso a armas
 
-### ⚠️ EDU_09_TOC
-- **Título:** Ansiedad y Conductas Repetitivas: Función de la Compulsión
+### EDU_09_TOC
+- **Título:** Se lava las manos para calmar la angustia
 - **Dificultad:** media
   - Respuesta 1: Neutralizar la ansiedad provocada por la obsesión (refuerzo negativo)
   - Respuesta 2: Cuatro horas diarias de rituales, lesiones en la piel y deterioro laboral severo
-  - ⚠️ El título comparte con la respuesta: ansiedad
 
 ### EDU_10_SUBST
 - **Título:** Agitación con fiebre a las 48 h de suspender alcohol
@@ -511,12 +510,11 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Síndrome Serotoninérgico
   - Respuesta 2: Clonus e hiperreflexia
 
-### ⚠️ EDU_17_SEXUAL
-- **Título:** Sexualidad: Efectos Adversos de Antidepresivos
+### EDU_17_SEXUAL
+- **Título:** Mejoró el ánimo, se fue el deseo
 - **Dificultad:** media
   - Respuesta 1: Efecto adverso serotoninérgico
   - Respuesta 2: La ausencia de anhedonia y tristeza (eutimia)
-  - ⚠️ El título comparte con la respuesta: efectos, adversos
 
 ### EDU_18_TCA
 - **Título:** TCA: Criterios de Ingreso en Anorexia
@@ -537,11 +535,11 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 2: Precipitación de Síndrome Neuroléptico Maligno
 
 ### ⚠️ EDU_21_ANSIEDAD_GAD
-- **Título:** Ansiedad y Preocupación (Trastorno de Ansiedad): Diferencial
+- **Título:** Ocho meses preocupándose por todo
 - **Dificultad:** media
   - Respuesta 1: Trastorno de Ansiedad Generalizada (TAG)
   - Respuesta 2: Preocupación persistente difícil de controlar
-  - ⚠️ El título comparte con la respuesta: ansiedad, preocupacion
+  - ⚠️ El título comparte con la respuesta: preocupandose
 
 ### CLIN_001_PANICO
 - **Título:** Urgencias de Ansiedad: Crisis vs. Ansiedad y Preocupación
@@ -563,17 +561,15 @@ Dificultades posibles: fácil, media, difícil.
 - **Dificultad:** fácil
   - Respuesta 1: Peso no significativamente bajo
 
-### ⚠️ CLIN_005_TDM_ESPECIFICADOR
-- **Título:** Trastorno del Estado de Ánimo: Especificador Atípico
+### CLIN_005_TDM_ESPECIFICADOR
+- **Título:** Se anima con sus amigos, pero duerme 12 horas
 - **Dificultad:** media
   - Respuesta 1: Con características atípicas
-  - ⚠️ El título comparte con la respuesta: atipico
 
-### ⚠️ CLIN_006_TRASTORNO_ADAPTACION
-- **Título:** Trastorno de Adaptación: Estrés Psicosocial
+### CLIN_006_TRASTORNO_ADAPTACION
+- **Título:** Dos meses después del divorcio
 - **Dificultad:** fácil
   - Respuesta 1: Trastorno de adaptación con estado de ánimo depresivo
-  - ⚠️ El título comparte con la respuesta: adaptacion
 
 ### CLIN_007_TOC_INSIGHT
 - **Título:** Niveles de reconocimiento de irracionalidad en TOC
@@ -585,17 +581,15 @@ Dificultades posibles: fácil, media, difícil.
 - **Dificultad:** fácil
   - Respuesta 1: Trastorno de ansiedad por enfermedad (hipocondría)
 
-### ⚠️ CLIN_009_CONVERSION
-- **Título:** Trastorno de Conversión (Síntomas Neurológicos Funcionales)
+### CLIN_009_CONVERSION
+- **Título:** No puede mover la pierna, pero la fuerza sigue ahí
 - **Dificultad:** difícil
   - Respuesta 1: Trastorno de conversión (síntoma neurológico funcional)
-  - ⚠️ El título comparte con la respuesta: conversion, sintomas, neurologicos, funcionales
 
-### ⚠️ CLIN_010_TRASTORNO_FACTICIO
-- **Título:** Trastorno Facticio (Síndrome de Münchausen)
+### CLIN_010_TRASTORNO_FACTICIO
+- **Título:** Operado en siete hospitales
 - **Dificultad:** media
   - Respuesta 1: Trastorno facticio (Síndrome de Münchausen)
-  - ⚠️ El título comparte con la respuesta: facticio, sindrome, munchausen
 
 ### CLIN_011_ABSTINENCIA_ALCOHOL
 - **Título:** Síndrome de Abstinencia Alcohólica
@@ -607,34 +601,30 @@ Dificultades posibles: fácil, media, difícil.
 - **Dificultad:** difícil
   - Respuesta 1: Trastorno depresivo mayor
 
-### ⚠️ CLIN_013_INSOMNIO
-- **Título:** Trastorno de Alteraciones del Ciclo Vigilia-Sueño: Criterios
+### CLIN_013_INSOMNIO
+- **Título:** Dando vueltas en la cama hasta las 2
 - **Dificultad:** fácil
   - Respuesta 1: Trastorno de insomnio (dificultad para iniciar el sueño)
-  - ⚠️ El título comparte con la respuesta: sueno
 
-### ⚠️ CLIN_014_NARCOLEPSIA
-- **Título:** Narcolepsia: Tetrada Clásica
+### CLIN_014_NARCOLEPSIA
+- **Título:** Se le doblan las rodillas al reír
 - **Dificultad:** media
   - Respuesta 1: Narcolepsia tipo 1 (con cataplejía)
-  - ⚠️ El título comparte con la respuesta: narcolepsia
 
 ### CLIN_015_TRASTORNO_PERSONALIDAD_LIMITE_CRITERIOS
 - **Título:** Trastorno de la Personalidad: Criterios DSM-5
 - **Dificultad:** media
   - Respuesta 1: Al menos 4: inestabilidad afectiva, vacío, autolesiones, miedo al abandono
 
-### ⚠️ CLIN_016_TRASTORNO_PERSONALIDAD_ANTISOCIAL
-- **Título:** Trastorno Antisocial de la Personalidad (TASP)
+### CLIN_016_TRASTORNO_PERSONALIDAD_ANTISOCIAL
+- **Título:** “La gente se merece lo que le pasa”
 - **Dificultad:** media
   - Respuesta 1: Trastorno antisocial de la personalidad
-  - ⚠️ El título comparte con la respuesta: antisocial, personalidad
 
-### ⚠️ CLIN_017_EFECTOS_ADVERSOS_ISRS
-- **Título:** Efectos Adversos de ISRS: Náuseas, Cefalea y Disfunción Sexual
+### CLIN_017_EFECTOS_ADVERSOS_ISRS
+- **Título:** Náuseas al tercer día de sertralina
 - **Dificultad:** fácil
   - Respuesta 1: Mantener la dosis, explicar que las molestias suelen ceder y vigilar la función sexual
-  - ⚠️ El título comparte con la respuesta: sexual
 
 ### CLIN_018_ANTIPSICOTICOS_METABOLICOS
 - **Título:** Antipsicóticos Atípicos: Síndrome Metabólico
@@ -642,10 +632,10 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Peso, perímetro abdominal, glucemia en ayunas, lípidos y presión arterial
 
 ### ⚠️ CLIN_019_LITIO_MONITOREO
-- **Título:** Litio: Niveles Terapéuticos y Tóxicos
+- **Título:** Tomaba litio y le dieron ibuprofeno
 - **Dificultad:** media
   - Respuesta 1: Aumento del nivel de litio por interacción con AINE (ibuprofeno)
-  - ⚠️ El título comparte con la respuesta: litio
+  - ⚠️ El título comparte con la respuesta: litio, ibuprofeno
 
 ### CLIN_020_BENZODIACEPINAS_DEPENDENCIA
 - **Título:** Benzodiacepinas: Tolerancia y Dependencia
@@ -657,23 +647,20 @@ Dificultades posibles: fácil, media, difícil.
 - **Dificultad:** media
   - Respuesta 1: Identificar y tratar la causa subyacente (ej. infección, hipoxia, fármacos)
 
-### ⚠️ HOSP_002_DEMENCIA_VASCULAR
-- **Título:** Demencia Vascular: Inicio Escalonado
+### HOSP_002_DEMENCIA_VASCULAR
+- **Título:** Empeoró de golpe, con la mano débil
 - **Dificultad:** media
   - Respuesta 1: Demencia vascular
-  - ⚠️ El título comparte con la respuesta: demencia, vascular
 
-### ⚠️ HOSP_003_DEPRESION_POSTPARTO
-- **Título:** Depresión Postparto: 'Maternity Blues' vs. Depresión
+### HOSP_003_DEPRESION_POSTPARTO
+- **Título:** Un mes de llanto con un bebé de 5 semanas
 - **Dificultad:** fácil
   - Respuesta 1: Trastorno depresivo mayor con inicio en el periparto
-  - ⚠️ El título comparte con la respuesta: depresion
 
-### ⚠️ HOSP_004_MANIA_CRITERIOS
-- **Título:** Episodio Maníaco: Criterios DSM-5
+### HOSP_004_MANIA_CRITERIOS
+- **Título:** Cinco días sin dormir y tres autos nuevos
 - **Dificultad:** media
   - Respuesta 1: Episodio maníaco (bipolar I)
-  - ⚠️ El título comparte con la respuesta: episodio, maniaco
 
 ### HOSP_005_ESQUIZOFRENIA_PROGNOSTICO
 - **Título:** Psicosis y Criterios Clínicos: Factores de Buen Pronóstico
@@ -715,11 +702,10 @@ Dificultades posibles: fácil, media, difícil.
 - **Dificultad:** media
   - Respuesta 1: Haloperidol 5 mg + Midazolam 5 mg IM
 
-### ⚠️ HOSP_013_TCA_BULIMIA_SIGNOS
-- **Título:** Signos Físicos en Bulimia Nerviosa
+### HOSP_013_TCA_BULIMIA_SIGNOS
+- **Título:** Mejillas hinchadas y nudillos con cicatrices
 - **Dificultad:** fácil
   - Respuesta 1: Bulimia nerviosa con conductas purgativas (vómito)
-  - ⚠️ El título comparte con la respuesta: bulimia, nerviosa
 
 ### HOSP_014_COMPLICACION_ANTIPSICOTICOS
 - **Título:** Antipsicóticos: Distonía Aguda
@@ -742,22 +728,20 @@ Dificultades posibles: fácil, media, difícil.
 - **Dificultad:** difícil
   - Respuesta 1: Propranolol (Beta-bloqueador)
 
-### ⚠️ HOSP_018_DEMENCIA_FRONTOTEMPORAL
-- **Título:** Demencia Frontotemporal: Variante Conductual
+### HOSP_018_DEMENCIA_FRONTOTEMPORAL
+- **Título:** El hombre educado que perdió los modales
 - **Dificultad:** media
   - Respuesta 1: Demencia frontotemporal
-  - ⚠️ El título comparte con la respuesta: demencia, frontotemporal
 
 ### HOSP_019_TDAH_NIÑOS_CRITERIOS
 - **Título:** TDAH: Criterios de Escolaridad
 - **Dificultad:** fácil
   - Respuesta 1: No, porque los síntomas no se presentan en dos o más ambientes
 
-### ⚠️ HOSP_020_PSICOSIS_BREVE
-- **Título:** Trastorno Psicótico Breve post-estrés
+### HOSP_020_PSICOSIS_BREVE
+- **Título:** Voces de ángeles después del terremoto
 - **Dificultad:** fácil
   - Respuesta 1: Trastorno psicótico breve con estresor notable
-  - ⚠️ El título comparte con la respuesta: psicotico, breve, estres
 
 ### ⚠️ REAL_GEN_GAD_001_A
 - **Título:** Preocupación crónica y difusa por todo
@@ -770,74 +754,65 @@ Dificultades posibles: fácil, media, difícil.
 - **Dificultad:** fácil
   - Respuesta 1: Trastorno de pánico recurrente
 
-### ⚠️ REAL_GEN_SAD_001_A
-- **Título:** Trastorno de Ansiedad Social: Miedo a la Evaluación
+### REAL_GEN_SAD_001_A
+- **Título:** Ni fiestas ni restaurantes, por miedo a ser juzgado
 - **Dificultad:** fácil
   - Respuesta 1: Trastorno de Ansiedad Social (Fobia Social)
-  - ⚠️ El título comparte con la respuesta: ansiedad, social
 
-### ⚠️ REAL_GEN_OCD_001_A
-- **Título:** Ansiedad y Conductas Repetitivas: Obsesiones y Compulsiones
+### REAL_GEN_OCD_001_A
+- **Título:** Manos que nunca parecen limpias
 - **Dificultad:** media
   - Respuesta 1: Trastorno Obsesivo-Compulsivo (TOC)
-  - ⚠️ El título comparte con la respuesta: obsesiones, compulsiones
 
 ### REAL_GEN_PTSD_003_A
 - **Título:** TEPT: Clasificación y Síntomas Nucleares
 - **Dificultad:** media
   - Respuesta 1: Trastorno de Estrés Postraumático (TEPT); las pesadillas pertenecen al cluster de Intrusión.
 
-### ⚠️ REAL_GEN_BIP_003_A
-- **Título:** Trastorno del Afecto: Episodio Hipomaníaco vs. Maníaco
+### REAL_GEN_BIP_003_A
+- **Título:** Cinco días de energía que sus amigos notaron
 - **Dificultad:** media
   - Respuesta 1: Trastorno Bipolar II (episodio hipomaníaco)
-  - ⚠️ El título comparte con la respuesta: episodio, hipomaniaco
 
-### ⚠️ REAL_GEN_SUD_001_A
-- **Título:** Trastorno por Consumo de Sustancias: Criterios
+### REAL_GEN_SUD_001_A
+- **Título:** Quiso dejar el alcohol y no pudo
 - **Dificultad:** media
   - Respuesta 1: Al menos 4: control deficiente (intentos fallidos y consumo mayor al deseado), deterioro social (incumplimiento de obligaciones y problemas familiares).
-  - ⚠️ El título comparte con la respuesta: consumo
 
 ### REAL_GEN_NCD_001_A
 - **Título:** Trastorno Neurocognitivo Mayor: Demencia
 - **Dificultad:** media
   - Respuesta 1: El deterioro cognitivo interfiere con la independencia en las actividades cotidianas.
 
-### ⚠️ REAL_GEN_ASD_003_A
-- **Título:** TEA: Comunicación Social y Conductas Restrictivas
+### REAL_GEN_ASD_003_A
+- **Título:** El niño que miraba los ventiladores
 - **Dificultad:** media
   - Respuesta 1: Déficits sociales y conductas repetitivas
-  - ⚠️ El título comparte con la respuesta: social, conductas
 
 ### REAL_GEN_ADHD_003_A
 - **Título:** Trastorno del Neurodesarrollo: Subtipos y Persistencia en Adultos
 - **Dificultad:** fácil
   - Respuesta 1: Presentación predominantemente inatenta.
 
-### ⚠️ REAL_GEN_TCA_001_A
-- **Título:** Trastorno por Atracón: Sin Conductas Compensatorias
+### REAL_GEN_TCA_001_A
+- **Título:** Come y siente que no puede parar
 - **Dificultad:** media
   - Respuesta 1: Trastorno por Atracón (Binge-Eating Disorder)
-  - ⚠️ El título comparte con la respuesta: atracon
 
-### ⚠️ HOSP_021_TDPM
-- **Título:** Salud Reproductiva: Síndrome Premenstrual vs. Trastorno Disfórico Premenstrual
+### HOSP_021_TDPM
+- **Título:** Irritable diez días antes de cada menstruación
 - **Dificultad:** difícil
   - Respuesta 1: Síndrome Premenstrual (SPM)
-  - ⚠️ El título comparte con la respuesta: sindrome, premenstrual
 
-### ⚠️ NEW_001_BDD
-- **Título:** Espectro Obsesivo-Compulsivo: Trastorno Dismórfico Corporal
+### NEW_001_BDD
+- **Título:** Seis horas al día pensando en sus poros
 - **Dificultad:** media
   - Respuesta 1: Trastorno dismórfico corporal con introspección buena o aceptable
-  - ⚠️ El título comparte con la respuesta: dismorfico, corporal
 
-### ⚠️ NEW_002_LEWY
-- **Título:** Demencia con Cuerpos de Lewy: Tríada Clásica
+### NEW_002_LEWY
+- **Título:** Ve personas que no están y camina rígido
 - **Dificultad:** difícil
   - Respuesta 1: Demencia con cuerpos de Lewy; la hipersensibilidad a antipsicóticos
-  - ⚠️ El título comparte con la respuesta: demencia, cuerpos
 
 ### NEW_003_TOURETTE
 - **Título:** Neurodesarrollo: Trastorno de Tourette
@@ -849,40 +824,36 @@ Dificultades posibles: fácil, media, difícil.
 - **Dificultad:** media
   - Respuesta 1: Naloxona IV/IM con vigilancia por vida media corta
 
-### ⚠️ NEW_005_SOMATIC_SYMPTOM
-- **Título:** Somatización: Trastorno de Síntomas Somáticos
+### NEW_005_SOMATIC_SYMPTOM
+- **Título:** Dieciocho meses viviendo solo para su dolor
 - **Dificultad:** media
   - Respuesta 1: El foco está en el malestar y deterioro causados por el síntoma físico en sí, no en el miedo a una enfermedad subyacente
-  - ⚠️ El título comparte con la respuesta: sintomas
 
 ### ⚠️ NEW_006_PROLONGED_GRIEF
-- **Título:** Reacción ante Pérdidas: Trastorno de Duelo Prolongado
+- **Título:** Su hija murió hace 16 meses y aún la espera
 - **Dificultad:** difícil
   - Respuesta 1: Trastorno de duelo prolongado; síntomas persistentes ≥12 meses después de la muerte en adultos
-  - ⚠️ El título comparte con la respuesta: duelo, prolongado
+  - ⚠️ El título comparte con la respuesta: meses
 
 ### NEW_007_AGORAPHOBIA
 - **Título:** Ansiedad y Fobias: Agorafobia
 - **Dificultad:** fácil
   - Respuesta 1: Miedo a situaciones sin escape o sin ayuda si aparecen síntomas incapacitantes
 
-### ⚠️ NEW_008_SCHIZOAFFECTIVE
-- **Título:** Psicosis y Criterios Clínicos: Trastorno Esquizoafectivo
+### NEW_008_SCHIZOAFFECTIVE
+- **Título:** Delirios, voces y una depresión a la vez
 - **Dificultad:** difícil
   - Respuesta 1: Las 2 semanas de psicosis SIN síntomas afectivos (requisito DSM-5 para esquizoafectivo)
-  - ⚠️ El título comparte con la respuesta: psicosis, esquizoafectivo
 
-### ⚠️ NEW_009_BIPOLAR_DEPRESSION
-- **Título:** Depresión Bipolar Enmascarada
+### NEW_009_BIPOLAR_DEPRESSION
+- **Título:** Triste hoy, eufórica hace ocho meses
 - **Dificultad:** difícil
   - Respuesta 1: Trastorno bipolar tipo II; quetiapina
-  - ⚠️ El título comparte con la respuesta: bipolar
 
-### ⚠️ NEW_010_AKATHISIA
-- **Título:** Acatisia vs. Agitación
+### NEW_010_AKATHISIA
+- **Título:** El joven que no podía quedarse sentado
 - **Dificultad:** difícil
   - Respuesta 1: Acatisia por antipsicótico; reducir la dosis o cambiar el fármaco y considerar propranolol
-  - ⚠️ El título comparte con la respuesta: acatisia
 
 ### NEW_011_TCA_OVERDOSE
 - **Título:** Intoxicación por Antidepresivos Tricíclicos
@@ -890,7 +861,7 @@ Dificultades posibles: fácil, media, difícil.
   - Respuesta 1: Bicarbonato de sodio IV
 
 ### ⚠️ NEW_012_CLOZAPINE_AGRANULOCYTOSIS
-- **Título:** Clozapina: Fiebre y Odinofagia
+- **Título:** Fiebre y dolor de garganta con clozapina
 - **Dificultad:** difícil
   - Respuesta 1: Interrumpir la clozapina y pedir biometría hemática urgente con cuenta absoluta de neutrófilos
   - ⚠️ El título comparte con la respuesta: clozapina
@@ -900,23 +871,20 @@ Dificultades posibles: fácil, media, difícil.
 - **Dificultad:** media
   - Respuesta 1: Inicio subagudo, conciencia marcada de los fallos y respuestas de «no sé» que mejoran con pistas
 
-### ⚠️ NEW_014_STEROID_PSYCHOSIS
-- **Título:** Psicosis Inducida por Corticosteroides
+### NEW_014_STEROID_PSYCHOSIS
+- **Título:** Lupus, insomnio y un microchip
 - **Dificultad:** difícil
   - Respuesta 1: Psicosis por corticosteroides; bajar la prednisona gradualmente con reumatología y valorar antipsicótico
-  - ⚠️ El título comparte con la respuesta: psicosis, corticosteroides
 
-### ⚠️ NEW_015_OPIOID_WITHDRAWAL
-- **Título:** Abstinencia de Opioides vs. Alcohol y Benzodiacepinas
+### NEW_015_OPIOID_WITHDRAWAL
+- **Título:** Dieciocho horas sin heroína
 - **Dificultad:** media
   - Respuesta 1: Abstinencia de opioides; muy molesta, pero rara vez letal por sí sola
-  - ⚠️ El título comparte con la respuesta: abstinencia, opioides
 
-### ⚠️ NEW_016_SUICIDE_HOSPITALIZATION
-- **Título:** Riesgo Suicida: Criterio de Hospitalización
+### NEW_016_SUICIDE_HOSPITALIZATION
+- **Título:** Mensajes de despedida y un arma en casa
 - **Dificultad:** media
   - Respuesta 1: Indicar hospitalización psiquiátrica involuntaria por riesgo suicida grave e inminente
-  - ⚠️ El título comparte con la respuesta: riesgo, suicida, hospitalizacion
 
 <!-- sección: notas -->
 ## Notas de revisión

@@ -1867,7 +1867,7 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Ansiedad y Conductas Repetitivas: Función de la Compulsión",
+    "display_title": "Se lava las manos para calmar la angustia",
     "patient": {
       "sprite": "mujer",
       "rhythm": "normal",
@@ -2344,7 +2344,7 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Sexualidad: Efectos Adversos de Antidepresivos",
+    "display_title": "Mejoró el ánimo, se fue el deseo",
     "patient": {
       "sprite": "hombre",
       "rhythm": "normal",
@@ -2721,7 +2721,7 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Ansiedad y Preocupación (Trastorno de Ansiedad): Diferencial",
+    "display_title": "Ocho meses preocupándose por todo",
     "patient": {
       "sprite": "mujer",
       "rhythm": "normal",
@@ -3040,7 +3040,7 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Trastorno del Estado de Ánimo: Especificador Atípico",
+    "display_title": "Se anima con sus amigos, pero duerme 12 horas",
     "patient": {
       "sprite": "hombre",
       "rhythm": "normal",
@@ -3109,7 +3109,8 @@
       "sprite": "mujer",
       "rhythm": "normal",
       "label": "Mujer, 30 años"
-    }
+    },
+    "display_title": "Dos meses después del divorcio"
   },
   {
     "case_id": "CLIN_007_TOC_INSIGHT",
@@ -3303,7 +3304,8 @@
       "sprite": "mujer",
       "rhythm": "normal",
       "label": "Mujer, 25 años"
-    }
+    },
+    "display_title": "No puede mover la pierna, pero la fuerza sigue ahí"
   },
   {
     "case_id": "CLIN_010_TRASTORNO_FACTICIO",
@@ -3363,7 +3365,7 @@
     "rdoc": [
       "Cognitive Systems"
     ],
-    "display_title": "Trastorno Facticio (Síndrome de Münchausen)",
+    "display_title": "Operado en siete hospitales",
     "patient": {
       "sprite": "hombre",
       "rhythm": "normal",
@@ -3560,7 +3562,7 @@
     "rdoc": [
       "Arousal/Regulatory Systems"
     ],
-    "display_title": "Trastorno de Alteraciones del Ciclo Vigilia-Sueño: Criterios",
+    "display_title": "Dando vueltas en la cama hasta las 2",
     "patient": {
       "sprite": "hombre",
       "rhythm": "normal",
@@ -3629,7 +3631,8 @@
       "sprite": "joven",
       "rhythm": "normal",
       "label": "Joven, 20 años"
-    }
+    },
+    "display_title": "Se le doblan las rodillas al reír"
   },
   {
     "case_id": "CLIN_015_TRASTORNO_PERSONALIDAD_LIMITE_CRITERIOS",
@@ -3760,7 +3763,8 @@
       "sprite": "hombre",
       "rhythm": "normal",
       "label": "Hombre, 28 años"
-    }
+    },
+    "display_title": "“La gente se merece lo que le pasa”"
   },
   {
     "case_id": "CLIN_017_EFECTOS_ADVERSOS_ISRS",
@@ -3820,7 +3824,7 @@
     "rdoc": [
       "Arousal/Regulatory Systems"
     ],
-    "display_title": "Efectos Adversos de ISRS: Náuseas, Cefalea y Disfunción Sexual",
+    "display_title": "Náuseas al tercer día de sertralina",
     "patient": {
       "sprite": "mujer",
       "rhythm": "normal",
@@ -3955,7 +3959,8 @@
       "sprite": "mujer",
       "rhythm": "normal",
       "label": "Paciente"
-    }
+    },
+    "display_title": "Tomaba litio y le dieron ibuprofeno"
   },
   {
     "case_id": "CLIN_020_BENZODIACEPINAS_DEPENDENCIA",
@@ -4151,7 +4156,8 @@
       "sprite": "anciana",
       "rhythm": "normal",
       "label": "Paciente, 75 años"
-    }
+    },
+    "display_title": "Empeoró de golpe, con la mano débil"
   },
   {
     "case_id": "HOSP_003_DEPRESION_POSTPARTO",
@@ -4215,7 +4221,8 @@
       "sprite": "mujer",
       "rhythm": "normal",
       "label": "Madre reciente"
-    }
+    },
+    "display_title": "Un mes de llanto con un bebé de 5 semanas"
   },
   {
     "case_id": "HOSP_004_MANIA_CRITERIOS",
@@ -4281,7 +4288,8 @@
       "sprite": "hombre",
       "rhythm": "tachy",
       "label": "Hombre, 30 años"
-    }
+    },
+    "display_title": "Cinco días sin dormir y tres autos nuevos"
   },
   {
     "case_id": "HOSP_005_ESQUIZOFRENIA_PROGNOSTICO",
@@ -4856,7 +4864,8 @@
       "sprite": "mujer",
       "rhythm": "normal",
       "label": "Paciente"
-    }
+    },
+    "display_title": "Mejillas hinchadas y nudillos con cicatrices"
   },
   {
     "case_id": "HOSP_014_COMPLICACION_ANTIPSICOTICOS",
@@ -5177,7 +5186,8 @@
       "sprite": "hombre",
       "rhythm": "normal",
       "label": "Hombre, 55 años"
-    }
+    },
+    "display_title": "El hombre educado que perdió los modales"
   },
   {
     "case_id": "HOSP_019_TDAH_NIÑOS_CRITERIOS",
@@ -5307,7 +5317,8 @@
       "sprite": "mujer",
       "rhythm": "normal",
       "label": "Mujer, 40 años"
-    }
+    },
+    "display_title": "Voces de ángeles después del terremoto"
   },
   {
     "case_id": "REAL_GEN_GAD_001_A",
@@ -5497,7 +5508,8 @@
       "sprite": "mujer",
       "rhythm": "normal",
       "label": "Paciente"
-    }
+    },
+    "display_title": "Ni fiestas ni restaurantes, por miedo a ser juzgado"
   },
   {
     "case_id": "REAL_GEN_OCD_001_A",
@@ -5557,7 +5569,7 @@
     "rdoc": [
       "Cognitive Systems"
     ],
-    "display_title": "Ansiedad y Conductas Repetitivas: Obsesiones y Compulsiones",
+    "display_title": "Manos que nunca parecen limpias",
     "patient": {
       "sprite": "hombre",
       "rhythm": "normal",
@@ -5686,7 +5698,7 @@
     "rdoc": [
       "Positive Valence Systems"
     ],
-    "display_title": "Trastorno del Afecto: Episodio Hipomaníaco vs. Maníaco",
+    "display_title": "Cinco días de energía que sus amigos notaron",
     "patient": {
       "sprite": "hombre",
       "rhythm": "normal",
@@ -5751,7 +5763,7 @@
     "rdoc": [
       "Arousal/Regulatory Systems"
     ],
-    "display_title": "Trastorno por Consumo de Sustancias: Criterios",
+    "display_title": "Quiso dejar el alcohol y no pudo",
     "patient": {
       "sprite": "hombre",
       "rhythm": "normal",
@@ -5884,7 +5896,8 @@
       "sprite": "nino",
       "rhythm": "normal",
       "label": "Niño, 4 años"
-    }
+    },
+    "display_title": "El niño que miraba los ventiladores"
   },
   {
     "case_id": "REAL_GEN_ADHD_003_A",
@@ -6013,7 +6026,8 @@
       "sprite": "hombre",
       "rhythm": "normal",
       "label": "Paciente"
-    }
+    },
+    "display_title": "Come y siente que no puede parar"
   },
   {
     "case_id": "HOSP_021_TDPM",
@@ -6073,7 +6087,7 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Salud Reproductiva: Síndrome Premenstrual vs. Trastorno Disfórico Premenstrual",
+    "display_title": "Irritable diez días antes de cada menstruación",
     "patient": {
       "sprite": "mujer",
       "rhythm": "normal",
@@ -6141,7 +6155,7 @@
       "Negative Valence Systems",
       "Cognitive Systems"
     ],
-    "display_title": "Espectro Obsesivo-Compulsivo: Trastorno Dismórfico Corporal",
+    "display_title": "Seis horas al día pensando en sus poros",
     "patient": {
       "sprite": "joven",
       "rhythm": "normal",
@@ -6213,7 +6227,8 @@
       "sprite": "anciano",
       "rhythm": "brady",
       "label": "Hombre, 78 años"
-    }
+    },
+    "display_title": "Ve personas que no están y camina rígido"
   },
   {
     "case_id": "NEW_003_TOURETTE",
@@ -6406,7 +6421,7 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Somatización: Trastorno de Síntomas Somáticos",
+    "display_title": "Dieciocho meses viviendo solo para su dolor",
     "patient": {
       "sprite": "mujer",
       "rhythm": "normal",
@@ -6472,7 +6487,7 @@
     "rdoc": [
       "Negative Valence Systems"
     ],
-    "display_title": "Reacción ante Pérdidas: Trastorno de Duelo Prolongado",
+    "display_title": "Su hija murió hace 16 meses y aún la espera",
     "patient": {
       "sprite": "mujer",
       "rhythm": "normal",
@@ -6606,7 +6621,7 @@
       "Cognitive Systems",
       "Negative Valence Systems"
     ],
-    "display_title": "Psicosis y Criterios Clínicos: Trastorno Esquizoafectivo",
+    "display_title": "Delirios, voces y una depresión a la vez",
     "patient": {
       "sprite": "hombre",
       "rhythm": "normal",
@@ -6672,7 +6687,8 @@
       "sprite": "mujer",
       "rhythm": "normal",
       "label": "Mujer, 26 años"
-    }
+    },
+    "display_title": "Triste hoy, eufórica hace ocho meses"
   },
   {
     "case_id": "NEW_010_AKATHISIA",
@@ -6733,7 +6749,8 @@
       "sprite": "joven",
       "rhythm": "tachy",
       "label": "Hombre, 24 años"
-    }
+    },
+    "display_title": "El joven que no podía quedarse sentado"
   },
   {
     "case_id": "NEW_011_TCA_OVERDOSE",
@@ -6855,7 +6872,8 @@
       "sprite": "hombre",
       "rhythm": "normal",
       "label": "Hombre, 38 años"
-    }
+    },
+    "display_title": "Fiebre y dolor de garganta con clozapina"
   },
   {
     "case_id": "NEW_013_PSEUDODEMENTIA",
@@ -6977,7 +6995,8 @@
       "sprite": "mujer",
       "rhythm": "tachy",
       "label": "Mujer, 34 años"
-    }
+    },
+    "display_title": "Lupus, insomnio y un microchip"
   },
   {
     "case_id": "NEW_015_OPIOID_WITHDRAWAL",
@@ -7038,7 +7057,8 @@
       "sprite": "hombre",
       "rhythm": "tachy",
       "label": "Hombre, 30 años"
-    }
+    },
+    "display_title": "Dieciocho horas sin heroína"
   },
   {
     "case_id": "NEW_016_SUICIDE_HOSPITALIZATION",
@@ -7099,6 +7119,7 @@
       "sprite": "hombre",
       "rhythm": "tachy",
       "label": "Hombre, 48 años"
-    }
+    },
+    "display_title": "Mensajes de despedida y un arma en casa"
   }
 ]
