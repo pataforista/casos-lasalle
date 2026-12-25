@@ -76,13 +76,20 @@ Este documento **es** la configuración del juego. Cambia un número o una frase
 
 Cada bloque es un residente. Para añadir uno, copia un bloque entero: el sprite debe existir en `assets/sprites/`.
 
+Dos residentes llevan **Papel** y son las voces centrales de la guardia. Cada papel debe tenerlo exactamente una persona:
+
+  - urgencias: presenta a los pacientes agitados y dirige la ronda relámpago.
+  - interconsulta: presenta los casos difíciles, da las pistas y entra al rescate cuando el paciente se descompensa.
+
 ### Dra. Aguilar
 - **Frase propia:** Ya lo interrogué; te resumo lo importante.
 - **Sprite:** aguilar_atlas.png
+- **Papel:** interconsulta
 
-### Dr. Solis
+### Dra. Solis
 - **Frase propia:** Yo ya le hubiera dado algo, pero mejor dime tú.
 - **Sprite:** solis_atlas.png
+- **Papel:** urgencias
 
 ### Dra. Ríos
 - **Frase propia:** Con calma: los datos están completos, la decisión es tuya.
@@ -131,6 +138,18 @@ El juego elige una al azar de cada grupo, sin repetir la última.
 - Lleva horas sin moverse ni comer. Esto no me gusta.
 - Hipoactivo, apenas contesta. ¿Por dónde empezamos?
 
+### Interconsulta: presenta un caso difícil <!-- presentHard -->
+- Este me lo quedé yo porque no es fácil. Piénsalo conmigo.
+- Aquí el detalle importa. Léelo dos veces.
+- Me llamaron a interconsulta. Quiero oír tu razonamiento.
+- Si fuera evidente, no estaría yo aquí. ¿Qué ves?
+
+### Interconsulta: da una pista <!-- hint -->
+- Esa opción no se sostiene. Quítala de la lista.
+- Vuelve al dato principal: esa no lo explica.
+- Descarta esa. Con lo que queda, decides tú.
+- Pedir ayuda también es buena medicina. Esa no es.
+
 ### Tras un acierto <!-- ok -->
 - ¡Eso! Ya lo estamos indicando.
 - De acuerdo, tiene sentido. Procedo.
@@ -164,16 +183,33 @@ El juego elige una al azar de cada grupo, sin repetir la última.
 - No decidimos a tiempo; ya intervino el adscrito.
 - La demora también es una decisión, y esta costó.
 
-### Cuando el paciente se descompensa <!-- decompensated -->
+### Interconsulta: el paciente se descompensa <!-- decompensated -->
 - ¡Se nos está yendo! Necesito una maniobra de rescate ya.
 - Reaccionó mal a lo anterior y ahora está inestable. ¿Qué hacemos?
-- Se descompensó. No hay margen para otra equivocación.
+- Ya estoy aquí. Todavía se puede corregir: ¿qué indicamos?
 - Está peor que hace un minuto. Rápido, ¿qué indicamos?
 
-### Cuando el paciente se estabiliza <!-- rescued -->
+### Interconsulta: el paciente se estabiliza <!-- rescued -->
 - Lo estabilizaste. Respiramos otra vez.
 - Ya remonta. Buen rescate.
 - Vuelve a estar estable. Estuvo cerca.
+- Corregiste a tiempo. Eso también cuenta.
+
+### Urgencias: abre la ronda relámpago <!-- flashStart -->
+- ¡Se llenó urgencias! Dime rápido quién pasa primero.
+- Triaje conmigo: tú clasificas, yo muevo camillas.
+- Cinco en la puerta y una cama. ¿Vamos?
+- Sin pensarlo mucho: ¿quién no puede esperar?
+
+### Urgencias: tras una buena ronda <!-- flashGood -->
+- Así sí. Te quiero en mi triaje.
+- La sala respira. Buen ojo.
+- Nadie se quedó esperando de más. ¡Bien!
+
+### Urgencias: tras una ronda floja <!-- flashBad -->
+- Uf. Menos mal que esta fue de práctica.
+- Se nos coló alguno. La próxima ronda los cachamos.
+- Tranquilidad: el triaje se aprende haciéndolo.
 
 <!-- sección: pase -->
 ## 5. Pase de visita del Dr. Celada

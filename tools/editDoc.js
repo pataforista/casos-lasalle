@@ -71,15 +71,26 @@ const LINE_GROUPS = [
   { key: "presentNormal", label: "Presenta un paciente estable" },
   { key: "presentTachy",  label: "Presenta un paciente agitado" },
   { key: "presentBrady",  label: "Presenta un paciente hipoactivo" },
+  { key: "presentHard",   label: "Interconsulta: presenta un caso difícil" },
+  { key: "hint",          label: "Interconsulta: da una pista" },
   { key: "ok",            label: "Tras un acierto" },
   { key: "okStreak",      label: "Tras un acierto en racha (3 o más)" },
   { key: "okSigned",      label: "Tras acertar con la nota firmada" },
   { key: "error",         label: "Tras un error" },
   { key: "errorSigned",   label: "Tras fallar con la nota firmada" },
   { key: "timeout",       label: "Cuando se agota el reloj" },
-  { key: "decompensated", label: "Cuando el paciente se descompensa" },
-  { key: "rescued",       label: "Cuando el paciente se estabiliza" }
+  { key: "decompensated", label: "Interconsulta: el paciente se descompensa" },
+  { key: "rescued",       label: "Interconsulta: el paciente se estabiliza" },
+  { key: "flashStart",    label: "Urgencias: abre la ronda relámpago" },
+  { key: "flashGood",     label: "Urgencias: tras una buena ronda" },
+  { key: "flashBad",      label: "Urgencias: tras una ronda floja" }
 ];
+
+// Papeles fijos: uno y sólo un residente por papel.
+const ROLES = {
+  urgencias: "presenta a los pacientes agitados y dirige la ronda relámpago",
+  interconsulta: "presenta los casos difíciles, da las pistas y entra al rescate cuando el paciente se descompensa"
+};
 
 const FLASH_GROUPS = [
   { key: "urgent", label: "Es urgencia" },
@@ -205,10 +216,15 @@ function exportDoc(content, cases, notes) {
   o.push("");
   o.push("Cada bloque es un residente. Para añadir uno, copia un bloque entero: el sprite debe existir en `assets/sprites/`.");
   o.push("");
+  o.push("Dos residentes llevan **Papel** y son las voces centrales de la guardia. Cada papel debe tenerlo exactamente una persona:");
+  o.push("");
+  for (const [k, v] of Object.entries(ROLES)) o.push(`  - ${k}: ${v}.`);
+  o.push("");
   for (const r of content.ROSTER) {
     o.push(`### ${r.title} ${r.name}`);
     o.push(`- **Frase propia:** ${r.signature}`);
     o.push(`- **Sprite:** ${r.sprite}`);
+    if (r.role) o.push(`- **Papel:** ${r.role}`);
     o.push("");
   }
 
@@ -414,14 +430,21 @@ function parseDoc(text) {
         r.sprite = text1(f);
         if (!/^[\w-]+_atlas\.png$/.test(r.sprite)) fail(f.no, "el sprite debe llamarse `nombre_atlas.png`.");
         else if (!fs.existsSync(path.join(SPRITES, r.sprite))) fail(f.no, `no existe assets/sprites/${r.sprite}.`);
-      } else fail(ln.no, "en un residente sólo valen «Frase propia» y «Sprite».");
+      } else if (label === "papel") {
+        r.role = f.value.toLowerCase();
+        if (!ROLES[r.role]) fail(f.no, `papel desconocido «${f.value}». Posibles: ${Object.keys(ROLES).join(", ")}.`);
+      } else fail(ln.no, "en un residente sólo valen «Frase propia», «Sprite» y «Papel».");
     }
     if (!r.signature) fail(b.no, `${b.title}: falta «Frase propia».`);
     if (!r.sprite) fail(b.no, `${b.title}: falta «Sprite».`);
     if (roster.some(x => x.name === r.name)) fail(b.no, `hay dos residentes llamados ${r.name}.`);
     roster.push(r);
   }
-  if (roster.length < 2) errors.push("Residentes: hacen falta al menos dos (el juego evita repetir el del caso anterior).");
+  for (const role of Object.keys(ROLES)) {
+    const n = roster.filter(x => x.role === role).length;
+    if (n !== 1) errors.push(`Residentes: el papel «${role}» debe tenerlo exactamente una persona; ahora lo tienen ${n}.`);
+  }
+  if (roster.filter(x => !x.role).length < 2) errors.push("Residentes: hacen falta al menos dos sin papel (el juego evita repetir el del caso anterior).");
 
   // 4. Frases
   const residentLines = {};

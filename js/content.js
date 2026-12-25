@@ -105,13 +105,15 @@ const ROSTER = [
     "name": "Aguilar",
     "title": "Dra.",
     "signature": "Ya lo interrogué; te resumo lo importante.",
-    "sprite": "aguilar_atlas.png"
+    "sprite": "aguilar_atlas.png",
+    "role": "interconsulta"
   },
   {
     "name": "Solis",
-    "title": "Dr.",
+    "title": "Dra.",
     "signature": "Yo ya le hubiera dado algo, pero mejor dime tú.",
-    "sprite": "solis_atlas.png"
+    "sprite": "solis_atlas.png",
+    "role": "urgencias"
   },
   {
     "name": "Ríos",
@@ -170,6 +172,18 @@ const RESIDENT_LINES = {
     "Lleva horas sin moverse ni comer. Esto no me gusta.",
     "Hipoactivo, apenas contesta. ¿Por dónde empezamos?"
   ],
+  "presentHard": [
+    "Este me lo quedé yo porque no es fácil. Piénsalo conmigo.",
+    "Aquí el detalle importa. Léelo dos veces.",
+    "Me llamaron a interconsulta. Quiero oír tu razonamiento.",
+    "Si fuera evidente, no estaría yo aquí. ¿Qué ves?"
+  ],
+  "hint": [
+    "Esa opción no se sostiene. Quítala de la lista.",
+    "Vuelve al dato principal: esa no lo explica.",
+    "Descarta esa. Con lo que queda, decides tú.",
+    "Pedir ayuda también es buena medicina. Esa no es."
+  ],
   "ok": [
     "¡Eso! Ya lo estamos indicando.",
     "De acuerdo, tiene sentido. Procedo.",
@@ -206,13 +220,30 @@ const RESIDENT_LINES = {
   "decompensated": [
     "¡Se nos está yendo! Necesito una maniobra de rescate ya.",
     "Reaccionó mal a lo anterior y ahora está inestable. ¿Qué hacemos?",
-    "Se descompensó. No hay margen para otra equivocación.",
+    "Ya estoy aquí. Todavía se puede corregir: ¿qué indicamos?",
     "Está peor que hace un minuto. Rápido, ¿qué indicamos?"
   ],
   "rescued": [
     "Lo estabilizaste. Respiramos otra vez.",
     "Ya remonta. Buen rescate.",
-    "Vuelve a estar estable. Estuvo cerca."
+    "Vuelve a estar estable. Estuvo cerca.",
+    "Corregiste a tiempo. Eso también cuenta."
+  ],
+  "flashStart": [
+    "¡Se llenó urgencias! Dime rápido quién pasa primero.",
+    "Triaje conmigo: tú clasificas, yo muevo camillas.",
+    "Cinco en la puerta y una cama. ¿Vamos?",
+    "Sin pensarlo mucho: ¿quién no puede esperar?"
+  ],
+  "flashGood": [
+    "Así sí. Te quiero en mi triaje.",
+    "La sala respira. Buen ojo.",
+    "Nadie se quedó esperando de más. ¡Bien!"
+  ],
+  "flashBad": [
+    "Uf. Menos mal que esta fue de práctica.",
+    "Se nos coló alguno. La próxima ronda los cachamos.",
+    "Tranquilidad: el triaje se aprende haciéndolo."
   ]
 };
 

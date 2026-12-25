@@ -386,9 +386,27 @@ const Game = (() => {
   }
 
   // Residente aleatorio evitando repetir el del caso anterior
-  function pickResident() {
-    const candidates = ROSTER.filter(r => r.name !== state.resident?.name);
+  // Dos voces centrales con papel fijo: interconsulta (casos difíciles, pistas
+  // y rescates) y urgencias (pacientes agitados y ronda relámpago). El resto
+  // del equipo se reparte los demás casos.
+  function byRole(role) {
+    return ROSTER.find(r => r.role === role) || ROSTER[0];
+  }
+
+  function pickResident(c) {
+    if (isHardCase(c)) return byRole("interconsulta");
+    if (getPatientEcgClass(c) === "tachy") return byRole("urgencias");
+    // También toman casos comunes: en total, cerca de la mitad de la guardia.
+    const central = Math.random() < 0.35;
+    const candidates = ROSTER.filter(r => !!r.role === central && r.name !== state.resident?.name);
     return candidates[Math.floor(Math.random() * candidates.length)] || ROSTER[0];
+  }
+
+  const ROLE_LABELS = { urgencias: "Urgencias", interconsulta: "Interconsulta" };
+  const fullName = (r) => `${r.title} ${r.name}`;
+
+  function quoteHtml(res, line) {
+    return `<strong>${escapeHtml(fullName(res))}:</strong> “${escapeHtml(line)}”`;
   }
 
   // --- LECTURA ---
@@ -456,6 +474,7 @@ const Game = (() => {
   // A veces usa su frase personal para que cada residente tenga voz propia.
   function getResidentPresentLine(ecgClass) {
     if (state.resident?.signature && Math.random() < 0.25) return state.resident.signature;
+    if (isHardCase(state.current)) return pickLine("presentHard");
     if (ecgClass === "tachy") return pickLine("presentTachy");
     if (ecgClass === "brady") return pickLine("presentBrady");
     return pickLine("presentNormal");
@@ -579,12 +598,22 @@ const Game = (() => {
       const bestShift = Economy.getBestShift();
       const accuracy = Economy.getAccuracy();
       const isNewPlayer = Economy.getStats().gamesPlayed === 0;
-      const crew = [...ROSTER].sort(() => Math.random() - 0.5).slice(0, 5);
+      const extras = ROSTER.filter(r => !r.role).sort(() => Math.random() - 0.5);
+      const crewLead = (role) => `
+        <div class="crew-lead">
+          ${Avatars.resident(byRole(role).name, "ok")}
+          <strong>${escapeHtml(fullName(byRole(role)))}</strong>
+          <span>${ROLE_LABELS[role]}</span>
+        </div>`;
 
     root.innerHTML = `
       <div class="miami-card hero-card">
         <div class="hero-title">PsyCase</div>
-        <div class="crew-strip" aria-hidden="true">${crew.map(r => Avatars.resident(r.name, "normal")).join("")}</div>
+        <div class="crew-strip">
+          ${extras[0] ? Avatars.resident(extras[0].name, "normal") : ""}
+          ${crewLead("interconsulta")}${crewLead("urgencias")}
+          ${extras[1] ? Avatars.resident(extras[1].name, "normal") : ""}
+        </div>
         <div class="hero-subtitle">Guardia crítica · decide en segundos</div>
 
         <div class="hero-meta">
@@ -1092,7 +1121,7 @@ const Game = (() => {
           <div class="hudBox">
             <div class="avatar" id="resBox">${Avatars.resident(res.name, state.residentMood)}</div>
             <div class="hud-person">
-              <div class="hud-person-role">Residente</div>
+              <div class="hud-person-role">${ROLE_LABELS[res.role] || "Residente"}</div>
               <div class="hud-person-name">${escapeHtml(res.title)} ${escapeHtml(res.name)}</div>
               <div class="hud-lives" aria-label="${escapeHtml(state.studyMode ? "Vidas ilimitadas" : `${state.lives} vidas`)}">${livesText}</div>
             </div>
@@ -1174,6 +1203,11 @@ const Game = (() => {
     target.classList.add("hint-used");
     target.disabled = true;
     target.setAttribute("aria-label", "Descartada por la pista");
+    const quote = $("#caseQuote");
+    if (quote) {
+      quote.innerHTML = quoteHtml(byRole("interconsulta"), pickLine("hint"));
+      quote.hidden = false;
+    }
     playTone(600, 0.05);
     renderHUD(); // Update buttons and coins
   }
@@ -1322,7 +1356,7 @@ const Game = (() => {
               <div class="caseBadges">${hardBadge}<div class="caseBadge">${escapeHtml(progressBadge)}</div></div>
             </div>
             ${fromBoss ? "" : ecgSvg}
-            ${presentLine ? `<div class="residentQuote"><strong>${escapeHtml(res.title)} ${escapeHtml(res.name)}:</strong> “${escapeHtml(presentLine)}”</div>` : ""}
+            <div class="residentQuote" id="caseQuote" aria-live="polite" ${presentLine ? "" : "hidden"}>${presentLine ? quoteHtml(res, presentLine) : ""}</div>
           </div>
         </div>
         ${isUrgent ? `
@@ -1537,7 +1571,6 @@ const Game = (() => {
     const overlay = $("#modalRoot");
     if (overlay) overlay.innerHTML = "";
 
-    state.resident = pickResident();
     // El residente entra presentando el caso, así que la pose es la de hablar:
     // el retrato acompaña a la frase que aparece justo debajo.
     state.residentMood = "speaking";
@@ -1598,6 +1631,7 @@ const Game = (() => {
       if (state.recentCases.length > 30) state.recentCases.length = 30;
     }
 
+    state.resident = pickResident(state.current);
     beginTask();
   }
 
@@ -1606,6 +1640,8 @@ const Game = (() => {
 
     if (hasMoreTasks()) {
       state.currentTaskIndex++;
+      // El rescate lo toma interconsulta, y se queda hasta cerrar el caso.
+      if (state.decompensated) state.resident = byRole("interconsulta");
       beginTask();
       return;
     }
@@ -1686,7 +1722,13 @@ const Game = (() => {
           ${healed ? `<div class="round-bonus round-bonus--heal">💖 <strong>Recuperas una vida.</strong></div>` : ""}
 
           ${flash ? `
-          <div class="flash-invite">⚡ <strong>Ronda relámpago:</strong> ${GAME_CONFIG.flashCount} frases, ${GAME_CONFIG.flashSeconds} segundos cada una. ¿Urgencia o puede esperar?</div>` : ""}
+          <div class="flash-invite">
+            <div class="avatar">${Avatars.resident(byRole("urgencias").name, "speaking")}</div>
+            <div>
+              <div>${quoteHtml(byRole("urgencias"), pickLine("flashStart"))}</div>
+              <small>⚡ Ronda relámpago: ${GAME_CONFIG.flashCount} frases de ${GAME_CONFIG.flashSeconds} segundos. ¿Urgencia o puede esperar?</small>
+            </div>
+          </div>` : ""}
           <button class="btn-action" id="btnRoundContinue" style="margin-top:16px;">${flash ? "⚡ ¡Vamos!" : "Continuar la guardia"}</button>
           ${flash ? `<button class="btn-action btn-action--ghost" id="btnFlashSkip" style="margin-top:8px;">Saltar</button>` : ""}
         </div>
@@ -1747,6 +1789,7 @@ const Game = (() => {
 
   function startLightning(onDone) {
     const modal = $("#modalRoot");
+    const host = byRole("urgencias");
     const items = pickFlashItems();
     const results = [];
 
@@ -1757,6 +1800,7 @@ const Game = (() => {
       modal.innerHTML = `
         <div class="modal">
           <div class="modalCard flash-card">
+            <div class="avatar avatar--center" id="flashFace">${Avatars.resident(host.name, "speaking")}</div>
             <div class="flash-dots" role="img" aria-label="Frase ${i + 1} de ${items.length}">
               ${items.map((_, k) => `<span class="flash-dot ${k === i ? "flash-dot--now" : k < i ? (results[k] ? "flash-dot--ok" : "flash-dot--bad") : ""}"></span>`).join("")}
             </div>
@@ -1779,6 +1823,7 @@ const Game = (() => {
           if (b.dataset.ok === "1") b.classList.add("flash-btn--right");
         });
         $(".flash-bar").classList.add("flash-bar--stop");
+        Avatars.setMood($("#flashFace"), ok ? "ok" : "worried");
         const verdict = $(".flash-verdict");
         verdict.classList.add(ok ? "flash-verdict--ok" : "flash-verdict--bad");
         verdict.textContent = ok ? `+${GAME_CONFIG.flashReward} 🪙` : `${btn ? "" : "⏰ "}${item.why}`;
@@ -1798,6 +1843,7 @@ const Game = (() => {
     const finish = () => {
       const hits = results.filter(Boolean).length;
       const all = hits === items.length;
+      const good = hits * 2 >= items.length;
       const coins = hits * GAME_CONFIG.flashReward;
       state.shift.coins += coins;
       pushAchievements();
@@ -1805,9 +1851,10 @@ const Game = (() => {
       modal.innerHTML = `
         <div class="modal">
           <div class="modalCard flash-card">
-            <div class="avatar avatar--center">${Avatars.boss(all ? "streak" : hits * 2 >= items.length ? "ok" : "surprised")}</div>
+            <div class="avatar avatar--center">${Avatars.resident(host.name, all ? "streak" : good ? "ok" : "exhausted")}</div>
             <div class="flash-score">${hits}/${items.length}</div>
-            <div class="flash-score-label">${all ? "Ojo clínico impecable" : hits * 2 >= items.length ? "Buen triaje" : "El triaje también se entrena"}${coins ? ` · +${coins} 🪙` : ""}</div>
+            ${coins ? `<div class="flash-score-coins">+${coins} 🪙</div>` : ""}
+            <div class="flash-score-label">${quoteHtml(host, pickLine(good ? "flashGood" : "flashBad"))}</div>
             <button class="btn-action" id="btnRoundContinue" style="margin-top:16px;">Continuar la guardia</button>
           </div>
         </div>`;
