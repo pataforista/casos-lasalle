@@ -136,7 +136,7 @@
     "source_chunks": [
       {
         "chunk_id": "CH_SUI_001_A",
-        "text_content": "El suicidio es un problema de salud pública. Clínicamente, es crucial diferenciar entre: ideación suicida (pensamientos de muerte), planificación (método y oportunidad) e intento (conducta autolesiva con intención letal). Trastornos como depresión mayor y bipolaridad aumentan el riesgo en fases agudas.",
+        "text_content": "El suicidio es un problema de salud pública. Clínicamente, es crucial diferenciar entre: ideación suicida (pensar en quitarse la vida), planificación (método y oportunidad) e intento (conducta autolesiva con intención letal). Trastornos como depresión mayor y bipolaridad aumentan el riesgo en fases agudas.",
         "labels": {
           "rdoc": [
             "Negative Valence Systems",
@@ -149,7 +149,7 @@
       {
         "task_id": "T_SUI_001_A_1",
         "type": "mcq_single_best",
-        "instruction": "Identifique el descriptor fenomenológico que corresponde a 'pensamientos de muerte' sin conducta activa.",
+        "instruction": "Identifique el descriptor fenomenológico que corresponde a pensar en quitarse la vida, sin conducta activa.",
         "expected_answer": "Ideación suicida",
         "distractors": [
           "Hipervigilancia",
@@ -159,7 +159,7 @@
       }
     ],
     "explanation": {
-      "rationale": "La ideación suicida se refiere exclusivamente al contenido del pensamiento (deseo de morir o matarse) antes de que exista un acto conductual. Es el término estándar en la OMS, el DSM-5 y la suicidología clínica.",
+      "rationale": "La ideación suicida se refiere exclusivamente al contenido del pensamiento (pensar en quitarse la vida) antes de que exista un acto conductual. Es el término estándar en la OMS, el DSM-5 y la suicidología clínica.",
       "evidence_chunks": [
         "CH_SUI_001_A"
       ],
@@ -569,7 +569,7 @@
     "source_chunks": [
       {
         "chunk_id": "CH_BIP_001_A",
-        "text_content": "El Trastorno Bipolar se caracteriza por la alternancia de episodios anímicos. El Tipo I requiere al menos un episodio de Manía (ánimo elevado/irritable ≥1 semana, con deterioro funcional grave). El Tipo II implica episodios de Hipomanía (≥4 días, cambio observable sin deterioro grave) y Depresión Mayor. La distinción entre manía e hipomanía es crítica para el diagnóstico.",
+        "text_content": "El Trastorno Bipolar se caracteriza por la alternancia de episodios anímicos. El Tipo I requiere al menos un episodio de Manía (ánimo elevado o irritable con aumento de energía ≥1 semana, con deterioro funcional grave). El Tipo II implica episodios de Hipomanía (≥4 días, cambio observable sin deterioro grave) y Depresión Mayor. La distinción entre manía e hipomanía es crítica para el diagnóstico.",
         "labels": {
           "rdoc": [
             "Positive Valence Systems",
@@ -585,7 +585,7 @@
         "task_id": "T_BIP_001_A_1",
         "type": "mcq_single_best",
         "instruction": "Identifique el descriptor fenomenológico central de la fase maníaca.",
-        "expected_answer": "Ánimo elevado o irritable",
+        "expected_answer": "Ánimo elevado o irritable con aumento de energía",
         "distractors": [
           "Ánimo deprimido y enlentecido",
           "Eutimia con irritabilidad leve",
@@ -962,7 +962,7 @@
         "distractors": [
           "Hipervigilancia nocturna con dificultad para dormir",
           "Hipersomnia diurna aislada con sueño nocturno normal",
-          "Parálisis total al despertar con alucinaciones"
+          "Ronquido con pausas respiratorias durante el sueño"
         ]
       }
     ],
@@ -981,8 +981,8 @@
           "reason": "Sugiere Narcolepsia o Apnea, no parasomnia primariamente."
         },
         {
-          "option": "Parálisis total al despertar con alucinaciones",
-          "reason": "Es la parálisis del sueño, un tipo específico, pero 'conductas automáticas' abarca mejor el grupo descrito (sonambulismo/REM)."
+          "option": "Ronquido con pausas respiratorias durante el sueño",
+          "reason": "Sugiere apnea obstructiva, que es un trastorno respiratorio del sueño y no una parasomnia."
         }
       ],
       "take_home": "Es crucial distinguir parasomnias NREM (confusión, amnesia, infancia) de REM (actuación de sueños, riesgo neurodegenerativo)."
@@ -1147,7 +1147,7 @@
         "task_id": "T_EDU_01_1",
         "type": "mcq_single_best",
         "instruction": "¿Qué hallazgo del examen mental apoya con mayor especificidad un proceso psicótico activo?",
-        "expected_answer": "Ideas de autorreferencia con suspicacia",
+        "expected_answer": "Creencia firme de ser vigilado, con autorreferencia",
         "distractors": [
           "Higiene personal deficiente y desaliño",
           "Latencia del discurso con respuestas breves",
@@ -1168,7 +1168,7 @@
       }
     ],
     "explanation": {
-      "rationale": "Las ideas de autorreferencia son un síntoma positivo (distorsión del contenido del pensamiento) inequívoco de psicosis. La higiene y el contacto visual son signos de deterioro inespecíficos.",
+      "rationale": "La convicción de ser vigilado, sostenida durante meses, orienta a un delirio persecutorio. Las ideas de autorreferencia la apoyan, aunque también pueden aparecer fuera de la psicosis. La higiene y el contacto visual son signos de deterioro inespecíficos.",
       "evidence_chunks": [
         "CH_EDU_01_B"
       ],
@@ -1303,7 +1303,7 @@
     "case_type": "razonamiento_clinico",
     "title": "Ansiedad: Diagnóstico Diferencial Orgánico",
     "educational_level": "licenciatura",
-    "difficulty": "dificil",
+    "difficulty": "media",
     "metadata": {
       "is_real_data": true,
       "content_kind": "vignette"
@@ -1356,7 +1356,7 @@
         },
         {
           "option": "Simulación con fines de beneficio",
-          "reason": "No se pueden simular signos vitales alterados (fiebre, taquicardia) ni hallazgos anatómicos (bocio)."
+          "reason": "El caso no muestra ningún beneficio externo, y el bocio con exoftalmos es un hallazgo físico que obliga a estudiar la tiroides."
         },
         {
           "option": "Trastorno de personalidad evitativa",
@@ -1399,7 +1399,7 @@
     "source_chunks": [
       {
         "chunk_id": "CH_EDU_05_A",
-        "text_content": "Tras asalto hace 2 meses. Flashbacks, pesadillas, evitación e hipervigilancia. Disfunción laboral.",
+        "text_content": "Tras asalto hace 2 meses. Flashbacks, pesadillas, evitación e hipervigilancia. Se culpa por lo ocurrido, se siente distante de su familia y duerme mal. Disfunción laboral.",
         "labels": {
           "rdoc": [
             "Negative Valence Systems"
@@ -1687,7 +1687,7 @@
     "source_chunks": [
       {
         "chunk_id": "CH_EDU_08_A",
-        "text_content": "Masculino con estallidos de ira desproporcionados ante provocaciones mínimas (tráfico, filas). Episodios breves (<30 min), seguidos de culpa/remordimiento inmediatamente.",
+        "text_content": "Masculino con estallidos de ira desproporcionados ante provocaciones mínimas (tráfico, filas). Episodios breves (<30 min), seguidos de culpa/remordimiento inmediatamente. Ocurren unas tres veces por semana desde hace 6 meses, sin lesiones ni daños.",
         "labels": {
           "rdoc": [
             "Negative Valence Systems",
@@ -1822,13 +1822,13 @@
         "task_id": "T_EDU_09_2",
         "type": "mcq_single_best",
         "instruction": "¿Qué dato indica gravedad clínica severa en este caso?",
-        "expected_answer": "Tiempo invertido (>1 hora/día) y presencia de daño físico",
+        "expected_answer": "Cuatro horas diarias de rituales, lesiones en la piel y deterioro laboral severo",
         "distractors": [
           "El contenido de contaminación, que es el más frecuente",
           "La presencia de buena introspección sobre lo irracional",
           "Lavarse las manos después de comer y de ir al baño"
         ],
-        "rationale": "La gravedad del TOC se mide por el tiempo invertido (>1 h/día) y el deterioro funcional, incluido el daño físico. El contenido de contaminación, el insight conservado y el lavado post-comida no son marcadores de gravedad."
+        "rationale": "La gravedad se valora por el tiempo que ocupan los síntomas, el malestar y el deterioro. Más de 1 hora al día es un umbral orientativo para el diagnóstico, no un marcador de gravedad severa. El contenido de contaminación, el insight conservado y el lavado post-comida no son marcadores de gravedad."
       }
     ],
     "explanation": {
@@ -1887,7 +1887,7 @@
     "source_chunks": [
       {
         "chunk_id": "CH_EDU_10_A",
-        "text_content": "Alcohólico crónico, suspende consumo hace 48h. Presenta agitación, temblor, micropsias (alucinaciones visuales) y desorientación.",
+        "text_content": "Paciente con dependencia al alcohol; suspendió el consumo hace 48 h. Presenta agitación, temblor, microzoopsias (ve insectos en la pared) y desorientación.",
         "labels": {
           "rdoc": [
             "Arousal/Regulatory Systems",
@@ -2104,13 +2104,13 @@
         "distractors": [
           "La edad avanzada y los antecedentes médicos",
           "La presencia de desorientación temporoespacial",
-          "El antecedente de Alzheimer de varios años"
+          "El antecedente de demencia de varios años"
         ],
-        "rationale": "El delirium se distingue de la demencia por su inicio agudo (horas a días) y la fluctuación de la atención. La edad, la desorientación y el antecedente de Alzheimer son datos de fondo que no marcan el cambio agudo."
+        "rationale": "El delirium se distingue de la demencia por su inicio agudo (horas a días) y la fluctuación de la atención. La edad, la desorientación y el antecedente de demencia son datos de fondo que no marcan el cambio agudo."
       }
     ],
     "explanation": {
-      "rationale": "Un cambio mental agudo con fiebre en un anciano es delirium (causa médica) hasta demostrar lo contrario. La infección urinaria es la causa más común.",
+      "rationale": "Un cambio mental agudo con fiebre en un anciano es delirium (causa médica) hasta demostrar lo contrario. Las infecciones son un desencadenante frecuente; la disuria orienta aquí al foco urinario.",
       "evidence_chunks": [
         "CH_EDU_12_A"
       ],
@@ -2136,7 +2136,7 @@
           "reason": "Compartida por ambas condiciones; no distingue la causa aguda."
         },
         {
-          "option": "El antecedente de Alzheimer de varios años",
+          "option": "El antecedente de demencia de varios años",
           "reason": "Es el sustrato de fondo; el cambio agudo es lo que define el delirium."
         }
       ],
@@ -2205,11 +2205,11 @@
           "Bradicinesia marcada",
           "Hiporreflexia"
         ],
-        "rationale": "El síndrome serotoninérgico cursa con hiperreflexia y clonus (cuadro neuromuscular hiperactivo). El SNM cursa con rigidez en tubo de plomo, bradicinesia e hiporreflexia (cuadro hipoactivo)."
+        "rationale": "El síndrome serotoninérgico cursa con hiperreflexia y clonus (cuadro neuromuscular hiperactivo). El SNM cursa con rigidez en tubo de plomo, bradicinesia y reflejos normales o disminuidos (cuadro hipoactivo)."
       }
     ],
     "explanation": {
-      "rationale": "El tramadol tiene actividad serotoninérgica y, combinado con ISRS, precipita toxicidad. La tríada de Hunter (clonus, agitación, diaforesis/hipertermia) es diagnóstica.",
+      "rationale": "El tramadol tiene actividad serotoninérgica y, combinado con ISRS, precipita toxicidad. Cumple los criterios de Hunter: clonus tras exposición a un serotoninérgico, con hiperreflexia y diaforesis.",
       "evidence_chunks": [
         "CH_EDU_16_A",
         "CH_EDU_16_B"
@@ -2237,10 +2237,10 @@
         },
         {
           "option": "Hiporreflexia",
-          "reason": "Apunta a SNM; el síndrome serotoninérgico cursa con hiperreflexia."
+          "reason": "No aparece aquí: en el SNM los reflejos suelen estar normales o disminuidos; el síndrome serotoninérgico cursa con hiperreflexia."
         }
       ],
-      "take_home": "Hiperreflexia + Clonus = Serotonina. Rigidez + Hiporreflexia = Dopamina (SNM)."
+      "take_home": "Hiperreflexia + Clonus = Serotonina. Rigidez en tubo de plomo, sin clonus = piensa en SNM."
     },
     "rdoc": [
       "Cognitive Systems"
@@ -2356,7 +2356,7 @@
     "case_type": "razonamiento_clinico",
     "title": "TCA: Criterios de Ingreso en Anorexia",
     "educational_level": "licenciatura",
-    "difficulty": "media",
+    "difficulty": "dificil",
     "metadata": {
       "is_real_data": true,
       "content_kind": "vignette"
@@ -2403,7 +2403,7 @@
           "Desarrollo de diabetes mellitus tipo 2 por resistencia a la insulina",
           "Hipotiroidismo secundario a la ganancia de peso"
         ],
-        "rationale": "En anorexia grave, la realimentación sin monitoreo de electrolitos puede precipitar el síndrome de realimentación (hipofosfatemia, falla cardíaca), sobre todo en la primera semana y con IMC mediano <70%. La ganancia de peso, la diabetes tipo 2 y el hipotiroidismo no son riesgos agudos de la realimentación."
+        "rationale": "En anorexia grave, la realimentación sin monitoreo de electrolitos puede precipitar el síndrome de realimentación (hipofosfatemia, falla cardíaca), sobre todo en la primera semana y con menos del 70 % del IMC mediano para la edad y el sexo. La ganancia de peso, la diabetes tipo 2 y el hipotiroidismo no son riesgos agudos de la realimentación."
       }
     ],
     "explanation": {
@@ -2533,7 +2533,7 @@
         },
         {
           "option": "Prescribir benzodiacepinas sin límite de plazo",
-          "reason": "Las benzodiacepinas están generalmente contraindicadas en el TLP: riesgo de dependencia, desinhibición conductual y sobredosis. No son tratamiento de primera línea."
+          "reason": "Las benzodiacepinas están desaconsejadas en el TLP, sobre todo a largo plazo: riesgo de dependencia, desinhibición conductual y sobredosis. No son tratamiento de primera línea."
         }
       ],
       "take_home": "Las autolesiones en TLP suelen tener función de regulación emocional (alivio de tensión), no siempre intención de muerte, pero el riesgo suicida es alto."
@@ -2553,7 +2553,7 @@
     "case_type": "razonamiento_clinico",
     "title": "Catatonia: Diagnóstico y Manejo",
     "educational_level": "licenciatura",
-    "difficulty": "media",
+    "difficulty": "dificil",
     "metadata": {
       "is_real_data": true,
       "content_kind": "vignette"
@@ -2778,7 +2778,7 @@
         },
         {
           "option": "Síntomas exclusivamente físicos sin componente cognitivo",
-          "reason": "Los criterios DSM-5 para el trastorno de pánico requieren síntomas cognitivos (miedo a morir, miedo a 'volverse loco' o perder el control) además de los síntomas somáticos. Una crisis puramente física sin componente cognitivo apuntaría más a una causa médica cardíaca o endocrina."
+          "reason": "El DSM-5-TR pide 4 o más de 13 síntomas y no obliga a que haya miedo a morir o a perder el control. Existen crisis sin componente cognitivo, así que este dato no las distingue; ante síntomas solo físicos conviene además descartar una causa médica."
         }
       ],
       "take_home": "Pánico = crisis aguda, breve e inesperada. TAG = preocupación crónica y difusa. Ambos pueden coexistir."
@@ -2968,7 +2968,7 @@
         },
         {
           "option": "Preocupación excesiva por el peso",
-          "reason": "La preocupación por el peso es compartida por anorexia y bulimia; el dato diferencial es el peso corporal: IMC 23 (no bajo) excluye anorexia y confirma bulimia."
+          "reason": "La preocupación por el peso es compartida por anorexia y bulimia; el dato diferencial es el peso corporal: IMC 23 (no bajo) excluye anorexia y, junto con los atracones y los vómitos, orienta a bulimia."
         }
       ],
       "take_home": "Diferenciador clave: Anorexia = bajo peso. Bulimia = peso normal o sobrepeso."
@@ -3072,7 +3072,7 @@
       {
         "task_id": "T_CLIN_006_1",
         "type": "mcq_single_best",
-        "instruction": "Mujer de 30 años, 2 meses después de divorcio, presenta tristeza, insomnio y dificultad para concentrarse. No cumple criterios completos para depresión mayor. ¿Cuál es el diagnóstico más probable?",
+        "instruction": "Mujer de 30 años, 2 meses después de divorcio, presenta tristeza, insomnio y dificultad para concentrarse; ha faltado al trabajo varias veces. No cumple criterios completos para depresión mayor. ¿Cuál es el diagnóstico más probable?",
         "expected_answer": "Trastorno de adaptación con estado de ánimo depresivo",
         "distractors": [
           "Trastorno depresivo mayor, episodio único moderado",
@@ -3082,7 +3082,7 @@
       }
     ],
     "explanation": {
-      "rationale": "El trastorno de adaptación se diagnostica cuando hay un estresor claro, los síntomas son clínicamente significativos pero no alcanzan el umbral para otro trastorno, y hay una relación temporal directa (inicio a los 3 meses).",
+      "rationale": "El trastorno de adaptación se diagnostica cuando hay un estresor claro, los síntomas son clínicamente significativos pero no alcanzan el umbral para otro trastorno, y hay una relación temporal directa (inicio dentro de los 3 meses siguientes).",
       "evidence_chunks": [
         "CH_CLIN_006"
       ],
@@ -3093,14 +3093,14 @@
         },
         {
           "option": "Duelo normal con tristeza proporcionada al evento",
-          "reason": "El divorcio no es una muerte, y la intensidad de los síntomas puede ser mayor a la esperable."
+          "reason": "Ya hay deterioro: ha faltado al trabajo varias veces. Eso rebasa la reacción esperable ante una separación."
         },
         {
           "option": "Trastorno de estrés postraumático tras un evento amenazante",
           "reason": "El divorcio no es un evento traumático criterio (muerte, amenaza de muerte, lesión grave o violencia sexual) y no hay clúster de intrusión ni de hiperalerta."
         }
       ],
-      "take_home": "El trastorno de adaptación es el diagnóstico más frecuente en consulta de atención primaria. Recuerda: hay un 'gatillo' externo."
+      "take_home": "Trastorno de adaptación = estresor identificable + malestar desproporcionado o deterioro, sin cumplir criterios de otro trastorno."
     },
     "rdoc": [
       "Negative Valence Systems"
@@ -3246,7 +3246,7 @@
     "case_type": "razonamiento_clinico",
     "title": "Trastorno de Conversión (Síntomas Neurológicos Funcionales)",
     "educational_level": "licenciatura",
-    "difficulty": "media",
+    "difficulty": "dificil",
     "metadata": {
       "is_real_data": true,
       "content_kind": "teoria"
@@ -3266,7 +3266,7 @@
       {
         "task_id": "T_CLIN_009_1",
         "type": "mcq_single_best",
-        "instruction": "Mujer de 25 años con debilidad en pierna izquierda que empeora cuando se le presta atención. La exploración muestra caída de la pierna al realizar maniobra de Hoover (al levantar la pierna sana, la 'paralizada' no empuja hacia abajo). ¿Qué diagnóstico sugiere?",
+        "instruction": "Mujer de 25 años con debilidad en pierna izquierda que empeora cuando se le presta atención. Cuando se le pide extender la cadera izquierda no hace fuerza; al levantar la pierna derecha contra resistencia, la izquierda sí empuja hacia abajo. ¿Qué diagnóstico sugiere?",
         "expected_answer": "Trastorno de conversión (síntoma neurológico funcional)",
         "distractors": [
           "Esclerosis múltiple con brote motor en la pierna",
@@ -3276,7 +3276,7 @@
       }
     ],
     "explanation": {
-      "rationale": "La prueba de Hoover es positiva cuando la extensión de la cadera en la pierna 'paralizada' no ocurre al intentar levantar la pierna sana (porque el paciente no realiza el movimiento voluntario de extensión, que sería automático si hubiera debilidad orgánica). Es altamente específica para debilidad funcional.",
+      "rationale": "Este es el signo de Hoover positivo: la extensión de cadera que falta cuando se pide de forma voluntaria aparece sola al flexionar la otra pierna contra resistencia. Esa discrepancia apoya una debilidad funcional. En la debilidad orgánica, la pierna tampoco empuja de forma automática.",
       "evidence_chunks": [
         "CH_CLIN_009"
       ],
@@ -3294,7 +3294,7 @@
           "reason": "Cursaría con espasticidad, hiperreflexia y signo de Babinski, no mencionados."
         }
       ],
-      "take_home": "La prueba de Hoover es tu mejor aliada para diferenciar debilidad funcional de orgánica en extremidad inferior."
+      "take_home": "Signo de Hoover: la fuerza que falta a la orden aparece de forma automática. Es un signo positivo de debilidad funcional, no un diagnóstico por descarte."
     },
     "rdoc": [
       "Sensorimotor Systems"
@@ -3442,7 +3442,7 @@
     "case_type": "razonamiento_clinico",
     "title": "Duelo vs. Depresión Mayor",
     "educational_level": "licenciatura",
-    "difficulty": "media",
+    "difficulty": "dificil",
     "metadata": {
       "is_real_data": true,
       "content_kind": "teoria"
@@ -3462,7 +3462,7 @@
       {
         "task_id": "T_CLIN_012_1",
         "type": "mcq_single_best",
-        "instruction": "Viudo refiere que 8 meses después de la muerte de su esposa sigue sintiendo tristeza intensa todos los días, no puede disfrutar nada (ni con sus hijos ni hobbies), siente que es 'inútil' y tiene ideas de que 'la vida no vale la pena'. ¿Qué orientación diagnóstica tiene mayor peso?",
+        "instruction": "Viudo refiere que 8 meses después de la muerte de su esposa sigue sintiendo tristeza intensa todos los días, no puede disfrutar nada (ni con sus hijos ni hobbies), siente que es 'inútil' y tiene ideas de que 'la vida no vale la pena'. Según el DSM-5-TR, ¿qué orientación diagnóstica tiene mayor peso?",
         "expected_answer": "Trastorno depresivo mayor",
         "distractors": [
           "Duelo normal",
@@ -3472,7 +3472,7 @@
       }
     ],
     "explanation": {
-      "rationale": "La anhedonia generalizada (no puede disfrutar nada, ni con hijos ni hobbies), la baja autoestima ('soy inútil') y la ideación de muerte sin la intención de 'unirse' al ser querido son características del Trastorno Depresivo Mayor (TDM), no del duelo prolongado. El TDM puede precipitarse por una pérdida, pero se distingue por la anhedonia global y la pérdida de autoestima independientes del recuerdo del fallecido. Además, a los 8 meses no cumple el criterio temporal del trastorno de duelo prolongado del DSM-5-TR (≥12 meses en adultos; ≥6 meses en niños y adolescentes), por lo que la orientación de mayor peso es TDM comórbido al duelo.",
+      "rationale": "La anhedonia generalizada (no puede disfrutar nada, ni con hijos ni hobbies), la baja autoestima ('soy inútil') y la ideación de muerte sin la intención de 'unirse' al ser querido son características del Trastorno Depresivo Mayor (TDM), no del duelo prolongado. El TDM puede precipitarse por una pérdida, pero se distingue por la anhedonia global y la pérdida de autoestima independientes del recuerdo del fallecido. Además, a los 8 meses no cumple el criterio temporal del trastorno de duelo prolongado del DSM-5-TR (≥12 meses en adultos; ≥6 meses en niños y adolescentes; la CIE-11 pide al menos 6 meses), por lo que la orientación de mayor peso es TDM comórbido al duelo.",
       "evidence_chunks": [
         "CH_CLIN_012"
       ],
@@ -3527,7 +3527,7 @@
       {
         "task_id": "T_CLIN_013_1",
         "type": "mcq_single_best",
-        "instruction": "Paciente refiere que se acuesta a las 23:00 pero se queda dando vueltas hasta las 2:00 am, 4-5 noches por semana, desde hace 4 meses. Durante el día está cansado e irritable. ¿Cuál es el diagnóstico?",
+        "instruction": "Paciente refiere que se acuesta a las 23:00 pero se queda dando vueltas hasta las 2:00 am, 4-5 noches por semana, desde hace 4 meses. Durante el día está cansado e irritable. También le ocurre en vacaciones, aunque cambie la hora de acostarse. ¿Cuál es el diagnóstico?",
         "expected_answer": "Trastorno de insomnio (dificultad para iniciar el sueño)",
         "distractors": [
           "Insomnio situacional agudo de menos de un mes",
@@ -3548,7 +3548,7 @@
         },
         {
           "option": "Trastorno del ritmo circadiano de fase retardada",
-          "reason": "Se caracteriza por un retraso del reloj biológico (no puede dormir antes de las 2 am, pero si duerme a esa hora, lo hace bien). Aquí la dificultad es para iniciar el sueño a la hora deseada."
+          "reason": "Se caracteriza por un retraso del reloj biológico (no puede dormir antes de las 2 am, pero si duerme a esa hora, lo hace bien). Aquí la dificultad persiste aunque cambie de horario."
         },
         {
           "option": "Síndrome de piernas inquietas con inquietud nocturna",
@@ -3674,15 +3674,15 @@
       "why_not": [
         {
           "option": "Cumple solo 2 criterios: inestabilidad afectiva y sensación de vacío",
-          "reason": "No se mencionan impulsividad en gastos/sustancias, alteración de identidad, ira intensa, etc."
+          "reason": "Deja fuera dos criterios que sí están en el caso: las autolesiones y el miedo al abandono."
         },
         {
           "option": "Cumple 3 criterios: inestabilidad afectiva, vacío y autolesiones",
-          "reason": "No se mencionan impulsividad en gastos/sustancias, alteración de identidad, ira intensa, etc."
+          "reason": "Deja fuera un criterio que sí está en el caso: el miedo extremo al abandono."
         },
         {
           "option": "Cumple los 9 criterios del trastorno límite de personalidad",
-          "reason": "No se mencionan impulsividad en gastos/sustancias, alteración de identidad, ira intensa, etc."
+          "reason": "El caso no menciona impulsividad, alteración de la identidad, ira intensa, relaciones inestables ni síntomas paranoides o disociativos."
         }
       ],
       "take_home": "El TLP es el 'gran simulador' de la psiquiatría. El miedo al abandono y las autolesiones sin ideación suicida son pistas clave."
@@ -3751,7 +3751,7 @@
           "reason": "Solo explica la agresión, no el patrón de estafas, irresponsabilidad crónica ni falta de remordimiento."
         }
       ],
-      "take_home": "El TASP requiere antecedente de trastorno de conducta antes de los 15 años. No hay remordimiento (a diferencia del TLP, donde sí lo hay post-crisis)."
+      "take_home": "El TASP requiere antecedente de trastorno de conducta antes de los 15 años. La falta de remordimiento es característica, aunque no obligatoria."
     },
     "rdoc": [
       "Positive Valence Systems"
@@ -3788,7 +3788,7 @@
         "task_id": "T_CLIN_017_1",
         "type": "mcq_single_best",
         "instruction": "Paciente que inició sertralina hace 3 días refiere náuseas, cefalea y dificultad para alcanzar el orgasmo. ¿Cuál es la conducta más adecuada?",
-        "expected_answer": "Náuseas/cefalea transitorias; disfunción sexual puede persistir",
+        "expected_answer": "Mantener la dosis, explicar que las molestias suelen ceder y vigilar la función sexual",
         "distractors": [
           "Suspender sertralina inmediatamente por intolerancia",
           "Aumentar la dosis para acelerar efecto terapéutico",
@@ -3804,7 +3804,7 @@
       "why_not": [
         {
           "option": "Suspender sertralina inmediatamente por intolerancia",
-          "reason": "Suspensión abrupta antes del mes puede provocar síndrome de discontinuación (mareos, náuseas, parestesias). Los efectos adversos iniciales son esperables y no constituyen intolerancia real; deben manejarse con educación y espera."
+          "reason": "A los 3 días, las náuseas y la cefalea son esperables y suelen ceder en 1-2 semanas. No constituyen intolerancia: suspender ahora priva al paciente de un tratamiento que aún no ha podido actuar."
         },
         {
           "option": "Aumentar la dosis para acelerar efecto terapéutico",
@@ -3853,7 +3853,7 @@
         "task_id": "T_CLIN_018_1",
         "type": "mcq_single_best",
         "instruction": "Paciente con esquizofrenia inicia tratamiento con olanzapina. ¿Qué monitoreo metabólico debe realizarse al inicio y a los 3 meses?",
-        "expected_answer": "Peso, glucemia en ayunas, perfil lipídico y presión arterial",
+        "expected_answer": "Peso, perímetro abdominal, glucemia en ayunas, lípidos y presión arterial",
         "distractors": [
           "Solo peso, talla y perímetro abdominal al inicio",
           "Hemograma completo, función hepática y electrolitos",
@@ -3862,7 +3862,7 @@
       }
     ],
     "explanation": {
-      "rationale": "El síndrome metabólico (obesidad, hiperglucemia, dislipidemia, HTA) es un efecto adverso grave y frecuente de olanzapina. El monitoreo debe incluir los cuatro componentes según guías clínicas.",
+      "rationale": "El síndrome metabólico (obesidad, hiperglucemia, dislipidemia, HTA) es un efecto adverso grave y frecuente de olanzapina. El monitoreo debe cubrir todos sus componentes; la frecuencia de cada medida varía según la guía.",
       "evidence_chunks": [
         "CH_CLIN_018"
       ],
@@ -3880,7 +3880,7 @@
           "reason": "Eso es para risperidona y paliperidona (efecto hiperprolactinémico), no el monitoreo metabólico primario de olanzapina."
         }
       ],
-      "take_home": "Olanzapina y clozapina = campeones en efectividad, también campeones en diabetes y obesidad. Monitorea cada 3 meses."
+      "take_home": "Olanzapina y clozapina = campeones en efectividad, también campeones en diabetes y obesidad. Mide al inicio, a los 3 meses y después de forma periódica."
     },
     "rdoc": [
       "Cognitive Systems"
@@ -3904,7 +3904,7 @@
     "source_chunks": [
       {
         "chunk_id": "CH_CLIN_019",
-        "text_content": "El litio tiene un índice terapéutico estrecho. Niveles recomendados: para manía aguda 0.8-1.2 mEq/L, para mantenimiento 0.6-0.8 mEq/L. Toxicidad leve (1.5-2.0): náuseas, temblor fino, letargo. Toxicidad moderada (2.0-2.5): ataxia, disartria, confusión. Toxicidad severa (>2.5): convulsiones, coma, falla renal. La deshidratación, AINEs y diuréticos tiazídicos aumentan los niveles.",
+        "text_content": "El litio tiene un índice terapéutico estrecho. Niveles recomendados: para manía aguda 0.8-1.2 mEq/L, para mantenimiento 0.6-0.8 mEq/L. El temblor fino puede aparecer con niveles terapéuticos; el temblor grueso orienta a toxicidad. Toxicidad leve (1.5-2.0): náuseas, diarrea, letargo. Toxicidad moderada (2.0-2.5): ataxia, disartria, confusión. Toxicidad severa (>2.5): convulsiones, coma, falla renal. La deshidratación, AINEs y diuréticos tiazídicos aumentan los niveles.",
         "labels": {
           "rdoc": [
             "Positive Valence Systems",
@@ -3917,7 +3917,7 @@
       {
         "task_id": "T_CLIN_019_1",
         "type": "mcq_single_best",
-        "instruction": "Paciente en mantenimiento con litio (nivel previo 0.7) inicia ibuprofeno por dolor lumbar. A los 5 días refiere temblor fino, náuseas y 'sensación de mareo'. ¿Cuál es la causa más probable?",
+        "instruction": "Paciente en mantenimiento con litio (nivel previo 0.7) inicia ibuprofeno por dolor lumbar. A los 5 días presenta temblor grueso de manos, náuseas, diarrea y marcha inestable. ¿Cuál es la causa más probable?",
         "expected_answer": "Aumento del nivel de litio por interacción con AINE (ibuprofeno)",
         "distractors": [
           "Toxicidad por litio sin relación con otros fármacos",
@@ -3927,7 +3927,7 @@
       }
     ],
     "explanation": {
-      "rationale": "Los AINE (excepto aspirina) disminuyen la excreción renal de litio, elevando sus niveles. La tríada temblor + náuseas + inestabilidad sugiere toxicidad leve, precipitada por la interacción.",
+      "rationale": "Los AINE (excepto aspirina) disminuyen la excreción renal de litio, elevando sus niveles. El temblor grueso, la diarrea y la inestabilidad sugieren toxicidad precipitada por la interacción: hay que medir el nivel de litio y la función renal, y retirar el ibuprofeno.",
       "evidence_chunks": [
         "CH_CLIN_019"
       ],
@@ -3938,7 +3938,7 @@
         },
         {
           "option": "Efecto adverso neurológico directo del ibuprofeno",
-          "reason": "El ibuprofeno rara vez causa temblor y mareo como efecto primario."
+          "reason": "El ibuprofeno rara vez causa temblor e inestabilidad como efecto primario."
         },
         {
           "option": "Progresión de la enfermedad de base con nuevo episodio",
@@ -3993,7 +3993,7 @@
       }
     ],
     "explanation": {
-      "rationale": "La suspensión abrupta de BZD después de uso crónico (>8 meses) puede causar abstinencia severa, incluyendo crisis convulsivas. La desescalada lenta es obligatoria (10-25% de la dosis cada 1-2 semanas). El cambio a diazepam previo al taper (protocolo de Ashton) es una alternativa válida en la práctica, pero la respuesta más directa y segura en cualquier contexto es la reducción gradual del propio fármaco.",
+      "rationale": "La suspensión abrupta de BZD después de uso crónico (aquí, 8 meses) puede causar abstinencia severa, incluyendo crisis convulsivas. La reducción debe ser gradual e individualizada, durante semanas o meses, y se ajusta a la respuesta del paciente. El cambio a diazepam previo al taper (protocolo de Ashton) es una alternativa válida en la práctica, pero la respuesta más directa y segura en cualquier contexto es la reducción gradual del propio fármaco.",
       "evidence_chunks": [
         "CH_CLIN_020"
       ],
@@ -4011,7 +4011,7 @@
           "reason": "Refuerza la tolerancia y dependencia, no resuelve el problema de fondo."
         }
       ],
-      "take_home": "Las benzodiacepinas no son para uso crónico. Si llevan >4 semanas, no suspendas de golpe. La retirada debe ser lenta (10-25% de la dosis cada 1-2 semanas)."
+      "take_home": "Las benzodiacepinas no son para uso crónico. Si llevan >4 semanas, no suspendas de golpe. La retirada debe ser gradual e individualizada, durante semanas o meses."
     },
     "rdoc": [
       "Arousal/Regulatory Systems",
@@ -4178,8 +4178,8 @@
       {
         "task_id": "T_HOSP_003_1",
         "type": "mcq_single_best",
-        "instruction": "Madre refiere que desde hace 1 mes (su hijo tiene 5 semanas) se siente muy triste, llora diario, siente que 'no es buena madre' y le cuesta mucho cuidar al bebé. ¿Cuál es el diagnóstico?",
-        "expected_answer": "Depresión posparto mayor",
+        "instruction": "Madre refiere que desde hace 1 mes (su hijo tiene 5 semanas) se siente muy triste, llora diario, ya no disfruta nada, está agotada incluso cuando descansa, duerme mal aunque el bebé duerma, siente culpa porque 'no es buena madre' y le cuesta mucho cuidar al bebé. ¿Cuál es el diagnóstico?",
+        "expected_answer": "Trastorno depresivo mayor con inicio en el periparto",
         "distractors": [
           "Tristeza postparto (Maternity blues)",
           "Psicosis postparto",
@@ -4230,7 +4230,7 @@
     "source_chunks": [
       {
         "chunk_id": "CH_HOSP_004",
-        "text_content": "Un episodio maníaco requiere: Ánimo elevado, expansivo o irritable persistente (al menos 1 semana, o cualquier duración si requiere hospitalización) más 3 o más de: 1) Autoestima inflada/grandeza, 2) Disminución de necesidad de sueño, 3) Verborrea, 4) Fuga de ideas, 5) Distraibilidad, 6) Aumento de actividad dirigida o agitación, 7) Participación excesiva en actividades riesgosas. Ante el riesgo financiero grave y la imposibilidad de cuidado en casa, el equipo de urgencias decide su hospitalización.",
+        "text_content": "Un episodio maníaco requiere: Ánimo elevado, expansivo o irritable persistente (al menos 1 semana, o cualquier duración si requiere hospitalización) más 3 o más de: 1) Autoestima inflada/grandeza, 2) Disminución de necesidad de sueño, 3) Verborrea, 4) Fuga de ideas, 5) Distraibilidad, 6) Aumento de actividad dirigida o agitación, 7) Participación excesiva en actividades riesgosas.",
         "labels": {
           "rdoc": [
             "Arousal/Regulatory Systems",
@@ -4243,7 +4243,7 @@
       {
         "task_id": "T_HOSP_004_1",
         "type": "mcq_single_best",
-        "instruction": "Hombre de 30 años llega a urgencias: lleva 5 días sin dormir y dice no estar cansado, ha gastado sus ahorros en 3 autos nuevos y habla tan rápido que es difícil interrumpirlo. ¿Cuál es el diagnóstico?",
+        "instruction": "Hombre de 30 años llega a urgencias eufórico: lleva 5 días sin dormir y dice no estar cansado, ha gastado sus ahorros en 3 autos nuevos y habla tan rápido que es difícil interrumpirlo. El tamiz toxicológico es negativo y, por el riesgo, el equipo decide hospitalizarlo. ¿Cuál es el diagnóstico?",
         "expected_answer": "Episodio maníaco (bipolar I)",
         "distractors": [
           "Episodio hipomaníaco (bipolar II)",
@@ -4253,7 +4253,7 @@
       }
     ],
     "explanation": {
-      "rationale": "Presenta disminución de la necesidad de sueño, verborrea y gastos excesivos (actividades de alto riesgo). El DSM-5 establece que el episodio maníaco requiere al menos 7 días, SALVO que la gravedad requiera hospitalización — en cuyo caso puede diagnosticarse con cualquier duración. Los gastos de todos sus ahorros representan un deterioro grave que justifica el diagnóstico de episodio maníaco independientemente de los 5 días de duración.",
+      "rationale": "Presenta disminución de la necesidad de sueño, verborrea y gastos excesivos (actividades de alto riesgo). El DSM-5 establece que el episodio maníaco requiere al menos 7 días, SALVO que la gravedad requiera hospitalización — en cuyo caso puede diagnosticarse con cualquier duración. Aquí el equipo decide hospitalizarlo, así que los 5 días bastan.",
       "evidence_chunks": [
         "CH_HOSP_004"
       ],
@@ -4268,10 +4268,10 @@
         },
         {
           "option": "Consumo de cocaína (intoxicación)",
-          "reason": "No hay antecedente de consumo ni intoxicación aguda descrita; el patrón (disminución de necesidad de sueño + gastos + verborrea) es un episodio maníaco completo que además requiere hospitalización."
+          "reason": "El tamiz toxicológico es negativo; el patrón (disminución de necesidad de sueño + gastos + verborrea) es un episodio maníaco completo que además requiere hospitalización."
         }
       ],
-      "take_home": "Manía = 1 semana + gran disfunción. Hipomanía = 4 días + no disfunción grave."
+      "take_home": "Manía = 1 semana con deterioro grave, o cualquier duración si requiere hospitalización. Hipomanía = 4 días + no disfunción grave."
     },
     "rdoc": [
       "Arousal/Regulatory Systems",
@@ -4514,7 +4514,7 @@
       "why_not": [
         {
           "option": "Hipopotasemia severa con alteraciones del ECG",
-          "reason": "Aunque los electrólitos séricos pueden alterarse secundariamente, la elevación masiva de CPK secundaria a la rabdomiólisis extrema es el marcador patognomónico principal en el SNM."
+          "reason": "Aunque los electrólitos séricos pueden alterarse secundariamente, la elevación masiva de CPK secundaria a la rabdomiólisis extrema es el hallazgo más característico del SNM. No es exclusiva: también sube con agitación intensa, inyecciones IM o traumatismos."
         },
         {
           "option": "Linfocitosis con eosinofilia en el hemograma",
@@ -4550,7 +4550,7 @@
     "source_chunks": [
       {
         "chunk_id": "CH_HOSP_009",
-        "text_content": "La encefalopatía de Wernicke se debe a deficiencia de tiamina (Vitamina B1), común en alcoholismo crónico. Tríada clásica: 1) Ataxia, 2) Oftalmoplejía (usualmente nistagmo o parálisis del VI par), 3) Confusión. El tratamiento es tiamina parenteral inmediata. Si se da glucosa antes que tiamina, el cuadro puede empeorar drásticamente.",
+        "text_content": "La encefalopatía de Wernicke se debe a deficiencia de tiamina (Vitamina B1), común en alcoholismo crónico. Tríada clásica: 1) Ataxia, 2) Oftalmoplejía (usualmente nistagmo o parálisis del VI par), 3) Confusión. El tratamiento es tiamina parenteral inmediata. Dar glucosa sin tiamina puede precipitar o agravar el cuadro; si hay hipoglucemia, la glucosa no se retrasa y la tiamina se administra a la vez.",
         "labels": {
           "rdoc": [
             "Cognitive Systems",
@@ -4563,7 +4563,7 @@
       {
         "task_id": "T_HOSP_009_1",
         "type": "mcq_single_best",
-        "instruction": "Paciente con dependencia al alcohol llega desorientado, con marcha inestable y nistagmo horizontal. ¿Cuál es la primera intervención terapéutica?",
+        "instruction": "Paciente con dependencia al alcohol llega desorientado, con marcha inestable y nistagmo horizontal. La glucemia capilar es normal. ¿Cuál es la primera intervención terapéutica?",
         "expected_answer": "Administrar Tiamina IM o IV",
         "distractors": [
           "Suero glucosado al 5% inmediato",
@@ -4573,14 +4573,14 @@
       }
     ],
     "explanation": {
-      "rationale": "La sospecha de Wernicke obliga a administrar tiamina antes que cualquier otra cosa, especialmente antes de la glucosa (que consume la poca tiamina restante y puede causar daño cerebral irreversible).",
+      "rationale": "La sospecha de Wernicke obliga a administrar tiamina parenteral sin demora. Con glucemia normal, va antes que la glucosa. En hipoglucemia no se retrasa la glucosa: se dan juntas o la tiamina enseguida.",
       "evidence_chunks": [
         "CH_HOSP_009"
       ],
       "why_not": [
         {
           "option": "Suero glucosado al 5% inmediato",
-          "reason": "La administración de glucosa sin tiamina previa agota la poca tiamina celular y puede precipitar o agravar de forma irreversible la encefalopatía de Wernicke."
+          "reason": "La glucemia es normal, así que no hay urgencia de glucosa y darla sin tiamina puede agravar el cuadro. En hipoglucemia sería distinto: la glucosa no se retrasa."
         },
         {
           "option": "Lorazepam para evitar abstinencia",
@@ -4591,7 +4591,7 @@
           "reason": "La neuroimagen es útil para descartar otras patologías (como hematomas), pero ante la sospecha clínica de Wernicke, la tiamina parenteral debe aplicarse de inmediato y sin demoras por estudios."
         }
       ],
-      "take_home": "En urgencias: 'Tiamina antes que Glucosa' en el paciente alcohólico o desnutrido."
+      "take_home": "Sospecha de Wernicke = tiamina parenteral ya. Si hay hipoglucemia, corrige la glucosa sin esperar y da tiamina al mismo tiempo."
     },
     "rdoc": [
       "Cognitive Systems",
@@ -4609,7 +4609,7 @@
     "case_type": "farmacologia",
     "title": "Intoxicación Aguda por Litio: Manejo",
     "educational_level": "licenciatura",
-    "difficulty": "media",
+    "difficulty": "dificil",
     "metadata": {
       "is_real_data": true,
       "content_kind": "teoria"
@@ -4617,7 +4617,7 @@
     "source_chunks": [
       {
         "chunk_id": "CH_HOSP_010",
-        "text_content": "La intoxicación por litio puede ser aguda o crónica. Síntomas: gastrointestinales (tempranos en aguda), neurológicos (ataxia, temblor grueso, confusión, convulsiones). Manejo: hidratación agresiva con solución salina. Si el nivel es >4.0 mEq/L (aguda) o >2.5 mEq/L con síntomas severos, la hemodiálisis es el tratamiento de elección.",
+        "text_content": "La intoxicación por litio puede ser aguda o crónica. Síntomas: gastrointestinales (tempranos en aguda), neurológicos (ataxia, temblor grueso, confusión, convulsiones). Manejo: hidratación agresiva con solución salina. La hemodiálisis está indicada si baja el estado de conciencia o hay convulsiones o arritmias graves, a cualquier nivel, y también con nivel >4.0 mEq/L y función renal alterada.",
         "labels": {
           "rdoc": [
             "Cognitive Systems"
@@ -4630,7 +4630,7 @@
         "task_id": "T_HOSP_010_1",
         "type": "mcq_single_best",
         "instruction": "Paciente que tomó 20 tabletas de litio llega con nivel de 4.5 mEq/L, letargia y temblor grueso. ¿Cuál es el tratamiento definitivo?",
-        "expected_answer": "Hemodiálisis urgente por nivel tóxico",
+        "expected_answer": "Hemodiálisis urgente por toxicidad neurológica",
         "distractors": [
           "Lavado gástrico con carbón activado",
           "Hidratación con agua libre oral",
@@ -4639,7 +4639,7 @@
       }
     ],
     "explanation": {
-      "rationale": "Niveles >4.0 en intoxicación aguda o síntomas neurológicos graves son indicación clara de hemodiálisis, que es el método más rápido para eliminar el litio.",
+      "rationale": "La letargia es lo que decide: con baja del estado de conciencia, la hemodiálisis está indicada a cualquier nivel de litio. Un nivel >4.0 mEq/L también la indica si la función renal está alterada.",
       "evidence_chunks": [
         "CH_HOSP_010"
       ],
@@ -4650,14 +4650,14 @@
         },
         {
           "option": "Hidratación con agua libre oral",
-          "reason": "Se prefiere la infusión agresiva de solución salina isotónica para forzar la excreción renal de litio (compitiendo por el sodio en el túbulo proximal), y diálisis si excede los 4.0 mEq/L."
+          "reason": "Se prefiere la infusión agresiva de solución salina isotónica para forzar la excreción renal de litio (compitiendo por el sodio en el túbulo proximal). El agua libre no aporta sodio y aquí la letargia ya indica hemodiálisis."
         },
         {
           "option": "Forzar diuresis con furosemida",
           "reason": "Los diuréticos de asa como la furosemida no aumentan la depuración de litio y pueden provocar deshidratación, disminuyendo la tasa de filtración glomerular y empeorando la intoxicación."
         }
       ],
-      "take_home": "Litio alto + síntomas neurológicos = Hemodiálisis."
+      "take_home": "Litio + letargia, convulsiones o arritmia grave = hemodiálisis, sin esperar a un número."
     },
     "rdoc": [
       "Cognitive Systems"
@@ -4754,17 +4754,17 @@
       {
         "task_id": "T_HOSP_012_1",
         "type": "mcq_single_best",
-        "instruction": "Paciente agitado y violento amenaza al personal. La desescalada verbal ha fallado. ¿Cuál es la combinación farmacológica IM más recomendada?",
+        "instruction": "Paciente agitado y violento amenaza al personal. La desescalada verbal ha fallado y no hay datos de intoxicación por alcohol. ¿Cuál de estas opciones es adecuada?",
         "expected_answer": "Haloperidol 5 mg + Midazolam 5 mg IM",
         "distractors": [
           "Amitriptilina 50 mg VO",
           "Solo Fluoxetina 20 mg",
-          "Diazepam 10 mg solo (riesgo de depresión respiratoria)"
+          "Diazepam 10 mg IM como único fármaco"
         ]
       }
     ],
     "explanation": {
-      "rationale": "La combinación de un antipsicótico típico y una BZD es más efectiva que cualquiera de los dos por separado y permite usar dosis menores de cada uno, reduciendo efectos secundarios.",
+      "rationale": "La combinación de un antipsicótico típico y una BZD es una opción habitual para sedar con rapidez; haloperidol con prometazina es otra, con respaldo de ensayos. Con midazolam hay que vigilar la respiración y la saturación, sobre todo si hubo consumo de alcohol u opioides.",
       "evidence_chunks": [
         "CH_HOSP_012"
       ],
@@ -4778,8 +4778,8 @@
           "reason": "Un ISRS no tiene efecto sedante inmediato y tarda semanas en actuar; es inútil ante agitación con riesgo inminente."
         },
         {
-          "option": "Diazepam 10 mg solo (riesgo de depresión respiratoria)",
-          "reason": "La monoterapia con BZD a dosis altas aumenta el riesgo de depresión respiratoria sin controlar la psicosis; la combinación haloperidol + midazolam permite dosis menores de cada fármaco."
+          "option": "Diazepam 10 mg IM como único fármaco",
+          "reason": "El diazepam IM se absorbe de forma lenta e irregular, por lo que no es buena opción cuando se necesita un efecto rápido."
         }
       ],
       "take_home": "Agitación = 1) Verbal, 2) Fármacos IM, 3) Sujeción (último recurso)."
@@ -4819,7 +4819,7 @@
       {
         "task_id": "T_HOSP_013_1",
         "type": "mcq_single_best",
-        "instruction": "Paciente consulta por aumento de tamaño de ambas mejillas (parótidas) de forma indolora. A la exploración presenta lesiones cicatriciales en los nudillos. ¿Qué diagnóstico sospecha?",
+        "instruction": "Paciente consulta por aumento de tamaño de ambas mejillas (parótidas) de forma indolora. A la exploración presenta lesiones cicatriciales en los nudillos. Su IMC es de 23. ¿Qué diagnóstico sospecha?",
         "expected_answer": "Bulimia nerviosa con conductas purgativas (vómito)",
         "distractors": [
           "Anorexia nerviosa de tipo restrictivo con pérdida de peso",
@@ -4836,7 +4836,7 @@
       "why_not": [
         {
           "option": "Anorexia nerviosa de tipo restrictivo con pérdida de peso",
-          "reason": "La anorexia de tipo restrictivo no cursa con conductas purgativas frecuentes; por ende, no suele presentar signo de Russell ni hipertrofia de glándulas parótidas."
+          "reason": "El IMC de 23 descarta anorexia. Además, el tipo restrictivo no cursa con conductas purgativas frecuentes; por ende, no suele presentar signo de Russell ni hipertrofia de glándulas parótidas."
         },
         {
           "option": "Parotiditis viral (paperas) con fiebre y dolor local",
@@ -5054,7 +5054,7 @@
     "case_type": "razonamiento_clinico",
     "title": "Intoxicación por Cocaína: Manejo Inicial",
     "educational_level": "licenciatura",
-    "difficulty": "media",
+    "difficulty": "dificil",
     "metadata": {
       "is_real_data": true,
       "content_kind": "teoria"
@@ -5139,7 +5139,7 @@
       {
         "task_id": "T_HOSP_018_1",
         "type": "mcq_single_best",
-        "instruction": "Hombre de 55 años, previamente educado, empieza a decir obscenidades en público, orina en la calle y parece no importarle el llanto de su esposa. Su memoria para hechos recientes es normal. ¿Qué sospecha?",
+        "instruction": "Hombre de 55 años, previamente educado, empieza a decir obscenidades en público, orina en la calle y parece no importarle el llanto de su esposa. Su memoria para hechos recientes es normal. Lleva 2 años de evolución y la resonancia muestra atrofia frontotemporal, sin masas. ¿Qué sospecha?",
         "expected_answer": "Demencia frontotemporal",
         "distractors": [
           "Enfermedad de Alzheimer",
@@ -5164,7 +5164,7 @@
         },
         {
           "option": "Tumor del lóbulo frontal",
-          "reason": "Un tumor en el lóbulo frontal (ej. meningioma) puede mimetizar este síndrome conductual frontal. Se diferencia por la presencia de datos de alarma neurológica (cefalea progresiva, hipertensión intracraneal) y se confirma mediante neuroimagen (RMN)."
+          "reason": "Un tumor en el lóbulo frontal (ej. meningioma) puede mimetizar este síndrome conductual frontal. Se diferencia por la presencia de datos de alarma neurológica (cefalea progresiva, hipertensión intracraneal) y por neuroimagen: aquí la resonancia no muestra masas."
         }
       ],
       "take_home": "Cambio de personalidad + Desinhibición + Paciente < 65 años = Frontotemporal."
@@ -5222,7 +5222,7 @@
       "why_not": [
         {
           "option": "Sí, la inquietud en casa es suficiente para diagnosticar",
-          "reason": "Va en contra del Criterio D del DSM-5 que exige varios ambientes."
+          "reason": "Va en contra del criterio C del DSM-5, que exige síntomas en dos o más ambientes."
         },
         {
           "option": "Sí, porque los síntomas aparecieron antes de los 12 años",
@@ -5270,7 +5270,7 @@
       {
         "task_id": "T_HOSP_020_1",
         "type": "mcq_single_best",
-        "instruction": "Tras un terremoto, una mujer de 40 años empieza a decir que tiene 'poderes para leer el futuro' y escucha voces de ángeles. Llevaba 3 días sin dormir. Al cabo de una semana, tras dormir y tomar risperidona 1 mg, vuelve a ser la de siempre. ¿Diagnóstico?",
+        "instruction": "Tras un terremoto, una mujer de 40 años empieza a decir que tiene 'poderes para leer el futuro' y escucha voces de ángeles. Duerme mal por la angustia, sin ánimo elevado ni más energía de lo habitual. A los 5 días, tras tomar risperidona 1 mg, vuelve a ser la de siempre. ¿Diagnóstico?",
         "expected_answer": "Trastorno psicótico breve con estresor notable",
         "distractors": [
           "Esquizofrenia de inicio tardío con curso crónico",
@@ -5280,18 +5280,18 @@
       }
     ],
     "explanation": {
-      "rationale": "La aparición tras un trauma (terremoto) y la resolución en una semana (< 1 mes) encajan perfectamente en psicosis breve.",
+      "rationale": "La aparición tras un trauma (terremoto) y la resolución en 5 días (< 1 mes), sin síntomas maníacos, encajan en psicosis breve.",
       "evidence_chunks": [
         "CH_HOSP_020"
       ],
       "why_not": [
         {
           "option": "Esquizofrenia de inicio tardío con curso crónico",
-          "reason": "Se descarta debido a la resolución completa de los síntomas en una semana y el retorno al funcionamiento basal previo, mientras que la esquizofrenia requiere signos continuos por al menos 6 meses."
+          "reason": "Se descarta debido a la resolución completa de los síntomas en 5 días y el retorno al funcionamiento basal previo, mientras que la esquizofrenia requiere signos continuos por al menos 6 meses."
         },
         {
           "option": "Trastorno afectivo bipolar con episodio maníaco",
-          "reason": "Aunque la grandiosidad y la reducción de sueño pueden aparecer en un episodio maníaco, el TAB I requiere mínimo 7 días de síntomas (o cualquier duración si se hospitaliza) con historia de ciclos recurrentes. La resolución completa en una semana tras un estresor masivo (terremoto), sin episodios previos documentados, es más compatible con psicosis breve reactiva que con debut de TAB."
+          "reason": "Un solo episodio maníaco bastaría para diagnosticar bipolar I, sin ciclos previos. Aquí falta lo esencial: no hay ánimo elevado ni aumento de energía, y duerme mal por angustia, no porque necesite dormir menos."
         },
         {
           "option": "Trastorno esquizofreniforme de menos de seis meses",
@@ -5395,7 +5395,7 @@
       {
         "task_id": "T_PANIC_001_A_1",
         "type": "mcq_single_best",
-        "instruction": "Un paciente describe episodios repentinos de miedo intenso que alcanzan su punto máximo en minutos, acompañados de palpitaciones, sudoración y miedo a morir. Estos episodios ocurren sin un desencadenante claro. ¿Cuál es el diagnóstico más probable?",
+        "instruction": "Un paciente describe episodios repentinos de miedo intenso que alcanzan su punto máximo en minutos, acompañados de palpitaciones, sudoración y miedo a morir. Estos episodios ocurren sin un desencadenante claro. Desde hace dos meses vive pendiente de la próxima crisis. ¿Cuál es el diagnóstico más probable?",
         "expected_answer": "Trastorno de pánico recurrente",
         "distractors": [
           "Trastorno de Ansiedad Generalizada",
@@ -5465,7 +5465,7 @@
         "distractors": [
           "Trastorno de Pánico con Agorafobia",
           "Trastorno de Ansiedad Generalizada",
-          "Trastorno de Personalidad por Evitación"
+          "Fobia Específica de tipo situacional"
         ]
       }
     ],
@@ -5484,8 +5484,8 @@
           "reason": "La preocupación en el TAG es generalizada y no se limita a situaciones sociales."
         },
         {
-          "option": "Trastorno de Personalidad por Evitación",
-          "reason": "Aunque el TPE tiene un patrón de evitación social, el Trastorno de Ansiedad Social es un diagnóstico más específico y se diagnostica cuando los síntomas son prominentes y causan un deterioro significativo. Pueden ser comórbidos, pero la descripción encaja mejor con el trastorno de ansiedad."
+          "option": "Fobia Específica de tipo situacional",
+          "reason": "La fobia específica gira en torno a un objeto o situación concretos (volar, ascensores), no al juicio de los demás."
         }
       ],
       "take_home": "El Trastorno de Ansiedad Social no es timidez; es un miedo intenso y debilitante a la evaluación negativa que conduce a la evitación de situaciones sociales, interfiriendo significativamente en la vida de la persona."
@@ -5589,7 +5589,7 @@
       {
         "task_id": "T_PTSD_003_A_1",
         "type": "mcq_single_best",
-        "instruction": "Un veterano de guerra presenta recurrentes pesadillas sobre el combate, evita activamente cualquier lugar o conversación que le recuerde la guerra, se siente constantemente alerta y tiene dificultades para conciliar el sueño. Los síntomas comenzaron hace 3 meses. ¿Cuál es el diagnóstico más probable y qué cluster de síntomas representan las pesadillas?",
+        "instruction": "Un veterano de guerra presenta recurrentes pesadillas sobre el combate, evita activamente cualquier lugar o conversación que le recuerde la guerra, se siente constantemente alerta y tiene dificultades para conciliar el sueño. Desde entonces se culpa de lo ocurrido y se siente distante de su familia. Los síntomas comenzaron hace 3 meses. ¿Cuál es el diagnóstico más probable y qué cluster de síntomas representan las pesadillas?",
         "expected_answer": "Trastorno de Estrés Postraumático (TEPT); las pesadillas pertenecen al cluster de Intrusión.",
         "distractors": [
           "Trastorno de Estrés Agudo, por la duración inferior a un mes; las pesadillas pertenecen a la Evitación.",
@@ -5599,7 +5599,7 @@
       }
     ],
     "explanation": {
-      "rationale": "La duración de más de un mes y los síntomas de los cuatro clusters (intrusión, evitación y activación) cumplen con los criterios para TEPT. Las pesadillas son una forma de reexperimentación o intrusión del evento traumático.",
+      "rationale": "La duración de más de un mes y los síntomas de los cuatro clusters (intrusión, evitación, cambios negativos en cognición y ánimo, y activación) cumplen con los criterios para TEPT. Las pesadillas son una forma de reexperimentación o intrusión del evento traumático.",
       "evidence_chunks": [
         "CH_PTSD_003_A"
       ],
@@ -5976,7 +5976,7 @@
       {
         "task_id": "T_TCA_001_A_1",
         "type": "mcq_single_best",
-        "instruction": "Un paciente describe episodios en los que come grandes cantidades de comida en poco tiempo, sintiendo que no puede parar. Después de estos episodios, se siente muy culpable y avergonzado. No se provoca el vómito ni realiza ejercicio excesivo para compensar. ¿Cuál es el diagnóstico más probable?",
+        "instruction": "Un paciente describe episodios en los que come grandes cantidades de comida en poco tiempo, sintiendo que no puede parar. Le ocurre dos veces por semana desde hace 6 meses. Después de estos episodios, se siente muy culpable y avergonzado. No se provoca el vómito ni realiza ejercicio excesivo para compensar. ¿Cuál es el diagnóstico más probable?",
         "expected_answer": "Trastorno por Atracón (Binge-Eating Disorder)",
         "distractors": [
           "Bulimia Nerviosa",
@@ -6020,7 +6020,7 @@
     "case_type": "razonamiento_clinico",
     "title": "Trastorno Disfórico Premenstrual: Diagnóstico Diferencial",
     "educational_level": "licenciatura",
-    "difficulty": "media",
+    "difficulty": "dificil",
     "metadata": {
       "is_real_data": true,
       "content_kind": "teoria"
@@ -6028,7 +6028,7 @@
     "source_chunks": [
       {
         "chunk_id": "CH_TDPM_001",
-        "text_content": "El Trastorno Disfórico Premenstrual (TDPM) se caracteriza por síntomas de ánimo, irritabilidad, disforia y ansiedad que aparecen en la fase lútea del ciclo menstrual y remiten en la fase folicular. Los síntomas deben ser graves y causar deterioro funcional significativo. Se diferencia del Síndrome Premenstrual (SPM) por la severidad de los síntomas y el deterioro funcional. Los síntomas incluyen: labilidad afectiva, irritabilidad intensa, sentimientos de desesperanza, ansiedad, dificultad de concentración, fatiga, cambios en el apetito, insomnio o hipersomnia, y síntomas físicos como dolor o inflamación. Niega interferencia laboral o social grave derivada de estos síntomas.",
+        "text_content": "El Trastorno Disfórico Premenstrual (TDPM) se caracteriza por síntomas de ánimo, irritabilidad, disforia y ansiedad que aparecen en la fase lútea del ciclo menstrual y remiten en la fase folicular. Los síntomas deben ser graves y causar deterioro funcional significativo. Se diferencia del Síndrome Premenstrual (SPM) por la severidad de los síntomas y el deterioro funcional. Los síntomas incluyen: labilidad afectiva, irritabilidad intensa, sentimientos de desesperanza, ansiedad, dificultad de concentración, fatiga, cambios en el apetito, insomnio o hipersomnia, y síntomas físicos como dolor o inflamación.",
         "labels": {
           "rdoc": [
             "Negative Valence Systems"
@@ -6040,7 +6040,7 @@
       {
         "task_id": "T_TDPM_001_1",
         "type": "mcq_single_best",
-        "instruction": "Mujer de 32 años refiere irritabilidad, llanto fácil, fatiga e hinchazón abdominal que aparecen 10 días antes de la menstruación y desaparecen con el inicio del ciclo. Esto ocurre en al menos 3 de los últimos 4 ciclos. Niega depresión o ansiedad fuera de la fase lútea. ¿Cuál es el diagnóstico más probable?",
+        "instruction": "Mujer de 32 años refiere irritabilidad, llanto fácil, fatiga e hinchazón abdominal que aparecen 10 días antes de la menstruación y desaparecen con el inicio del ciclo. Esto ocurre en al menos 3 de los últimos 4 ciclos. Niega depresión o ansiedad fuera de la fase lútea, y también interferencia laboral o social grave. ¿Cuál es el diagnóstico más probable?",
         "expected_answer": "Síndrome Premenstrual (SPM)",
         "distractors": [
           "Depresión Mayor (TDM)",
@@ -6050,7 +6050,7 @@
       }
     ],
     "explanation": {
-      "rationale": "El SPM se caracteriza por síntomas cíclicos predecibles que aparecen en la fase lútea y resuelven con la menstruación. A diferencia del TDPM, los síntomas no alcanzan la severidad para causar deterioro funcional significativo. La paciente niega síntomas fuera de la fase lútea, lo que descarta TDM o TAG.",
+      "rationale": "El SPM se caracteriza por síntomas cíclicos predecibles que aparecen en la fase lútea y resuelven con la menstruación. A diferencia del TDPM, aquí hay cuatro síntomas (el TDPM pide al menos cinco) y no hay deterioro funcional significativo. La paciente niega síntomas fuera de la fase lútea, lo que descarta TDM o TAG.",
       "evidence_chunks": [
         "CH_TDPM_001"
       ],
@@ -6061,7 +6061,7 @@
         },
         {
           "option": "Trastorno Disfórico Premenstrual (TDPM)",
-          "reason": "El TDPM requiere síntomas más severos que causen deterioro funcional significativo (ej. interferencia laboral, conflictos interpersonales graves). La descripción sugiere síntomas leves-moderados."
+          "reason": "El TDPM requiere síntomas más severos que causen deterioro funcional significativo (ej. interferencia laboral, conflictos interpersonales graves). Además exige al menos cinco síntomas; la paciente refiere cuatro y niega interferencia grave."
         },
         {
           "option": "Trastorno de Ansiedad Generalizada (TAG)",
@@ -6107,35 +6107,35 @@
       {
         "task_id": "T_BDD_001_1",
         "type": "mcq_single_best",
-        "instruction": "¿Qué característica distingue al trastorno dismórfico corporal de un delirio somático?",
-        "expected_answer": "Reconocer que la preocupación es excesiva (insight)",
+        "instruction": "¿Cuál es el diagnóstico más probable?",
+        "expected_answer": "Trastorno dismórfico corporal con introspección buena o aceptable",
         "distractors": [
-          "Convicción delirante fija e inamovible",
-          "Presencia de alucinaciones visuales complejas",
-          "Falsificación intencional del síntoma"
+          "Trastorno delirante de tipo somático",
+          "Trastorno obsesivo-compulsivo con obsesiones de simetría",
+          "Trastorno de ansiedad por enfermedad"
         ]
       }
     ],
     "explanation": {
-      "rationale": "El TDC se diferencia del delirio somatotipo/hipocondriaco delirante porque el paciente conserva insight parcial: reconoce que su preocupación puede ser excesiva, aunque la convicción fluctúe.",
+      "rationale": "La preocupación por un defecto mínimo o imperceptible, las revisiones ante el espejo y la evitación definen el trastorno dismórfico corporal. El paciente reconoce que probablemente se ve normal: su introspección es buena o aceptable. Si estuviera convencido por completo del defecto, el diagnóstico seguiría siendo el mismo, con el especificador «con ausencia de introspección o creencias delirantes».",
       "evidence_chunks": [
         "CH_BDD_001"
       ],
       "why_not": [
         {
-          "option": "Convicción delirante fija e inamovible",
-          "reason": "Eso correspondería al especificador 'con ideas delirantes' (trastorno delirante somático), no al TDC típico con insight conservado."
+          "option": "Trastorno delirante de tipo somático",
+          "reason": "El paciente duda de su creencia. Además, una convicción delirante limitada a un defecto físico, con estas conductas repetitivas, se diagnostica como trastorno dismórfico corporal con ausencia de introspección."
         },
         {
-          "option": "Presencia de alucinaciones visuales complejas",
-          "reason": "Las alucinaciones visuales complejas son propias de psicosis o demencia con cuerpos de Lewy, no del TDC."
+          "option": "Trastorno obsesivo-compulsivo con obsesiones de simetría",
+          "reason": "Comparten espectro y conductas repetitivas, pero aquí la preocupación se limita a la apariencia física."
         },
         {
-          "option": "Falsificación intencional del síntoma",
-          "reason": "La falsificación intencional define al trastorno facticio o a la simulación, no al TDC (preocupación genuina y egodistónica)."
+          "option": "Trastorno de ansiedad por enfermedad",
+          "reason": "Ahí se teme tener una enfermedad grave. A este paciente le preocupa cómo se ve, no estar enfermo."
         }
       ],
-      "take_home": "TDC = preocupación por defecto mínimo + comportamientos compulsivos de chequeo/evitación + insight fluctuante. Es del espectro obsesivo-compulsivo."
+      "take_home": "Trastorno dismórfico corporal = defecto mínimo + conductas repetitivas + malestar o deterioro. La introspección es un especificador: no cambia el diagnóstico."
     },
     "rdoc": [
       "Negative Valence Systems",
@@ -6153,7 +6153,7 @@
     "case_type": "razonamiento_clinico",
     "title": "Demencia con Cuerpos de Lewy: Tríada Clásica",
     "educational_level": "licenciatura",
-    "difficulty": "media",
+    "difficulty": "dificil",
     "metadata": {
       "is_real_data": true,
       "content_kind": "vignette",
@@ -6162,7 +6162,7 @@
     "source_chunks": [
       {
         "chunk_id": "CH_LEWY_001",
-        "text_content": "Varón de 78 años con deterioro cognitivo progresivo. Su familia refiere alucinaciones visuales recurrentes bien formadas (ve personas que no están), fluctuación marcada del estado de alerta (días buenos y malos) y parkinsonismo de inicio reciente (rigidez, marcha lenta). Al recibir haloperidol bajo por agitación, empeoró notablemente.",
+        "text_content": "Varón de 78 años con deterioro cognitivo progresivo. Su familia refiere alucinaciones visuales recurrentes bien formadas (ve personas que no están), fluctuación marcada del estado de alerta (días buenos y malos) y parkinsonismo de inicio reciente (rigidez, marcha lenta). Al recibir haloperidol a dosis bajas por agitación, empeoró notablemente.",
         "labels": {
           "rdoc": [
             "Cognitive Systems",
@@ -6176,7 +6176,7 @@
         "task_id": "T_LEWY_001_1",
         "type": "mcq_single_best",
         "instruction": "¿Cuál es el diagnóstico más probable y qué característica obliga a evitar los antipsicóticos típicos?",
-        "expected_answer": "Demencia con cuerpos de Lewy; la sensibilidad a D2",
+        "expected_answer": "Demencia con cuerpos de Lewy; la hipersensibilidad a antipsicóticos",
         "distractors": [
           "Demencia de Alzheimer; la memoria episódica temprana",
           "Delirium por infección; la fiebre",
@@ -6229,7 +6229,7 @@
     "source_chunks": [
       {
         "chunk_id": "CH_TS_001",
-        "text_content": "Niño de 10 años con tics motores múltiples (parpadeo, encogimiento de hombros, contorsiones faciales) y tics vocales (gruñidos, aclaración de garganta) presentes casi a diario desde los 6 años. Los síntomas fluctúan pero nunca desaparecen por más de 2 meses consecutivos.",
+        "text_content": "Niño de 10 años con tics motores múltiples (parpadeo, encogimiento de hombros, contorsiones faciales) y tics vocales (gruñidos, aclaración de garganta) presentes casi a diario desde los 6 años. La intensidad de los síntomas fluctúa.",
         "labels": {
           "rdoc": [
             "Sensorimotor Systems"
@@ -6286,7 +6286,7 @@
     "case_type": "razonamiento_clinico",
     "title": "Urgencias: Sobredosis por Opioides",
     "educational_level": "licenciatura",
-    "difficulty": "facil",
+    "difficulty": "media",
     "metadata": {
       "is_real_data": true,
       "content_kind": "vignette",
@@ -6295,7 +6295,7 @@
     "source_chunks": [
       {
         "chunk_id": "CH_OPI_001",
-        "text_content": "Hombre de 29 años encontrado en la calle. Presenta miosis puntiforme bilaterales, frecuencia respiratoria de 6 rpm, hiporreflexia, letargo profundo y marca de pinchazos en el antebrazo. Su acompañante refiere consumo de heroína hace 1 hora.",
+        "text_content": "Hombre de 29 años encontrado en la calle. Presenta miosis puntiforme bilateral, frecuencia respiratoria de 6 rpm, hiporreflexia, letargo profundo y marcas de pinchazos en el antebrazo. Su acompañante refiere consumo de heroína hace 1 hora.",
         "labels": {
           "rdoc": [
             "Arousal/Regulatory Systems"
@@ -6317,7 +6317,7 @@
       }
     ],
     "explanation": {
-      "rationale": "La tríada miosis + bradipnea + coma es el toxidrome opioide. La naloxona es antagonista específico; su vida media (30-90 min) es menor que la de muchos opioides (morfina, metadona, fentanilo), por lo que se requiere reevaluación continua y dosis repetidas o infusión.",
+      "rationale": "La tríada miosis + bradipnea + coma es el toxidrome opioide. Con 6 respiraciones por minuto, abrir la vía aérea y ventilar va antes o a la vez que el fármaco. La naloxona es antagonista específico; su vida media (30-90 min) es menor que la de muchos opioides (morfina, metadona, fentanilo), por lo que se requiere reevaluación continua y dosis repetidas o infusión.",
       "evidence_chunks": [
         "CH_OPI_001"
       ],
@@ -6335,7 +6335,7 @@
           "reason": "El haloperidol no revierte la depresión respiratoria opioide y añade riesgo de arritmias y convulsiones."
         }
       ],
-      "take_home": "Miosis + bradipnea + coma = opioides → naloxona. Ojo: la naloxona dura MENOS que el opioide; la resedación vuelve."
+      "take_home": "Miosis + bradipnea + coma = opioides → ventila y da naloxona. Ojo: la naloxona dura MENOS que el opioide; la resedación vuelve."
     },
     "rdoc": [
       "Arousal/Regulatory Systems"
@@ -6418,7 +6418,7 @@
     "case_type": "razonamiento_clinico",
     "title": "Trastorno de Duelo Prolongado (DSM-5-TR)",
     "educational_level": "licenciatura",
-    "difficulty": "media",
+    "difficulty": "dificil",
     "metadata": {
       "is_real_data": true,
       "content_kind": "vignette",
@@ -6427,7 +6427,7 @@
     "source_chunks": [
       {
         "chunk_id": "CH_PG_001",
-        "text_content": "Mujer de 45 años cuya hija falleció hace 16 meses. Refiere anhelo intenso por la fallecida casi a diario, dificultad marcada para aceptar la muerte ('no puede ser, va a regresar'), identidad profundamente centrada en la pérdida y evitación de todo lo que la recuerda. Preserva el interés por otras actividades y no tiene baja autoestima global ni ideación de unirse a la hija.",
+        "text_content": "Mujer de 45 años cuya hija falleció hace 16 meses. Refiere anhelo intenso por la fallecida casi a diario, dificultad marcada para aceptar la muerte ('no puede ser, va a regresar'), identidad profundamente centrada en la pérdida y evitación de todo lo que la recuerda. No ha podido volver a trabajar. Preserva el interés por otras actividades y no tiene baja autoestima global ni ideación de unirse a la hija.",
         "labels": {
           "rdoc": [
             "Negative Valence Systems"
@@ -6460,7 +6460,7 @@
         },
         {
           "option": "Duelo normal; la ausencia de deterioro funcional y la mejoría con el tiempo",
-          "reason": "A los 16 meses con anhelo diario, negación de la muerte e identidad centrada en la pérdida, el cuadro excede lo esperable del duelo normal."
+          "reason": "A los 16 meses persisten el anhelo diario y la dificultad para aceptar la muerte, y no ha podido volver a trabajar: hay deterioro y no hay mejoría."
         },
         {
           "option": "Trastorno de adaptación; el estresor identificable y el inicio en los tres meses siguientes",
@@ -6572,7 +6572,7 @@
       {
         "task_id": "T_SA_001_1",
         "type": "mcq_single_best",
-        "instruction": "¿Qué dato obliga al diagnóstico de trastorno esquizoafectivo en lugar de esquizofrenia o depresión con características psicóticas?",
+        "instruction": "¿Qué dato descarta una depresión con características psicóticas y orienta a trastorno esquizoafectivo?",
         "expected_answer": "Las 2 semanas de psicosis SIN síntomas afectivos (requisito DSM-5 para esquizoafectivo)",
         "distractors": [
           "La concurrencia de síntomas psicóticos y un episodio depresivo mayor durante el cuadro",
@@ -6582,7 +6582,7 @@
       }
     ],
     "explanation": {
-      "rationale": "El DSM-5 exige para esquizoafectivo: (1) un período de enfermedad con episodio anímico mayor concurrente con criterios A de esquizofrenia, y (2) delirios o alucinaciones durante al menos 2 semanas SIN síntomas anímicos mayores. Si la psicosis nunca ocurre sin afecto, es trastornos del estado de ánimo con características psicóticas; si el afecto es episódico y breve, es esquizofrenia.",
+      "rationale": "El DSM-5 exige para esquizoafectivo: (1) un período de enfermedad con episodio anímico mayor concurrente con criterios A de esquizofrenia, y (2) delirios o alucinaciones durante al menos 2 semanas SIN síntomas anímicos mayores. Además, (3) los síntomas del episodio anímico ocupan la mayor parte de la enfermedad: aquí, 6 de 8 semanas. Si la psicosis solo aparece durante el episodio anímico, se trata de un trastorno del estado de ánimo con características psicóticas; si el episodio anímico ocupa una parte menor de la enfermedad, orienta a esquizofrenia.",
       "evidence_chunks": [
         "CH_SA_001"
       ],
@@ -6611,6 +6611,494 @@
       "sprite": "hombre",
       "rhythm": "normal",
       "label": "Hombre, 34 años"
+    }
+  },
+  {
+    "case_id": "NEW_009_BIPOLAR_DEPRESSION",
+    "case_type": "razonamiento_clinico",
+    "title": "Depresión Bipolar Enmascarada",
+    "educational_level": "licenciatura",
+    "difficulty": "dificil",
+    "metadata": {
+      "is_real_data": true,
+      "content_kind": "vignette",
+      "status": "propuesto"
+    },
+    "source_chunks": [
+      {
+        "chunk_id": "CH_NEW_009_BIPOLAR_DEPRESSION",
+        "text_content": "Mujer de 26 años consulta por 3 semanas de tristeza, anhedonia, hipersomnia (11 horas diarias), fatiga y culpa excesiva. Al interrogatorio dirigido refiere que hace 8 meses pasó 5 días inusualmente eufórica y con mucha energía: dormía 3 horas sin sentirse cansada, hablaba más rápido y emprendió varios proyectos. Su familia notó el cambio, pero siguió trabajando sin problemas y no requirió hospitalización.",
+        "labels": {
+          "rdoc": []
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "T_NEW_009_BIPOLAR_DEPRESSION_1",
+        "type": "mcq_single_best",
+        "instruction": "¿Cuál es el diagnóstico más probable y qué fármaco es de primera línea para este episodio?",
+        "expected_answer": "Trastorno bipolar tipo II; quetiapina",
+        "distractors": [
+          "Trastorno depresivo mayor; sertralina",
+          "Trastorno bipolar tipo I; litio con haloperidol",
+          "Trastorno límite de la personalidad; benzodiacepinas"
+        ]
+      }
+    ],
+    "explanation": {
+      "rationale": "Muchas personas con trastorno bipolar consultan solo en la fase depresiva. Un episodio hipomaníaco previo más una depresión mayor es bipolar tipo II. La quetiapina es la primera línea; un antidepresivo solo no es la primera opción, por el riesgo de viraje.",
+      "evidence_chunks": [
+        "CH_NEW_009_BIPOLAR_DEPRESSION"
+      ],
+      "why_not": [
+        {
+          "option": "Trastorno depresivo mayor; sertralina",
+          "reason": "Ignora el episodio hipomaníaco previo (≥4 días de ánimo elevado, más energía y menor necesidad de sueño). Iniciar un antidepresivo sin haberlo reconocido expone a un viraje del ánimo."
+        },
+        {
+          "option": "Trastorno bipolar tipo I; litio con haloperidol",
+          "reason": "El episodio previo duró 5 días, sin deterioro grave ni hospitalización: fue hipomanía, no manía. Esa combinación se dirige a la fase maníaca, no a la depresiva."
+        },
+        {
+          "option": "Trastorno límite de la personalidad; benzodiacepinas",
+          "reason": "La inestabilidad afectiva del trastorno límite suele durar horas y responde al entorno. No explica 5 días sostenidos de euforia con menor necesidad de sueño."
+        }
+      ],
+      "take_home": "Antes de recetar un ISRS para una depresión, pregunta por días de euforia, mucha energía y poco sueño sin cansancio."
+    },
+    "rdoc": [],
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "normal",
+      "label": "Mujer, 26 años"
+    }
+  },
+  {
+    "case_id": "NEW_010_AKATHISIA",
+    "case_type": "razonamiento_clinico",
+    "title": "Acatisia vs. Agitación",
+    "educational_level": "licenciatura",
+    "difficulty": "dificil",
+    "metadata": {
+      "is_real_data": true,
+      "content_kind": "vignette",
+      "status": "propuesto"
+    },
+    "source_chunks": [
+      {
+        "chunk_id": "CH_NEW_010_AKATHISIA",
+        "text_content": "Hombre de 24 años con primer episodio psicótico que inició haloperidol 10 mg/día hace 4 días. Hoy acude inquieto, no logra permanecer sentado durante la entrevista, balancea constantemente las piernas y camina de un lado a otro. Refiere: «Siento una desesperación insoportable por dentro, tengo que moverme». Sus delirios han disminuido y sus signos vitales son normales, sin fiebre ni rigidez muscular.",
+        "labels": {
+          "rdoc": []
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "T_NEW_010_AKATHISIA_1",
+        "type": "mcq_single_best",
+        "instruction": "¿Cuál es el diagnóstico más probable y la conducta inicial más adecuada?",
+        "expected_answer": "Acatisia por antipsicótico; reducir la dosis o cambiar el fármaco y considerar propranolol",
+        "distractors": [
+          "Empeoramiento de la agitación psicótica; aumentar la dosis de haloperidol",
+          "Síndrome neuroléptico maligno; suspender haloperidol e iniciar dantroleno",
+          "Distonía aguda; administrar biperideno IM de inmediato"
+        ]
+      }
+    ],
+    "explanation": {
+      "rationale": "Inquietud interna insoportable y necesidad de moverse, poco después de iniciar un antipsicótico: es acatisia. El manejo es el opuesto al de la agitación: bajar la dosis o cambiar el fármaco, no subirlo.",
+      "evidence_chunks": [
+        "CH_NEW_010_AKATHISIA"
+      ],
+      "why_not": [
+        {
+          "option": "Empeoramiento de la agitación psicótica; aumentar la dosis de haloperidol",
+          "reason": "Es el error clásico: los delirios han mejorado y la inquietud empezó con el fármaco. Subir la dosis empeora la acatisia, que se asocia a conducta suicida y abandono del tratamiento."
+        },
+        {
+          "option": "Síndrome neuroléptico maligno; suspender haloperidol e iniciar dantroleno",
+          "reason": "No hay fiebre, rigidez en tubo de plomo, alteración del estado mental ni inestabilidad autonómica."
+        },
+        {
+          "option": "Distonía aguda; administrar biperideno IM de inmediato",
+          "reason": "La distonía cursa con contracciones musculares sostenidas (tortícolis, crisis oculógiras), no con necesidad subjetiva de moverse. El biperideno puede ayudar en la acatisia, pero aquí el diagnóstico es incorrecto."
+        }
+      ],
+      "take_home": "Paciente inquieto tras iniciar un antipsicótico = descarta acatisia antes de subir la dosis."
+    },
+    "rdoc": [],
+    "patient": {
+      "sprite": "joven",
+      "rhythm": "tachy",
+      "label": "Hombre, 24 años"
+    }
+  },
+  {
+    "case_id": "NEW_011_TCA_OVERDOSE",
+    "case_type": "razonamiento_clinico",
+    "title": "Intoxicación por Antidepresivos Tricíclicos",
+    "educational_level": "licenciatura",
+    "difficulty": "dificil",
+    "metadata": {
+      "is_real_data": true,
+      "content_kind": "vignette",
+      "status": "propuesto"
+    },
+    "source_chunks": [
+      {
+        "chunk_id": "CH_NEW_011_TCA_OVERDOSE",
+        "text_content": "Mujer de 31 años llega a urgencias 2 horas después de una ingesta intencional de amitriptilina. Presenta somnolencia, FC 132 lpm, TA 95/60, piel seca y enrojecida, midriasis y globo vesical. El electrocardiograma muestra ritmo sinusal con un complejo QRS de 130 ms.",
+        "labels": {
+          "rdoc": []
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "T_NEW_011_TCA_OVERDOSE_1",
+        "type": "mcq_single_best",
+        "instruction": "Además del soporte vital, ¿cuál es la intervención farmacológica prioritaria ante este hallazgo electrocardiográfico?",
+        "expected_answer": "Bicarbonato de sodio IV",
+        "distractors": [
+          "Fisostigmina IV",
+          "Flumazenil IV",
+          "Amiodarona IV"
+        ]
+      }
+    ],
+    "explanation": {
+      "rationale": "Los tricíclicos bloquean los canales de sodio del corazón y ensanchan el QRS; desde 100 ms aumenta el riesgo de convulsiones y, si se ensancha más, de arritmias. El bicarbonato contrarresta ese bloqueo. Ya estable, toca valorar el riesgo suicida.",
+      "evidence_chunks": [
+        "CH_NEW_011_TCA_OVERDOSE"
+      ],
+      "why_not": [
+        {
+          "option": "Fisostigmina IV",
+          "reason": "Aunque hay síntomas anticolinérgicos, se evita en la intoxicación por tricíclicos con alteración de la conducción: se han descrito bradicardia, asistolia y convulsiones."
+        },
+        {
+          "option": "Flumazenil IV",
+          "reason": "Es un antagonista de benzodiacepinas. No actúa sobre los tricíclicos y puede precipitar convulsiones."
+        },
+        {
+          "option": "Amiodarona IV",
+          "reason": "Puede empeorar la conducción y prolongar el QT, y no corrige el bloqueo de canales de sodio que ensancha el QRS."
+        }
+      ],
+      "take_home": "Tricíclicos + QRS ancho (≥100 ms) = bicarbonato de sodio IV. Evita la fisostigmina."
+    },
+    "rdoc": [],
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "tachy",
+      "label": "Mujer, 31 años"
+    }
+  },
+  {
+    "case_id": "NEW_012_CLOZAPINE_AGRANULOCYTOSIS",
+    "case_type": "razonamiento_clinico",
+    "title": "Clozapina: Fiebre y Odinofagia",
+    "educational_level": "licenciatura",
+    "difficulty": "dificil",
+    "metadata": {
+      "is_real_data": true,
+      "content_kind": "vignette",
+      "status": "propuesto"
+    },
+    "source_chunks": [
+      {
+        "chunk_id": "CH_NEW_012_CLOZAPINE_AGRANULOCYTOSIS",
+        "text_content": "Hombre de 38 años con esquizofrenia resistente, en tratamiento con clozapina desde hace 10 semanas. Acude a urgencias por fiebre de 38.7 °C, odinofagia y malestar general de 24 horas de evolución. A la exploración no hay rigidez muscular ni alteración del estado de alerta.",
+        "labels": {
+          "rdoc": []
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "T_NEW_012_CLOZAPINE_AGRANULOCYTOSIS_1",
+        "type": "mcq_single_best",
+        "instruction": "¿Cuál es la conducta prioritaria ante este cuadro?",
+        "expected_answer": "Interrumpir la clozapina y pedir biometría hemática urgente con cuenta absoluta de neutrófilos",
+        "distractors": [
+          "Dar antibiótico oral ambulatorio por faringitis y continuar la clozapina",
+          "Solicitar CPK urgente e iniciar dantroleno por síndrome neuroléptico maligno",
+          "Reducir la clozapina a la mitad y citar en 7 días con laboratorios"
+        ]
+      }
+    ],
+    "explanation": {
+      "rationale": "La clozapina causa neutropenia grave en cerca del 1 % de los pacientes, sobre todo en los primeros meses. Con esta fiebre se interrumpe por precaución y se miden los neutrófilos, sin esperar a confirmar. Si la cuenta es normal, se valora reiniciarla.",
+      "evidence_chunks": [
+        "CH_NEW_012_CLOZAPINE_AGRANULOCYTOSIS"
+      ],
+      "why_not": [
+        {
+          "option": "Dar antibiótico oral ambulatorio por faringitis y continuar la clozapina",
+          "reason": "Enviarlo a casa sin conocer los neutrófilos puede pasar por alto una agranulocitosis y terminar en sepsis."
+        },
+        {
+          "option": "Solicitar CPK urgente e iniciar dantroleno por síndrome neuroléptico maligno",
+          "reason": "No hay rigidez ni alteración del estado mental. En los primeros meses de clozapina, la fiebre con odinofagia obliga a descartar primero agranulocitosis."
+        },
+        {
+          "option": "Reducir la clozapina a la mitad y citar en 7 días con laboratorios",
+          "reason": "La cuenta de neutrófilos no puede esperar 7 días, y bajar la dosis no protege: la agranulocitosis no depende claramente de ella."
+        }
+      ],
+      "take_home": "Clozapina + fiebre o dolor de garganta = detén la siguiente dosis y pide neutrófilos hoy."
+    },
+    "rdoc": [],
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "normal",
+      "label": "Hombre, 38 años"
+    }
+  },
+  {
+    "case_id": "NEW_013_PSEUDODEMENTIA",
+    "case_type": "razonamiento_clinico",
+    "title": "Deterioro Cognitivo Asociado a Depresión",
+    "educational_level": "licenciatura",
+    "difficulty": "media",
+    "metadata": {
+      "is_real_data": true,
+      "content_kind": "vignette",
+      "status": "propuesto"
+    },
+    "source_chunks": [
+      {
+        "chunk_id": "CH_NEW_013_PSEUDODEMENTIA",
+        "text_content": "Mujer de 71 años acude con su hija por fallas de memoria de 3 meses de evolución, iniciadas poco después de jubilarse. Se muestra muy preocupada por sus olvidos y los detalla con precisión. En el examen cognitivo responde rápidamente «no sé» ante preguntas sencillas, pero mejora cuando se le insiste y se le dan pistas. Niega desorientarse en lugares conocidos; refiere insomnio, anorexia y llanto frecuente.",
+        "labels": {
+          "rdoc": []
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "T_NEW_013_PSEUDODEMENTIA_1",
+        "type": "mcq_single_best",
+        "instruction": "¿Qué conjunto de hallazgos orienta con mayor peso a una pseudodemencia depresiva frente a una enfermedad de Alzheimer?",
+        "expected_answer": "Inicio subagudo, conciencia marcada de los fallos y respuestas de «no sé» que mejoran con pistas",
+        "distractors": [
+          "Edad mayor de 70 años con quejas subjetivas de memoria y preocupación familiar",
+          "Desorientación progresiva, con tendencia a minimizar u ocultar los errores",
+          "Deterioro fluctuante de horas de evolución, con inatención y somnolencia"
+        ]
+      }
+    ],
+    "explanation": {
+      "rationale": "En la depresión, las fallas empiezan en semanas o meses, angustian al paciente y mejoran con pistas. En el Alzheimer el inicio es insidioso y los errores suelen minimizarse. Pueden coexistir: por eso se trata la depresión y se vuelve a evaluar la memoria.",
+      "evidence_chunks": [
+        "CH_NEW_013_PSEUDODEMENTIA"
+      ],
+      "why_not": [
+        {
+          "option": "Edad mayor de 70 años con quejas subjetivas de memoria y preocupación familiar",
+          "reason": "Son datos frecuentes en el envejecimiento, la depresión y el Alzheimer; no los distinguen."
+        },
+        {
+          "option": "Desorientación progresiva, con tendencia a minimizar u ocultar los errores",
+          "reason": "Ese patrón, con poca conciencia de los fallos, orienta más a enfermedad de Alzheimer."
+        },
+        {
+          "option": "Deterioro fluctuante de horas de evolución, con inatención y somnolencia",
+          "reason": "Corresponde a delirium, que es una urgencia médica, no a un cuadro de 3 meses."
+        }
+      ],
+      "take_home": "Fallas de memoria recientes + tristeza + «no sé» = busca depresión. Trátala y vuelve a evaluar la memoria."
+    },
+    "rdoc": [],
+    "patient": {
+      "sprite": "anciana",
+      "rhythm": "normal",
+      "label": "Mujer, 71 años"
+    }
+  },
+  {
+    "case_id": "NEW_014_STEROID_PSYCHOSIS",
+    "case_type": "razonamiento_clinico",
+    "title": "Psicosis Inducida por Corticosteroides",
+    "educational_level": "licenciatura",
+    "difficulty": "dificil",
+    "metadata": {
+      "is_real_data": true,
+      "content_kind": "vignette",
+      "status": "propuesto"
+    },
+    "source_chunks": [
+      {
+        "chunk_id": "CH_NEW_014_STEROID_PSYCHOSIS",
+        "text_content": "Mujer de 34 años con lupus eritematoso sistémico, sin antecedentes psiquiátricos. Hace 6 días inició prednisona 60 mg/día por un brote renal. Llega con insomnio de 3 días, verborrea y la certeza de que los médicos le pusieron un microchip. Está alerta, orientada y atenta; afebril, sin focalidad neurológica y con tamiz toxicológico negativo.",
+        "labels": {
+          "rdoc": []
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "T_NEW_014_STEROID_PSYCHOSIS_1",
+        "type": "mcq_single_best",
+        "instruction": "¿Cuál es el diagnóstico más probable y la conducta inicial?",
+        "expected_answer": "Psicosis por corticosteroides; bajar la prednisona gradualmente con reumatología y valorar antipsicótico",
+        "distractors": [
+          "Lupus neuropsiquiátrico confirmado; aumentar la prednisona sin más estudios",
+          "Primer episodio de esquizofrenia; haloperidol a largo plazo sin modificar la prednisona",
+          "Trastorno bipolar tipo I primario; litio y mantener la prednisona a dosis plenas"
+        ]
+      }
+    ],
+    "explanation": {
+      "rationale": "Los esteroides pueden causar manía o psicosis en las primeras semanas, con más riesgo desde 40 mg/día de prednisona. Se baja la dosis de forma gradual si el lupus lo permite. A la vez hay que buscar lupus neuropsiquiátrico, porque su tratamiento puede ser el opuesto.",
+      "evidence_chunks": [
+        "CH_NEW_014_STEROID_PSYCHOSIS"
+      ],
+      "why_not": [
+        {
+          "option": "Lupus neuropsiquiátrico confirmado; aumentar la prednisona sin más estudios",
+          "reason": "Es el diferencial clave, pero no está confirmado. El inicio a los 6 días de una dosis alta orienta al esteroide. Hay que buscarlo con reumatología (anticuerpos, resonancia y, según el caso, punción lumbar), porque su tratamiento puede ser el opuesto."
+        },
+        {
+          "option": "Primer episodio de esquizofrenia; haloperidol a largo plazo sin modificar la prednisona",
+          "reason": "La esquizofrenia exige al menos 6 meses de evolución y descartar antes causas médicas o farmacológicas."
+        },
+        {
+          "option": "Trastorno bipolar tipo I primario; litio y mantener la prednisona a dosis plenas",
+          "reason": "La relación temporal con el esteroide orienta a una causa farmacológica. Además, el litio es mala opción con afección renal activa."
+        }
+      ],
+      "take_home": "Psicosis o manía tras esteroides a dosis altas = piensa en el fármaco. Si hay lupus, descarta también afección neuropsiquiátrica y nunca suspendas el esteroide de golpe."
+    },
+    "rdoc": [],
+    "patient": {
+      "sprite": "mujer",
+      "rhythm": "tachy",
+      "label": "Mujer, 34 años"
+    }
+  },
+  {
+    "case_id": "NEW_015_OPIOID_WITHDRAWAL",
+    "case_type": "razonamiento_clinico",
+    "title": "Abstinencia de Opioides vs. Alcohol y Benzodiacepinas",
+    "educational_level": "licenciatura",
+    "difficulty": "media",
+    "metadata": {
+      "is_real_data": true,
+      "content_kind": "vignette",
+      "status": "propuesto"
+    },
+    "source_chunks": [
+      {
+        "chunk_id": "CH_NEW_015_OPIOID_WITHDRAWAL",
+        "text_content": "Hombre de 30 años con consumo diario de heroína acude a urgencias 18 horas después de su última dosis. Presenta ansiedad intensa, lagrimeo, rinorrea, bostezos frecuentes, piloerección («piel de gallina»), dolor abdominal tipo cólico, diarrea y midriasis. TA 145/90, FC 108, Temp 37.1 °C, alerta y orientado en las tres esferas.",
+        "labels": {
+          "rdoc": []
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "T_NEW_015_OPIOID_WITHDRAWAL_1",
+        "type": "mcq_single_best",
+        "instruction": "¿Cuál es el diagnóstico más probable y qué diferencia crítica tiene frente a la abstinencia de alcohol o benzodiacepinas?",
+        "expected_answer": "Abstinencia de opioides; muy molesta, pero rara vez letal por sí sola",
+        "distractors": [
+          "Abstinencia de opioides; alto riesgo inmediato de convulsiones y delirium tremens",
+          "Sobredosis aguda de opioides; requiere naloxona IV inmediata",
+          "Intoxicación aguda por cocaína; requiere vigilar isquemia coronaria"
+        ]
+      }
+    ],
+    "explanation": {
+      "rationale": "Es muy aparatosa, pero el paciente sigue orientado y no suele convulsionar. El peligro inmediato es la deshidratación; el posterior, la recaída: baja la tolerancia y la dosis habitual puede matar.",
+      "evidence_chunks": [
+        "CH_NEW_015_OPIOID_WITHDRAWAL"
+      ],
+      "why_not": [
+        {
+          "option": "Abstinencia de opioides; alto riesgo inmediato de convulsiones y delirium tremens",
+          "reason": "Esas son complicaciones de la abstinencia de alcohol y benzodiacepinas, no de la de opioides."
+        },
+        {
+          "option": "Sobredosis aguda de opioides; requiere naloxona IV inmediata",
+          "reason": "La sobredosis cursa con miosis, bradipnea y coma. Aquí hay midriasis y alerta conservada, y la naloxona agravaría la abstinencia."
+        },
+        {
+          "option": "Intoxicación aguda por cocaína; requiere vigilar isquemia coronaria",
+          "reason": "Comparten midriasis y taquicardia, pero rinorrea, lagrimeo, bostezos, piloerección y diarrea tras dejar la heroína son propios de la abstinencia de opioides."
+        }
+      ],
+      "take_home": "Abstinencia de opioides: rara vez mata por sí sola; la recaída posterior sí puede hacerlo. Abstinencia de alcohol o benzodiacepinas: puede matar por convulsiones y delirium."
+    },
+    "rdoc": [],
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "tachy",
+      "label": "Hombre, 30 años"
+    }
+  },
+  {
+    "case_id": "NEW_016_SUICIDE_HOSPITALIZATION",
+    "case_type": "razonamiento_clinico",
+    "title": "Riesgo Suicida: Criterio de Hospitalización",
+    "educational_level": "licenciatura",
+    "difficulty": "media",
+    "metadata": {
+      "is_real_data": true,
+      "content_kind": "vignette",
+      "status": "propuesto"
+    },
+    "source_chunks": [
+      {
+        "chunk_id": "CH_NEW_016_SUICIDE_HOSPITALIZATION",
+        "text_content": "Hombre de 48 años con depresión mayor es traído a urgencias por su hermana tras enviar mensajes de despedida. En la entrevista refiere: «Ya no aguanto más, tengo un arma guardada en casa y hoy en la noche voy a terminar con esto». Niega arrepentimiento, rechaza entregar el arma, no acepta ningún plan de seguridad y exige irse de alta voluntaria.",
+        "labels": {
+          "rdoc": []
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "T_NEW_016_SUICIDE_HOSPITALIZATION_1",
+        "type": "mcq_single_best",
+        "instruction": "¿Cuál es la conducta clínica y legal más adecuada en este momento?",
+        "expected_answer": "Indicar hospitalización psiquiátrica involuntaria por riesgo suicida grave e inminente",
+        "distractors": [
+          "Respetar su autonomía y dar el alta voluntaria con cita a consulta externa en una semana",
+          "Hacerle firmar un «contrato de no suicidio» y enviarlo a casa bajo supervisión de su hermana",
+          "Prescribir fluoxetina y alprazolam para llevar a casa y reevaluar en 48 horas"
+        ]
+      }
+    ],
+    "explanation": {
+      "rationale": "La presencia de ideación suicida activa con plan estructurado, acceso a un medio de alta letalidad (arma de fuego), conductas preparatorias (mensajes de despedida) y rechazo a medidas de seguridad configura un riesgo suicida grave e inminente. En este escenario está indicada la hospitalización involuntaria para proteger la vida del paciente y estabilizar el cuadro agudo.",
+      "evidence_chunks": [
+        "CH_NEW_016_SUICIDE_HOSPITALIZATION"
+      ],
+      "why_not": [
+        {
+          "option": "Respetar su autonomía y dar el alta voluntaria con cita a consulta externa en una semana",
+          "reason": "Cuando existe riesgo inminente de muerte y pérdida de la capacidad para salvaguardar la propia vida, el deber de protección prevalece sobre el rechazo al tratamiento."
+        },
+        {
+          "option": "Hacerle firmar un «contrato de no suicidio» y enviarlo a casa bajo supervisión de su hermana",
+          "reason": "Los contratos de no suicidio no tienen evidencia de eficacia para prevenir el suicidio y no sustituyen el internamiento cuando hay plan estructurado, acceso a medios letales e intención activa."
+        },
+        {
+          "option": "Prescribir fluoxetina y alprazolam para llevar a casa y reevaluar en 48 horas",
+          "reason": "Los ISRS tardan semanas en actuar y enviar a casa con fármacos a un paciente con intención suicida activa y acceso a un arma es una conducta de alto riesgo."
+        }
+      ],
+      "take_home": "Plan estructurado + acceso a medios letales + negativa a cuidarse = riesgo inminente e indicación de hospitalización involuntaria."
+    },
+    "rdoc": [],
+    "patient": {
+      "sprite": "hombre",
+      "rhythm": "tachy",
+      "label": "Hombre, 48 años"
     }
   }
 ]

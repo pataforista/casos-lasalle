@@ -33,6 +33,10 @@ Este documento **es** la configuración del juego. Cambia un número o una frase
   - Antes de bonos.
 - **Experiencia por acierto:** 50
   - La experiencia sube el rango (R1 → LEYENDA).
+- **Monedas por acierto en pregunta difícil:** 50
+  - Sustituye a las monedas por acierto en los casos marcados «difícil» (los más específicos).
+- **Experiencia por acierto en pregunta difícil:** 100
+  - Sustituye a la experiencia por acierto en los casos «difícil».
 - **Bono máximo por rapidez:** 30
   - Monedas extra si respondes con el reloj intacto.
 - **Reloj restante para contar como reflejo:** 0,6
@@ -221,7 +225,7 @@ El título ya **no se ve mientras se decide**: el juego muestra sólo quién es 
 
 Dificultades posibles: fácil, media, difícil.
 
-**Resumen:** 95 casos · 35 con posible spoiler · 28 fácil · 65 media · 2 difícil
+**Resumen:** 103 casos · 42 con posible spoiler · 27 fácil · 61 media · 15 difícil
 
 ### REAL_GEN_SCH_001_A
 - **Título:** Psicosis y Criterios Clínicos: Fenomenología y Criterios
@@ -272,7 +276,7 @@ Dificultades posibles: fácil, media, difícil.
 ### REAL_GEN_BIP_001_A
 - **Título:** Trastorno del Afecto: Definiciones
 - **Dificultad:** media
-  - Respuesta 1: Ánimo elevado o irritable
+  - Respuesta 1: Ánimo elevado o irritable con aumento de energía
 
 ### REAL_GEN_BIP_002_A
 - **Título:** Trastorno del Afecto: Neurobiología y Manejo
@@ -319,7 +323,7 @@ Dificultades posibles: fácil, media, difícil.
 ### EDU_01_HIST
 - **Título:** Evaluación: Signos de Psicosis Activa
 - **Dificultad:** media
-  - Respuesta 1: Ideas de autorreferencia con suspicacia
+  - Respuesta 1: Creencia firme de ser vigilado, con autorreferencia
   - Respuesta 2: Biometría hemática, TSH/T4 y tamiz toxicológico
 
 ### EDU_03_AFECTO
@@ -330,7 +334,7 @@ Dificultades posibles: fácil, media, difícil.
 
 ### EDU_04_ANSIEDAD
 - **Título:** Ansiedad: Diagnóstico Diferencial Orgánico
-- **Dificultad:** difícil
+- **Dificultad:** media
   - Respuesta 1: Tirotoxicosis / Tormenta Tiroidea
   - Respuesta 2: Perfil tiroideo (TSH, T4 libre)
 
@@ -363,7 +367,7 @@ Dificultades posibles: fácil, media, difícil.
 - **Título:** Ansiedad y Conductas Repetitivas: Función de la Compulsión
 - **Dificultad:** media
   - Respuesta 1: Neutralizar la ansiedad provocada por la obsesión (refuerzo negativo)
-  - Respuesta 2: Tiempo invertido (>1 hora/día) y presencia de daño físico
+  - Respuesta 2: Cuatro horas diarias de rituales, lesiones en la piel y deterioro laboral severo
   - ⚠️ El título comparte con la respuesta: ansiedad
 
 ### EDU_10_SUBST
@@ -399,7 +403,7 @@ Dificultades posibles: fácil, media, difícil.
 
 ### EDU_18_TCA
 - **Título:** TCA: Criterios de Ingreso en Anorexia
-- **Dificultad:** media
+- **Dificultad:** difícil
   - Respuesta 1: Bradicardia severa (<45 lpm) e inestabilidad hemodinámica
   - Respuesta 2: Síndrome de Realimentación (hipofosfatemia, falla cardíaca)
 
@@ -411,7 +415,7 @@ Dificultades posibles: fácil, media, difícil.
 
 ### EDU_20_TALLER
 - **Título:** Alteraciones Psicomotoras: Diagnóstico y Manejo
-- **Dificultad:** media
+- **Dificultad:** difícil
   - Respuesta 1: Prueba de desafío con Lorazepam (Benzodiacepina)
   - Respuesta 2: Precipitación de Síndrome Neuroléptico Maligno
 
@@ -466,7 +470,7 @@ Dificultades posibles: fácil, media, difícil.
 
 ### ⚠️ CLIN_009_CONVERSION
 - **Título:** Trastorno de Conversión (Síntomas Neurológicos Funcionales)
-- **Dificultad:** media
+- **Dificultad:** difícil
   - Respuesta 1: Trastorno de conversión (síntoma neurológico funcional)
   - ⚠️ El título comparte con la respuesta: conversion, sintomas, neurologicos, funcionales
 
@@ -483,7 +487,7 @@ Dificultades posibles: fácil, media, difícil.
 
 ### CLIN_012_DUELO_COMPLICADO
 - **Título:** Reacción ante Pérdidas Afectivas vs. Trastorno del Estado de Ánimo
-- **Dificultad:** media
+- **Dificultad:** difícil
   - Respuesta 1: Trastorno depresivo mayor
 
 ### ⚠️ CLIN_013_INSOMNIO
@@ -512,13 +516,13 @@ Dificultades posibles: fácil, media, difícil.
 ### ⚠️ CLIN_017_EFECTOS_ADVERSOS_ISRS
 - **Título:** Efectos Adversos de ISRS: Náuseas, Cefalea y Disfunción Sexual
 - **Dificultad:** fácil
-  - Respuesta 1: Náuseas/cefalea transitorias; disfunción sexual puede persistir
-  - ⚠️ El título comparte con la respuesta: nauseas, cefalea, disfuncion, sexual
+  - Respuesta 1: Mantener la dosis, explicar que las molestias suelen ceder y vigilar la función sexual
+  - ⚠️ El título comparte con la respuesta: sexual
 
 ### CLIN_018_ANTIPSICOTICOS_METABOLICOS
 - **Título:** Antipsicóticos Atípicos: Síndrome Metabólico
 - **Dificultad:** media
-  - Respuesta 1: Peso, glucemia en ayunas, perfil lipídico y presión arterial
+  - Respuesta 1: Peso, perímetro abdominal, glucemia en ayunas, lípidos y presión arterial
 
 ### ⚠️ CLIN_019_LITIO_MONITOREO
 - **Título:** Litio: Niveles Terapéuticos y Tóxicos
@@ -545,7 +549,7 @@ Dificultades posibles: fácil, media, difícil.
 ### ⚠️ HOSP_003_DEPRESION_POSTPARTO
 - **Título:** Depresión Postparto: 'Maternity Blues' vs. Depresión
 - **Dificultad:** fácil
-  - Respuesta 1: Depresión posparto mayor
+  - Respuesta 1: Trastorno depresivo mayor con inicio en el periparto
   - ⚠️ El título comparte con la respuesta: depresion
 
 ### ⚠️ HOSP_004_MANIA_CRITERIOS
@@ -581,8 +585,8 @@ Dificultades posibles: fácil, media, difícil.
 
 ### HOSP_010_INTOXICACION_LITIO
 - **Título:** Intoxicación Aguda por Litio: Manejo
-- **Dificultad:** media
-  - Respuesta 1: Hemodiálisis urgente por nivel tóxico
+- **Dificultad:** difícil
+  - Respuesta 1: Hemodiálisis urgente por toxicidad neurológica
 
 ### HOSP_011_PARADIGMA_REDUCCION_DAÑOS
 - **Título:** Reducción de Daños en Consumo de Sustancias
@@ -618,7 +622,7 @@ Dificultades posibles: fácil, media, difícil.
 
 ### HOSP_017_REACCION_COCAINA
 - **Título:** Intoxicación por Cocaína: Manejo Inicial
-- **Dificultad:** media
+- **Dificultad:** difícil
   - Respuesta 1: Propranolol (Beta-bloqueador)
 
 ### ⚠️ HOSP_018_DEMENCIA_FRONTOTEMPORAL
@@ -702,19 +706,20 @@ Dificultades posibles: fácil, media, difícil.
 
 ### ⚠️ HOSP_021_TDPM
 - **Título:** Salud Reproductiva: Síndrome Premenstrual vs. Trastorno Disfórico Premenstrual
-- **Dificultad:** media
+- **Dificultad:** difícil
   - Respuesta 1: Síndrome Premenstrual (SPM)
   - ⚠️ El título comparte con la respuesta: sindrome, premenstrual
 
-### NEW_001_BDD
+### ⚠️ NEW_001_BDD
 - **Título:** Espectro Obsesivo-Compulsivo: Trastorno Dismórfico Corporal
 - **Dificultad:** media
-  - Respuesta 1: Reconocer que la preocupación es excesiva (insight)
+  - Respuesta 1: Trastorno dismórfico corporal con introspección buena o aceptable
+  - ⚠️ El título comparte con la respuesta: dismorfico, corporal
 
 ### ⚠️ NEW_002_LEWY
 - **Título:** Demencia con Cuerpos de Lewy: Tríada Clásica
-- **Dificultad:** media
-  - Respuesta 1: Demencia con cuerpos de Lewy; la sensibilidad a D2
+- **Dificultad:** difícil
+  - Respuesta 1: Demencia con cuerpos de Lewy; la hipersensibilidad a antipsicóticos
   - ⚠️ El título comparte con la respuesta: demencia, cuerpos
 
 ### NEW_003_TOURETTE
@@ -724,7 +729,7 @@ Dificultades posibles: fácil, media, difícil.
 
 ### NEW_004_OPIOID_OVERDOSE
 - **Título:** Urgencias por Consumo de Sustancias: Sobredosis por Opioides
-- **Dificultad:** fácil
+- **Dificultad:** media
   - Respuesta 1: Naloxona IV/IM con vigilancia por vida media corta
 
 ### ⚠️ NEW_005_SOMATIC_SYMPTOM
@@ -735,7 +740,7 @@ Dificultades posibles: fácil, media, difícil.
 
 ### ⚠️ NEW_006_PROLONGED_GRIEF
 - **Título:** Reacción ante Pérdidas: Trastorno de Duelo Prolongado
-- **Dificultad:** media
+- **Dificultad:** difícil
   - Respuesta 1: Trastorno de duelo prolongado; síntomas persistentes ≥12 meses después de la muerte en adultos
   - ⚠️ El título comparte con la respuesta: duelo, prolongado
 
@@ -749,6 +754,52 @@ Dificultades posibles: fácil, media, difícil.
 - **Dificultad:** difícil
   - Respuesta 1: Las 2 semanas de psicosis SIN síntomas afectivos (requisito DSM-5 para esquizoafectivo)
   - ⚠️ El título comparte con la respuesta: psicosis, esquizoafectivo
+
+### ⚠️ NEW_009_BIPOLAR_DEPRESSION
+- **Título:** Depresión Bipolar Enmascarada
+- **Dificultad:** difícil
+  - Respuesta 1: Trastorno bipolar tipo II; quetiapina
+  - ⚠️ El título comparte con la respuesta: bipolar
+
+### ⚠️ NEW_010_AKATHISIA
+- **Título:** Acatisia vs. Agitación
+- **Dificultad:** difícil
+  - Respuesta 1: Acatisia por antipsicótico; reducir la dosis o cambiar el fármaco y considerar propranolol
+  - ⚠️ El título comparte con la respuesta: acatisia
+
+### NEW_011_TCA_OVERDOSE
+- **Título:** Intoxicación por Antidepresivos Tricíclicos
+- **Dificultad:** difícil
+  - Respuesta 1: Bicarbonato de sodio IV
+
+### ⚠️ NEW_012_CLOZAPINE_AGRANULOCYTOSIS
+- **Título:** Clozapina: Fiebre y Odinofagia
+- **Dificultad:** difícil
+  - Respuesta 1: Interrumpir la clozapina y pedir biometría hemática urgente con cuenta absoluta de neutrófilos
+  - ⚠️ El título comparte con la respuesta: clozapina
+
+### NEW_013_PSEUDODEMENTIA
+- **Título:** Deterioro Cognitivo Asociado a Depresión
+- **Dificultad:** media
+  - Respuesta 1: Inicio subagudo, conciencia marcada de los fallos y respuestas de «no sé» que mejoran con pistas
+
+### ⚠️ NEW_014_STEROID_PSYCHOSIS
+- **Título:** Psicosis Inducida por Corticosteroides
+- **Dificultad:** difícil
+  - Respuesta 1: Psicosis por corticosteroides; bajar la prednisona gradualmente con reumatología y valorar antipsicótico
+  - ⚠️ El título comparte con la respuesta: psicosis, corticosteroides
+
+### ⚠️ NEW_015_OPIOID_WITHDRAWAL
+- **Título:** Abstinencia de Opioides vs. Alcohol y Benzodiacepinas
+- **Dificultad:** media
+  - Respuesta 1: Abstinencia de opioides; muy molesta, pero rara vez letal por sí sola
+  - ⚠️ El título comparte con la respuesta: abstinencia, opioides
+
+### ⚠️ NEW_016_SUICIDE_HOSPITALIZATION
+- **Título:** Riesgo Suicida: Criterio de Hospitalización
+- **Dificultad:** media
+  - Respuesta 1: Indicar hospitalización psiquiátrica involuntaria por riesgo suicida grave e inminente
+  - ⚠️ El título comparte con la respuesta: riesgo, suicida, hospitalizacion
 
 <!-- sección: notas -->
 ## Notas de revisión

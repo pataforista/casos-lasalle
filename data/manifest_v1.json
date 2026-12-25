@@ -2,8 +2,8 @@
   "version": "v1",
   "updated": "2026-12-25",
   "counts": {
-    "total": 95,
-    "real": 95,
+    "total": 103,
+    "real": 103,
     "synthetic": 0,
     "synth_packs": 0,
     "pack_size": 25
@@ -265,7 +265,7 @@
     {
       "case_id": "EDU_04_ANSIEDAD",
       "title": "Ansiedad: Diagnóstico Diferencial Orgánico",
-      "difficulty": "dificil",
+      "difficulty": "media",
       "educational_level": "licenciatura",
       "case_type": "razonamiento_clinico",
       "is_real_data": true,
@@ -401,7 +401,7 @@
     {
       "case_id": "EDU_18_TCA",
       "title": "TCA: Criterios de Ingreso en Anorexia",
-      "difficulty": "media",
+      "difficulty": "dificil",
       "educational_level": "licenciatura",
       "case_type": "razonamiento_clinico",
       "is_real_data": true,
@@ -426,7 +426,7 @@
     {
       "case_id": "EDU_20_TALLER",
       "title": "Catatonia: Diagnóstico y Manejo",
-      "difficulty": "media",
+      "difficulty": "dificil",
       "educational_level": "licenciatura",
       "case_type": "razonamiento_clinico",
       "is_real_data": true,
@@ -547,7 +547,7 @@
     {
       "case_id": "CLIN_009_CONVERSION",
       "title": "Trastorno de Conversión (Síntomas Neurológicos Funcionales)",
-      "difficulty": "media",
+      "difficulty": "dificil",
       "educational_level": "licenciatura",
       "case_type": "razonamiento_clinico",
       "is_real_data": true,
@@ -584,7 +584,7 @@
     {
       "case_id": "CLIN_012_DUELO_COMPLICADO",
       "title": "Duelo vs. Depresión Mayor",
-      "difficulty": "media",
+      "difficulty": "dificil",
       "educational_level": "licenciatura",
       "case_type": "razonamiento_clinico",
       "is_real_data": true,
@@ -808,7 +808,7 @@
     {
       "case_id": "HOSP_010_INTOXICACION_LITIO",
       "title": "Intoxicación Aguda por Litio: Manejo",
-      "difficulty": "media",
+      "difficulty": "dificil",
       "educational_level": "licenciatura",
       "case_type": "farmacologia",
       "is_real_data": true,
@@ -893,7 +893,7 @@
     {
       "case_id": "HOSP_017_REACCION_COCAINA",
       "title": "Intoxicación por Cocaína: Manejo Inicial",
-      "difficulty": "media",
+      "difficulty": "dificil",
       "educational_level": "licenciatura",
       "case_type": "razonamiento_clinico",
       "is_real_data": true,
@@ -1075,7 +1075,7 @@
     {
       "case_id": "HOSP_021_TDPM",
       "title": "Trastorno Disfórico Premenstrual: Diagnóstico Diferencial",
-      "difficulty": "media",
+      "difficulty": "dificil",
       "educational_level": "licenciatura",
       "case_type": "razonamiento_clinico",
       "is_real_data": true,
@@ -1100,7 +1100,7 @@
     {
       "case_id": "NEW_002_LEWY",
       "title": "Demencia con Cuerpos de Lewy: Tríada Clásica",
-      "difficulty": "media",
+      "difficulty": "dificil",
       "educational_level": "licenciatura",
       "case_type": "razonamiento_clinico",
       "is_real_data": true,
@@ -1125,7 +1125,7 @@
     {
       "case_id": "NEW_004_OPIOID_OVERDOSE",
       "title": "Urgencias: Sobredosis por Opioides",
-      "difficulty": "facil",
+      "difficulty": "media",
       "educational_level": "licenciatura",
       "case_type": "razonamiento_clinico",
       "is_real_data": true,
@@ -1149,7 +1149,7 @@
     {
       "case_id": "NEW_006_PROLONGED_GRIEF",
       "title": "Trastorno de Duelo Prolongado (DSM-5-TR)",
-      "difficulty": "media",
+      "difficulty": "dificil",
       "educational_level": "licenciatura",
       "case_type": "razonamiento_clinico",
       "is_real_data": true,
@@ -1181,6 +1181,86 @@
         "Cognitive Systems",
         "Negative Valence Systems"
       ],
+      "pack": "packs/cases_real_v1.json"
+    },
+    {
+      "case_id": "NEW_009_BIPOLAR_DEPRESSION",
+      "title": "Depresión Bipolar Enmascarada",
+      "difficulty": "dificil",
+      "educational_level": "licenciatura",
+      "case_type": "razonamiento_clinico",
+      "is_real_data": true,
+      "rdoc": [],
+      "pack": "packs/cases_real_v1.json"
+    },
+    {
+      "case_id": "NEW_010_AKATHISIA",
+      "title": "Acatisia vs. Agitación",
+      "difficulty": "dificil",
+      "educational_level": "licenciatura",
+      "case_type": "razonamiento_clinico",
+      "is_real_data": true,
+      "rdoc": [],
+      "pack": "packs/cases_real_v1.json"
+    },
+    {
+      "case_id": "NEW_011_TCA_OVERDOSE",
+      "title": "Intoxicación por Antidepresivos Tricíclicos",
+      "difficulty": "dificil",
+      "educational_level": "licenciatura",
+      "case_type": "razonamiento_clinico",
+      "is_real_data": true,
+      "rdoc": [],
+      "pack": "packs/cases_real_v1.json"
+    },
+    {
+      "case_id": "NEW_012_CLOZAPINE_AGRANULOCYTOSIS",
+      "title": "Clozapina: Fiebre y Odinofagia",
+      "difficulty": "dificil",
+      "educational_level": "licenciatura",
+      "case_type": "razonamiento_clinico",
+      "is_real_data": true,
+      "rdoc": [],
+      "pack": "packs/cases_real_v1.json"
+    },
+    {
+      "case_id": "NEW_013_PSEUDODEMENTIA",
+      "title": "Deterioro Cognitivo Asociado a Depresión",
+      "difficulty": "media",
+      "educational_level": "licenciatura",
+      "case_type": "razonamiento_clinico",
+      "is_real_data": true,
+      "rdoc": [],
+      "pack": "packs/cases_real_v1.json"
+    },
+    {
+      "case_id": "NEW_014_STEROID_PSYCHOSIS",
+      "title": "Psicosis Inducida por Corticosteroides",
+      "difficulty": "dificil",
+      "educational_level": "licenciatura",
+      "case_type": "razonamiento_clinico",
+      "is_real_data": true,
+      "rdoc": [],
+      "pack": "packs/cases_real_v1.json"
+    },
+    {
+      "case_id": "NEW_015_OPIOID_WITHDRAWAL",
+      "title": "Abstinencia de Opioides vs. Alcohol y Benzodiacepinas",
+      "difficulty": "media",
+      "educational_level": "licenciatura",
+      "case_type": "razonamiento_clinico",
+      "is_real_data": true,
+      "rdoc": [],
+      "pack": "packs/cases_real_v1.json"
+    },
+    {
+      "case_id": "NEW_016_SUICIDE_HOSPITALIZATION",
+      "title": "Riesgo Suicida: Criterio de Hospitalización",
+      "difficulty": "media",
+      "educational_level": "licenciatura",
+      "case_type": "razonamiento_clinico",
+      "is_real_data": true,
+      "rdoc": [],
       "pack": "packs/cases_real_v1.json"
     }
   ]

@@ -15,7 +15,7 @@ vez para saber cuándo esa lectura caducó.
 | Parte manual de `docs/MAPA_APP.md` (arquitectura, flujos, reglas) | A mano, cuando cambie la arquitectura | Nada falla: por eso existe la huella de abajo |
 | Esta guía (checklist, trampas, deuda, registro) | A mano, al cerrar cada revisión | `npm run map` avisa ⚠️ cuando la huella del runtime ya no coincide con la anotada aquí |
 
-**Huella revisada:** `c421ddbfa79a`
+**Huella revisada:** `c76774fd24ea`
 
 > La huella es un hash de los archivos del runtime (`index.html`, `sw.js`,
 > `manifest.webmanifest`, `assets/styles.css`, `js/*.js`). Sale en la cabecera
@@ -90,7 +90,7 @@ vez para saber cuándo esa lectura caducó.
 |---|---|---|---|
 | 1 | Títulos que nombran el diagnóstico-respuesta. `EDITAR_JUEGO.md` los marca con ⚠️ (sección 6) y se corrigen ahí mismo | Regalan la respuesta en un juego de razonamiento | Editorial, medio |
 | 2 | Ninguna pregunta tiene `rationale` propio: la pregunta 2 de un caso usa el del caso, que explica la 1 | Feedback impreciso en 17 casos multi-pregunta | Editorial, medio |
-| 3 | Distribución de dificultad: 1 solo caso "difícil" | Ese filtro repite el mismo paciente. Se reequilibra cambiando «Dificultad» en `EDITAR_JUEGO.md` | Editorial |
+| 3 | Preguntas de teoría cuya respuesta está casi literal en el apunte (13) | Miden lectura, no razonamiento | Editorial, medio |
 | 4 | Economía: pocas salidas para las monedas; el rango sube sólo con XP acumulado | Las monedas pierden valor tras unas guardias | Diseño, medio |
 | 5 | `js/game.js` supera las 2 000 líneas | Revisar y probar cuesta cada vez más; candidatos a módulo: repaso espaciado, feedback, HUD | Medio |
 | 6 | Los modales no atrapan el foco ni cierran con Esc | Accesibilidad con teclado | Bajo |
@@ -105,3 +105,4 @@ vez para saber cuándo esa lectura caducó.
 | 2026-10-19 | `160ec91266d3` | Revisión completa: flujo de turno, repaso, SW, animaciones, limpieza de código y repo, creación de este sistema de mapas | Ver sección 3 y commit de la revisión |
 | 2026-10-19 | `e09ca31c6514` | EDITAR_JUEGO.md: contenido y casos editables por humanos, aplicados por `tools/editDoc.js` y la acción de GitHub | Primer uso: título neutro para REAL_GEN_DEP_001_A |
 | 2026-12-25 | `c421ddbfa79a` | Sprites, carga cognitiva y partida completa en móvil | Paciente según el caso (2 sprites nuevos), viñeta siempre visible, título oculto al decidir, tiempo de lectura, errores sin avance automático. Pendiente de criterio clínico: CLIN_017 pregunta por la conducta y su respuesta no es una conducta |
+| 2026-12-25 | `c76774fd24ea` | Revisión clínica del banco, 8 casos nuevos (103) y pago por dificultad | 15 casos «difícil» pagan 50 monedas en vez de 25. NEW_016 conserva su texto por decisión editorial: importa reconocer el internamiento, no el marco jurídico |

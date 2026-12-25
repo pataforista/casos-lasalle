@@ -15,6 +15,8 @@ const GAME_CONFIG = {
   "modalDelayMs": 450,
   "baseReward": 25,
   "baseXP": 50,
+  "hardReward": 50,
+  "hardXP": 100,
   "speedBonusMax": 30,
   "fastThreshold": 0.6,
   "streakStep": 3,

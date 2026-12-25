@@ -50,6 +50,8 @@ const CONFIG_FIELDS = [
   { key: "modalDelayMs",     label: "Pausa antes de mostrar la retroalimentación (ms)", min: 0, max: 3000, int: true, hint: "Deja ver qué opción era la correcta." },
   { key: "baseReward",       label: "Monedas por acierto",                      min: 0,   max: 1000,  int: true,  hint: "Antes de bonos." },
   { key: "baseXP",           label: "Experiencia por acierto",                  min: 0,   max: 1000,  int: true,  hint: "La experiencia sube el rango (R1 → LEYENDA)." },
+  { key: "hardReward",       label: "Monedas por acierto en pregunta difícil",  min: 0,   max: 1000,  int: true,  hint: "Sustituye a las monedas por acierto en los casos marcados «difícil» (los más específicos)." },
+  { key: "hardXP",           label: "Experiencia por acierto en pregunta difícil", min: 0, max: 1000, int: true,  hint: "Sustituye a la experiencia por acierto en los casos «difícil»." },
   { key: "speedBonusMax",    label: "Bono máximo por rapidez",                  min: 0,   max: 1000,  int: true,  hint: "Monedas extra si respondes con el reloj intacto." },
   { key: "fastThreshold",    label: "Reloj restante para contar como reflejo",  min: 0,   max: 1,     int: false, hint: "Entre 0 y 1. 0,6 = con el 60 % del reloj aún por gastar." },
   { key: "streakStep",       label: "Aciertos seguidos para subir el multiplicador", min: 1, max: 20, int: true, hint: "Cada escalón suma ×0,5." },

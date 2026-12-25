@@ -425,6 +425,11 @@ const Game = (() => {
     return /\b(texto|lectura|fragmento|mencionad[oa]s?|descrit[oa]s?)\b/i.test(question);
   }
 
+  // Difícil = específica, más propia de R1 que de pregrado: paga más.
+  function isHardCase(c) {
+    return c?.difficulty === "dificil";
+  }
+
   // Segundos extra por leer. El reloj mide la decisión, no la velocidad de
   // lectura: 45 s alcanzan para unas 60 palabras y hay casos de más de 130.
   function getReadingBonus(c, task) {
@@ -1255,6 +1260,10 @@ const Game = (() => {
     // Transparencia: avisar cuando el caso no proviene del banco clínico real
     const isSynthetic = c.metadata?.is_real_data === false || String(c.case_id || "").startsWith("MODULAR_");
     if (isSynthetic) progressBadge += " · Sintético";
+    // Las preguntas más específicas pagan más, y se avisa antes de decidir.
+    const hardBadge = isHardCase(c)
+      ? `<div class="caseBadge caseBadge--hard">⭐ Difícil${isUntimed() ? "" : ` · +${GAME_CONFIG.hardReward} 🪙`}</div>`
+      : "";
 
     const ecgClass = getPatientEcgClass(c);
     const ecgSvg = `
@@ -1291,7 +1300,7 @@ const Game = (() => {
           <div class="caseHeader-main">
             <div class="caseHeader-top">
               <div class="caseTitle">${escapeHtml(fromBoss ? "El Dr. Celada pregunta" : (c.patient?.label || "Paciente"))}</div>
-              <div class="caseBadge">${escapeHtml(progressBadge)}</div>
+              <div class="caseBadges">${hardBadge}<div class="caseBadge">${escapeHtml(progressBadge)}</div></div>
             </div>
             ${fromBoss ? "" : ecgSvg}
             ${presentLine ? `<div class="residentQuote"><strong>${escapeHtml(res.title)} ${escapeHtml(res.name)}:</strong> “${escapeHtml(presentLine)}”</div>` : ""}
@@ -1776,7 +1785,7 @@ const Game = (() => {
     if (rw && (rw.coins > 0 || rw.fine > 0)) {
       const parts = [];
       if (rw.coins > 0) {
-        parts.push(`<span class="reward-chip">+${rw.base} base</span>`);
+        parts.push(`<span class="reward-chip ${rw.hard ? "reward-chip--sign" : ""}">+${rw.base} ${rw.hard ? "⭐ difícil" : "base"}</span>`);
         if (rw.speed > 0) {
           parts.push(`<span class="reward-chip ${rw.fast ? "reward-chip--fast" : ""}">+${rw.speed} rapidez</span>`);
         }
@@ -1927,16 +1936,17 @@ const Game = (() => {
         state.maxStreak = Math.max(state.maxStreak, state.streak);
 
         const mult = getStreakMultiplier(state.streak);
-        const base = GAME_CONFIG.baseReward;
+        const hard = isHardCase(state.current);
+        const base = hard ? GAME_CONFIG.hardReward : GAME_CONFIG.baseReward;
         let coins = Math.round((base + speed.coins) * mult);
-        let xp = Math.round(GAME_CONFIG.baseXP * mult);
+        let xp = Math.round((hard ? GAME_CONFIG.hardXP : GAME_CONFIG.baseXP) * mult);
         if (signed) {
           coins *= 2;
           xp = Math.round(xp * 1.5);
         }
         Economy.add(coins, xp);
 
-        state.lastReward = { base, speed: speed.coins, mult, signed, coins, xp, fine: 0, fast: speed.fast };
+        state.lastReward = { base, hard, speed: speed.coins, mult, signed, coins, xp, fine: 0, fast: speed.fast };
         state.round.answered++; state.round.correct++; state.round.coins += coins;
         state.shift.answered++; state.shift.correct++; state.shift.coins += coins;
         if (speed.fast) state.shift.fast++;

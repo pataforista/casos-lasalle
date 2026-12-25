@@ -135,7 +135,7 @@ Todas pasan por `SafeStore` (o por `try/catch` en `economy.js`): sin almacenamie
 <!-- AUTO:START -->
 > Bloque generado por `npm run map`. No lo edites a mano: se sobrescribe.
 
-**Huella del runtime:** `c421ddbfa79a` · **CACHE_VERSION:** `psycase-v1.9.0`
+**Huella del runtime:** `c76774fd24ea` · **CACHE_VERSION:** `psycase-v1.10.0`
 
 ### Archivos del runtime
 
@@ -144,12 +144,12 @@ Todas pasan por `SafeStore` (o por `try/catch` en `economy.js`): sin almacenamie
 | `index.html` | 75 | 3.5 |
 | `sw.js` | 145 | 4.8 |
 | `manifest.webmanifest` | 41 | 0.9 |
-| `assets/styles.css` | 2633 | 64.0 |
+| `assets/styles.css` | 2635 | 64.1 |
 | `js/boot.js` | 115 | 4.2 |
 | `js/caseLoader.js` | 175 | 5.5 |
-| `js/content.js` | 213 | 6.3 |
+| `js/content.js` | 215 | 6.4 |
 | `js/economy.js` | 165 | 6.0 |
-| `js/game.js` | 2116 | 86.3 |
+| `js/game.js` | 2126 | 86.9 |
 | `js/generator.js` | 756 | 58.9 |
 
 ### Índice de símbolos
@@ -183,10 +183,10 @@ Nivel superior y funciones internas de cada módulo, con su línea. Úsalo para 
 <details><summary><code>js/content.js</code> · 5 símbolos</summary>
 
 - `js/content.js:8` `GAME_CONFIG`
-- `js/content.js:32` `NARRATIVE`
-- `js/content.js:43` `BOSS_ROUNDS`
-- `js/content.js:98` `ROSTER`
-- `js/content.js:149` `RESIDENT_LINES`
+- `js/content.js:34` `NARRATIVE`
+- `js/content.js:45` `BOSS_ROUNDS`
+- `js/content.js:100` `ROSTER`
+- `js/content.js:151` `RESIDENT_LINES`
 
 </details>
 
@@ -201,7 +201,7 @@ Nivel superior y funciones internas de cada módulo, con su línea. Úsalo para 
 
 </details>
 
-<details><summary><code>js/game.js</code> · 90 símbolos</summary>
+<details><summary><code>js/game.js</code> · 91 símbolos</summary>
 
 - `js/game.js:7` `_lineMemory`
 - `js/game.js:8` `pickLine()`
@@ -244,55 +244,56 @@ Nivel superior y funciones internas de cada módulo, con su línea. Úsalo para 
 - `js/game.js:408` ↳ `splitPrompt()`
 - `js/game.js:418` ↳ `getCaseText()`
 - `js/game.js:424` ↳ `refersToText()`
-- `js/game.js:430` ↳ `getReadingBonus()`
-- `js/game.js:440` ↳ `isSignUnlocked()`
-- `js/game.js:446` ↳ `getResidentPresentLine()`
-- `js/game.js:456` ↳ `BOSS_STATES`
-- `js/game.js:467` ↳ `getBossState()`
-- `js/game.js:471` ↳ `getBossStatus()`
-- `js/game.js:476` ↳ `withTransition()`
-- `js/game.js:484` ↳ `flashScreen()`
-- `js/game.js:496` ↳ `shakeScreen()`
-- `js/game.js:508` ↳ `floatReward()`
-- `js/game.js:519` ↳ `showComboBanner()`
-- `js/game.js:532` ↳ `showAchievementToasts()`
-- `js/game.js:554` ↳ `pushAchievements()`
-- `js/game.js:558` ↳ `renderMenu()`
-- `js/game.js:742` ↳ `renderGameOver()`
-- `js/game.js:848` ↳ `showReviewSuccess()`
-- `js/game.js:872` ↳ `ensureCasesLoaded()`
-- `js/game.js:885` ↳ `startTurn()`
-- `js/game.js:936` ↳ `renderHUD()`
-- `js/game.js:1142` ↳ `useHint()`
-- `js/game.js:1157` ↳ `buyLife()`
-- `js/game.js:1164` ↳ `buyTime()`
-- `js/game.js:1176` ↳ `pickTask()`
-- `js/game.js:1194` ↳ `getPatientEcgClass()`
-- `js/game.js:1217` ↳ `renderCase()`
-- `js/game.js:1345` ↳ `toggleSign()`
-- `js/game.js:1362` ↳ `beginTask()`
-- `js/game.js:1384` ↳ `prepareTimer()`
-- `js/game.js:1394` ↳ `startTimer()`
-- `js/game.js:1453` ↳ `resolveTimeout()`
-- `js/game.js:1489` ↳ `hasMoreTasks()`
-- `js/game.js:1495` ↳ `recordMistake()`
-- `js/game.js:1505` ↳ `nextCase()`
-- `js/game.js:1576` ↳ `advanceNext()`
-- `js/game.js:1600` ↳ `showRoundReview()`
-- `js/game.js:1679` ↳ `bindFeedbackControls()`
-- `js/game.js:1730` ↳ `feedbackFace()`
-- `js/game.js:1737` ↳ `renderExpandedFeedback()`
-- `js/game.js:1755` ↳ `showSmartFeedback()`
-- `js/game.js:1838` ↳ `consequenceHtml()`
-- `js/game.js:1850` ↳ `nextLabel()`
-- `js/game.js:1857` ↳ `showTimeoutFeedback()`
-- `js/game.js:1894` ↳ `handleDeath()`
-- `js/game.js:1901` ↳ `checkAnswer()`
-- `js/game.js:2023` ↳ `onVisibilityChange()`
-- `js/game.js:2032` ↳ `init()`
-- `js/game.js:2072` ↳ `playSequence()`
-- `js/game.js:2078` ↳ `ensureAudio()`
-- `js/game.js:2092` ↳ `playTone()`
+- `js/game.js:429` ↳ `isHardCase()`
+- `js/game.js:435` ↳ `getReadingBonus()`
+- `js/game.js:445` ↳ `isSignUnlocked()`
+- `js/game.js:451` ↳ `getResidentPresentLine()`
+- `js/game.js:461` ↳ `BOSS_STATES`
+- `js/game.js:472` ↳ `getBossState()`
+- `js/game.js:476` ↳ `getBossStatus()`
+- `js/game.js:481` ↳ `withTransition()`
+- `js/game.js:489` ↳ `flashScreen()`
+- `js/game.js:501` ↳ `shakeScreen()`
+- `js/game.js:513` ↳ `floatReward()`
+- `js/game.js:524` ↳ `showComboBanner()`
+- `js/game.js:537` ↳ `showAchievementToasts()`
+- `js/game.js:559` ↳ `pushAchievements()`
+- `js/game.js:563` ↳ `renderMenu()`
+- `js/game.js:747` ↳ `renderGameOver()`
+- `js/game.js:853` ↳ `showReviewSuccess()`
+- `js/game.js:877` ↳ `ensureCasesLoaded()`
+- `js/game.js:890` ↳ `startTurn()`
+- `js/game.js:941` ↳ `renderHUD()`
+- `js/game.js:1147` ↳ `useHint()`
+- `js/game.js:1162` ↳ `buyLife()`
+- `js/game.js:1169` ↳ `buyTime()`
+- `js/game.js:1181` ↳ `pickTask()`
+- `js/game.js:1199` ↳ `getPatientEcgClass()`
+- `js/game.js:1222` ↳ `renderCase()`
+- `js/game.js:1354` ↳ `toggleSign()`
+- `js/game.js:1371` ↳ `beginTask()`
+- `js/game.js:1393` ↳ `prepareTimer()`
+- `js/game.js:1403` ↳ `startTimer()`
+- `js/game.js:1462` ↳ `resolveTimeout()`
+- `js/game.js:1498` ↳ `hasMoreTasks()`
+- `js/game.js:1504` ↳ `recordMistake()`
+- `js/game.js:1514` ↳ `nextCase()`
+- `js/game.js:1585` ↳ `advanceNext()`
+- `js/game.js:1609` ↳ `showRoundReview()`
+- `js/game.js:1688` ↳ `bindFeedbackControls()`
+- `js/game.js:1739` ↳ `feedbackFace()`
+- `js/game.js:1746` ↳ `renderExpandedFeedback()`
+- `js/game.js:1764` ↳ `showSmartFeedback()`
+- `js/game.js:1847` ↳ `consequenceHtml()`
+- `js/game.js:1859` ↳ `nextLabel()`
+- `js/game.js:1866` ↳ `showTimeoutFeedback()`
+- `js/game.js:1903` ↳ `handleDeath()`
+- `js/game.js:1910` ↳ `checkAnswer()`
+- `js/game.js:2033` ↳ `onVisibilityChange()`
+- `js/game.js:2042` ↳ `init()`
+- `js/game.js:2082` ↳ `playSequence()`
+- `js/game.js:2088` ↳ `ensureAudio()`
+- `js/game.js:2102` ↳ `playTone()`
 
 </details>
 
@@ -320,27 +321,27 @@ Nivel superior y funciones internas de cada módulo, con su línea. Úsalo para 
 
 ### Banco de casos
 
-95 casos en `data/packs/cases_real_v1.json` · 17 con varias preguntas · 112 preguntas en total.
+103 casos en `data/packs/cases_real_v1.json` · 17 con varias preguntas · 120 preguntas en total.
 
 | Nivel · dificultad | Casos |
 |---|---|
 | especialidad · media | 5 |
-| licenciatura · dificil | 2 |
-| licenciatura · facil | 28 |
-| licenciatura · media | 60 |
+| licenciatura · dificil | 15 |
+| licenciatura · facil | 27 |
+| licenciatura · media | 56 |
 
 | Prefijo de case_id | Casos |
 |---|---|
 | `CLIN_` | 20 |
 | `EDU_` | 17 |
 | `HOSP_` | 21 |
-| `NEW_` | 8 |
+| `NEW_` | 16 |
 | `REAL_` | 29 |
 
 Deuda editorial medida automáticamente:
 
-- Casos sin `display_title` neutro: **46**
-- Preguntas con `rationale` propio: **16/112** (el resto usa el del caso)
+- Casos sin `display_title` neutro: **54**
+- Preguntas con `rationale` propio: **16/120** (el resto usa el del caso)
 - Casos `documento_educativo`: **0** (el código los soporta: sin reloj, ECG plano)
 
 ### Coherencia
