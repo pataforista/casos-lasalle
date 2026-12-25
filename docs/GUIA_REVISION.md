@@ -15,7 +15,7 @@ vez para saber cuándo esa lectura caducó.
 | Parte manual de `docs/MAPA_APP.md` (arquitectura, flujos, reglas) | A mano, cuando cambie la arquitectura | Nada falla: por eso existe la huella de abajo |
 | Esta guía (checklist, trampas, deuda, registro) | A mano, al cerrar cada revisión | `npm run map` avisa ⚠️ cuando la huella del runtime ya no coincide con la anotada aquí |
 
-**Huella revisada:** `c76774fd24ea`
+**Huella revisada:** `9a8333c15856`
 
 > La huella es un hash de los archivos del runtime (`index.html`, `sw.js`,
 > `manifest.webmanifest`, `assets/styles.css`, `js/*.js`). Sale en la cabecera
@@ -105,4 +105,4 @@ vez para saber cuándo esa lectura caducó.
 | 2026-10-19 | `160ec91266d3` | Revisión completa: flujo de turno, repaso, SW, animaciones, limpieza de código y repo, creación de este sistema de mapas | Ver sección 3 y commit de la revisión |
 | 2026-10-19 | `e09ca31c6514` | EDITAR_JUEGO.md: contenido y casos editables por humanos, aplicados por `tools/editDoc.js` y la acción de GitHub | Primer uso: título neutro para REAL_GEN_DEP_001_A |
 | 2026-12-25 | `c421ddbfa79a` | Sprites, carga cognitiva y partida completa en móvil | Paciente según el caso (2 sprites nuevos), viñeta siempre visible, título oculto al decidir, tiempo de lectura, errores sin avance automático. Pendiente de criterio clínico: CLIN_017 pregunta por la conducta y su respuesta no es una conducta |
-| 2026-12-25 | `c76774fd24ea` | Revisión clínica del banco, 8 casos nuevos (103) y pago por dificultad | 15 casos «difícil» pagan 50 monedas en vez de 25. NEW_016 conserva su texto por decisión editorial: importa reconocer el internamiento, no el marco jurídico |
+| 2026-12-25 | `9a8333c15856` | Revisión clínica del banco, 8 casos nuevos (103) y pago por dificultad | 15 casos «difícil» pagan 50 monedas en vez de 25. NEW_016 conserva su texto por decisión editorial: importa reconocer el internamiento, no el marco jurídico |

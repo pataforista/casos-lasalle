@@ -6449,7 +6449,7 @@
       }
     ],
     "explanation": {
-      "rationale": "El duelo prolongado (DSM-5-TR) requiere muerte de una persona cercana ≥12 meses atrás (≥6 en niños) más anhelo intenso o preocupación por el fallecido casi a diario, con ≥3 síntomas (dificultad para aceptar la muerte, identidad centrada en la pérdida, evitación, embotamiento, sensación de que la vida es vacía, etc.) causando deterioro. Se diferencia del TDM porque la anhedonia y baja autoestima son globales en éste, y del duelo normal por la persistencia y severidad.",
+      "rationale": "A 16 meses de la pérdida, el anhelo diario y el deterioro apuntan a duelo prolongado. El DSM-5-TR requiere muerte de una persona cercana ≥12 meses atrás (≥6 en niños) más anhelo intenso o preocupación por el fallecido casi a diario, con ≥3 síntomas (dificultad para aceptar la muerte, identidad centrada en la pérdida, evitación, embotamiento, sensación de que la vida es vacía, etc.) causando deterioro. Se diferencia del TDM porque la anhedonia y baja autoestima son globales en éste, y del duelo normal por la persistencia y severidad.",
       "evidence_chunks": [
         "CH_PG_001"
       ],
@@ -6647,7 +6647,7 @@
       }
     ],
     "explanation": {
-      "rationale": "Muchas personas con trastorno bipolar consultan solo en la fase depresiva. Un episodio hipomaníaco previo más una depresión mayor es bipolar tipo II. La quetiapina es la primera línea; un antidepresivo solo no es la primera opción, por el riesgo de viraje.",
+      "rationale": "Un episodio hipomaníaco previo más una depresión mayor es bipolar tipo II. Muchas personas consultan solo en la fase depresiva. La quetiapina es la primera línea; un antidepresivo solo no es la primera opción, por el riesgo de viraje.",
       "evidence_chunks": [
         "CH_NEW_009_BIPOLAR_DEPRESSION"
       ],
@@ -6830,7 +6830,7 @@
       }
     ],
     "explanation": {
-      "rationale": "La clozapina causa neutropenia grave en cerca del 1 % de los pacientes, sobre todo en los primeros meses. Con esta fiebre se interrumpe por precaución y se miden los neutrófilos, sin esperar a confirmar. Si la cuenta es normal, se valora reiniciarla.",
+      "rationale": "Con esta fiebre, la clozapina se interrumpe por precaución y se miden los neutrófilos, sin esperar a confirmar. Causa neutropenia grave en cerca del 1 % de los pacientes, sobre todo en los primeros meses. Si la cuenta es normal, se valora reiniciarla.",
       "evidence_chunks": [
         "CH_NEW_012_CLOZAPINE_AGRANULOCYTOSIS"
       ],

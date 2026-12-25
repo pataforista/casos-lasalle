@@ -301,12 +301,16 @@ const Game = (() => {
 
   // Separador de oraciones que no corta en decimales ("0.6-1.2 mEq/L")
   const SENTENCE_RE = /(?:[^.!?]|[.!?](?=\d))+(?:[.!?]+|$)/g;
+  const ABBREV_RE = /(?:^|[\s(])(?:ej|p|vs|Dr|aprox|etc)\.$/i;
 
   function getBriefFeedback(caseObj, task) {
     const rationale = task?.rationale || caseObj?.explanation?.rationale || "";
     if (!rationale) return "Evalúa el riesgo inmediato y prioriza lo defendible.";
     const sentences = rationale.match(SENTENCE_RE);
-    return sentences ? sentences[0].trim() : rationale.slice(0, 160) + "…";
+    // "p. ej." y similares no terminan la frase.
+    let first = sentences ? sentences[0] : "";
+    for (let i = 1; sentences && i < sentences.length && ABBREV_RE.test(first); i++) first += sentences[i];
+    return first ? first.trim() : rationale.slice(0, 160) + "…";
   }
 
   // En los casos multi-tarea, why_not mezcla los distractores de todas las
@@ -333,7 +337,9 @@ const Game = (() => {
       const match = whyNot.find(item => normalizeCaseText(item.option || "") === cleanSelected);
       reason = String(match?.reason || "").trim();
     }
-    return { reason: reason || rationale, rationale, takeHome, isSpecific: !!reason };
+    // Tras un acierto basta una frase: el resto está en «Ver explicación».
+    // Tras un error se lee completo por qué falló la opción elegida.
+    return { reason: reason || getBriefFeedback(caseObj, task), rationale, takeHome, isSpecific: !!reason };
   }
 
   function getCaseTitle(caseObj) {
