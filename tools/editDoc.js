@@ -58,6 +58,9 @@ const CONFIG_FIELDS = [
   { key: "maxMultiplier",    label: "Multiplicador máximo",                     min: 1,   max: 10,    int: false, hint: "3 = la racha triplica como mucho." },
   { key: "signFine",         label: "Multa por firmar una nota equivocada",     min: 0,   max: 1000,  int: true,  hint: "Firmar dobla lo ganado si aciertas." },
   { key: "casesPerRound",    label: "Pacientes por pase de visita",             min: 1,   max: 50,    int: true,  hint: "Cada cuántos pacientes evalúa el Dr. Celada." },
+  { key: "flashCount",       label: "Frases por ronda relámpago",               min: 0,   max: 20,    int: true,  hint: "Van después de cada pase de visita. 0 = sin ronda relámpago." },
+  { key: "flashSeconds",     label: "Segundos por frase relámpago",             min: 2,   max: 60,    int: true,  hint: "Fallar no quita vidas ni racha." },
+  { key: "flashReward",      label: "Monedas por acierto relámpago",            min: 0,   max: 1000,  int: true,  hint: "" },
   { key: "costs.hint",       label: "Precio de la pista",                       min: 0,   max: 1000,  int: true,  hint: "Descarta una opción incorrecta." },
   { key: "costs.life",       label: "Precio de una vida",                       min: 0,   max: 5000,  int: true,  hint: "" },
   { key: "costs.time",       label: "Precio del tiempo extra",                  min: 0,   max: 1000,  int: true,  hint: "" },
@@ -76,6 +79,11 @@ const LINE_GROUPS = [
   { key: "timeout",       label: "Cuando se agota el reloj" },
   { key: "decompensated", label: "Cuando el paciente se descompensa" },
   { key: "rescued",       label: "Cuando el paciente se estabiliza" }
+];
+
+const FLASH_GROUPS = [
+  { key: "urgent", label: "Es urgencia" },
+  { key: "wait",   label: "Puede esperar" }
 ];
 
 // Nombres amables para las poses del sprite y el color del pase de visita.
@@ -100,7 +108,7 @@ function readContent() {
   const ctx = {};
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(CONTENT, "utf8") +
-    ";this.out={GAME_CONFIG,NARRATIVE,BOSS_ROUNDS,ROSTER,RESIDENT_LINES};", ctx);
+    ";this.out={GAME_CONFIG,NARRATIVE,BOSS_ROUNDS,ROSTER,RESIDENT_LINES,LIGHTNING,REFLECTIONS};", ctx);
   return JSON.parse(JSON.stringify(ctx.out));
 }
 
@@ -236,6 +244,27 @@ function exportDoc(content, cases, notes) {
   o.push(`  - Colores posibles: ${Object.keys(TONES).join(", ")}.`);
   o.push("");
 
+  // 5.1 Ronda relámpago
+  o.push("<!-- sección: relampago -->");
+  o.push("## 5.1 Ronda relámpago: ¿urgencia o puede esperar?");
+  o.push("");
+  o.push("Una frase por línea: `- situación | por qué`. La situación se lee en 6 segundos, así que corta. El porqué sólo se ve al fallar.");
+  o.push("");
+  for (const g of FLASH_GROUPS) {
+    o.push(`### ${g.label} <!-- ${g.key} -->`);
+    for (const f of content.LIGHTNING[g.key]) o.push(`- ${f.text} | ${f.why}`);
+    o.push("");
+  }
+
+  // 5.2 Pregunta final
+  o.push("<!-- sección: reflexion -->");
+  o.push("## 5.2 Pregunta final del Dr. Celada");
+  o.push("");
+  o.push("Sale una al azar al cerrar la guardia, sin puntos ni respuesta correcta. `{caso}` se sustituye por el título del último caso fallado.");
+  o.push("");
+  for (const q of content.REFLECTIONS) o.push(`- ${q}`);
+  o.push("");
+
   // 6. Casos
   o.push("<!-- sección: casos -->");
   o.push("## 6. Casos: título y dificultad");
@@ -291,7 +320,7 @@ function parseDoc(text) {
     if (current) sections[current].push({ text: raw, no: i + 1 });
   });
 
-  for (const s of ["ajustes", "briefing", "residentes", "frases", "pase", "casos"]) {
+  for (const s of ["ajustes", "briefing", "residentes", "frases", "pase", "relampago", "reflexion", "casos"]) {
     if (!sections[s]) errors.push(`falta la marca <!-- sección: ${s} -->. No borres los comentarios que separan las secciones.`);
   }
   if (errors.length) throw new DocError(errors.join("\n"));
@@ -438,6 +467,26 @@ function parseDoc(text) {
   tiers.sort((a, b) => (b.min ?? 0) - (a.min ?? 0));
   if (!tiers.some(t => t.min === 0)) errors.push("Pase de visita: tiene que haber un nivel con «Desde: 0 %», si no un bloque malo no tendría evaluación.");
 
+  // 5.1 Ronda relámpago
+  const lightning = {};
+  for (const b of blocks(sections.relampago)) {
+    if (!FLASH_GROUPS.some(g => g.key === b.key)) { fail(b.no, `grupo relámpago desconocido: «${b.title}». No borres el comentario del título.`); continue; }
+    lightning[b.key] = [];
+    for (const ln of b.lines) {
+      if (!isBullet(ln)) continue;
+      const [text, why, ...rest] = ln.text.replace(/^-\s+/, "").split("|").map(x => x.trim());
+      if (!text || !why || rest.length) fail(ln.no, "formato esperado: `- situación | por qué`.");
+      else lightning[b.key].push({ text, why });
+    }
+  }
+  for (const g of FLASH_GROUPS) {
+    if ((lightning[g.key] || []).length < config.flashCount) errors.push(`Ronda relámpago: «${g.label}» necesita al menos ${config.flashCount} frases.`);
+  }
+
+  // 5.2 Pregunta final
+  const reflections = sections.reflexion.filter(isBullet).map(ln => ln.text.replace(/^-\s+/, "").trim()).filter(Boolean);
+  if (!reflections.length) errors.push("Pregunta final: hace falta al menos una.");
+
   // 6. Casos
   const cases = {};
   for (const b of blocks(sections.casos)) {
@@ -469,7 +518,9 @@ function parseDoc(text) {
       NARRATIVE: narrative,
       BOSS_ROUNDS: tiers,
       ROSTER: roster,
-      RESIDENT_LINES: Object.fromEntries(LINE_GROUPS.map(g => [g.key, residentLines[g.key]]))
+      RESIDENT_LINES: Object.fromEntries(LINE_GROUPS.map(g => [g.key, residentLines[g.key]])),
+      LIGHTNING: Object.fromEntries(FLASH_GROUPS.map(g => [g.key, lightning[g.key]])),
+      REFLECTIONS: reflections
     },
     cases,
     notes
@@ -498,6 +549,10 @@ const BOSS_ROUNDS = ${js(content.BOSS_ROUNDS)};
 const ROSTER = ${js(content.ROSTER)};
 
 const RESIDENT_LINES = ${js(content.RESIDENT_LINES)};
+
+const LIGHTNING = ${js(content.LIGHTNING)};
+
+const REFLECTIONS = ${js(content.REFLECTIONS)};
 `;
 }
 

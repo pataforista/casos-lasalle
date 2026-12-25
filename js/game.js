@@ -782,6 +782,18 @@ const Game = (() => {
           </div>`).join("")}
       </div>` : "";
 
+    // Una pregunta para pensar, sin puntos ni respuesta correcta.
+    const lastMistake = sh.mistakes[sh.mistakes.length - 1];
+    const questions = REFLECTIONS.filter(q => lastMistake || !q.includes("{caso}"));
+    const reflection = questions.length
+      ? questions[Math.floor(Math.random() * questions.length)].replace("{caso}", () => lastMistake?.title || "")
+      : "";
+    const reflectionHtml = reflection && sh.answered ? `
+      <div class="shift-reflection">
+        <div class="stat-label">El Dr. Celada te pregunta</div>
+        <div class="shift-reflection-q">${escapeHtml(reflection)}</div>
+      </div>` : "";
+
     modal.innerHTML = `
       <div class="modal">
         <div class="modalCard game-over-card">
@@ -821,6 +833,7 @@ const Game = (() => {
           </div>
           
           ${mistakesHtml}
+          ${reflectionHtml}
 
           <div class="stat-label">Rango Actual: ${Economy.getRank()}</div>
           
@@ -1622,6 +1635,7 @@ const Game = (() => {
     const perfect = r.answered > 0 && r.correct === r.answered;
     const line = tier.lines[Math.floor(Math.random() * tier.lines.length)];
 
+    const flash = GAME_CONFIG.flashCount > 0;
     const bonus = tier.bonus;
     if (bonus > 0) Economy.add(bonus, Math.round(bonus / 2));
     const healed = !!tier.heal && state.lives < GAME_CONFIG.maxLives;
@@ -1671,22 +1685,136 @@ const Game = (() => {
           </div>
           ${healed ? `<div class="round-bonus round-bonus--heal">💖 <strong>Recuperas una vida.</strong></div>` : ""}
 
-          <button class="btn-action" id="btnRoundContinue" style="margin-top:16px;">Continuar la guardia</button>
+          ${flash ? `
+          <div class="flash-invite">⚡ <strong>Ronda relámpago:</strong> ${GAME_CONFIG.flashCount} frases, ${GAME_CONFIG.flashSeconds} segundos cada una. ¿Urgencia o puede esperar?</div>` : ""}
+          <button class="btn-action" id="btnRoundContinue" style="margin-top:16px;">${flash ? "⚡ ¡Vamos!" : "Continuar la guardia"}</button>
+          ${flash ? `<button class="btn-action btn-action--ghost" id="btnFlashSkip" style="margin-top:8px;">Saltar</button>` : ""}
         </div>
       </div>
     `;
 
     pushAchievements();
 
-    const continueBtn = $("#btnRoundContinue");
-    try { continueBtn.focus({ preventScroll: true }); } catch { /* navegadores viejos */ }
-    continueBtn.onclick = () => {
-      if (continueBtn.disabled) return; // Enter repetido no abre dos bloques
-      continueBtn.disabled = true;
+    const continueShift = () => {
       modal.innerHTML = "";
       state.round = { answered: 0, correct: 0, coins: 0, cases: 0, index: r.index + 1 };
       nextCase();
     };
+    bindContinue(() => flash ? startLightning(continueShift) : continueShift());
+    const skipBtn = $("#btnFlashSkip");
+    if (skipBtn) skipBtn.onclick = continueShift;
+  }
+
+  function bindContinue(fn) {
+    const btn = $("#btnRoundContinue");
+    try { btn.focus({ preventScroll: true }); } catch { /* navegadores viejos */ }
+    btn.onclick = () => {
+      if (btn.disabled) return; // Enter repetido no abre dos bloques
+      btn.disabled = true;
+      fn();
+    };
+  }
+
+  // --- RONDA RELÁMPAGO ---
+  // Cambio de ritmo tras el pase: frases de una línea, dos botones y sin
+  // castigo. Fallar no quita vidas ni racha; el porqué sólo se ve al fallar.
+  function shuffled(list) {
+    const a = [...list];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // Frases ya vistas en esta visita, para que dos rondas seguidas no se repitan.
+  const seenFlash = new Set();
+  function pickFlashItems() {
+    const n = GAME_CONFIG.flashCount;
+    // Cuántas urgencias tocan varía: si fuera fijo, la última se deduce.
+    const min = Math.floor(n / 3);
+    const urgentN = min + Math.floor(Math.random() * (n - 2 * min + 1));
+    const take = (key, count) => {
+      const pool = LIGHTNING[key];
+      if (pool.filter(f => !seenFlash.has(f.text)).length < count) pool.forEach(f => seenFlash.delete(f.text));
+      return shuffled(pool.filter(f => !seenFlash.has(f.text))).slice(0, count)
+        .map(f => ({ ...f, urgent: key === "urgent" }));
+    };
+    const items = shuffled([...take("urgent", urgentN), ...take("wait", n - urgentN)]);
+    items.forEach(f => seenFlash.add(f.text));
+    return items;
+  }
+
+  function startLightning(onDone) {
+    const modal = $("#modalRoot");
+    const items = pickFlashItems();
+    const results = [];
+
+    const ask = () => {
+      const i = results.length;
+      const item = items[i];
+      let timer = null;
+      modal.innerHTML = `
+        <div class="modal">
+          <div class="modalCard flash-card">
+            <div class="flash-dots" role="img" aria-label="Frase ${i + 1} de ${items.length}">
+              ${items.map((_, k) => `<span class="flash-dot ${k === i ? "flash-dot--now" : k < i ? (results[k] ? "flash-dot--ok" : "flash-dot--bad") : ""}"></span>`).join("")}
+            </div>
+            <div class="flash-bar" style="--flash-ms:${GAME_CONFIG.flashSeconds * 1000}ms"></div>
+            <div class="flash-text" aria-live="assertive">${escapeHtml(item.text)}</div>
+            <div class="flash-verdict" role="status"></div>
+            <div class="flash-actions">
+              <button class="flash-btn flash-btn--urgent" data-index="1" data-ok="${item.urgent ? 1 : 0}">🚨 Urgencia</button>
+              <button class="flash-btn flash-btn--wait" data-index="2" data-ok="${item.urgent ? 0 : 1}">🕒 Puede esperar</button>
+            </div>
+          </div>
+        </div>`;
+
+      const resolve = (btn) => {
+        clearTimeout(timer);
+        const ok = btn?.dataset.ok === "1";
+        results.push(ok);
+        document.querySelectorAll(".flash-btn").forEach(b => {
+          b.disabled = true;
+          if (b.dataset.ok === "1") b.classList.add("flash-btn--right");
+        });
+        $(".flash-bar").classList.add("flash-bar--stop");
+        const verdict = $(".flash-verdict");
+        verdict.classList.add(ok ? "flash-verdict--ok" : "flash-verdict--bad");
+        verdict.textContent = ok ? `+${GAME_CONFIG.flashReward} 🪙` : `${btn ? "" : "⏰ "}${item.why}`;
+        if (ok) Economy.add(GAME_CONFIG.flashReward, GAME_CONFIG.flashReward);
+        if (state.soundEnabled) playSequence(ok ? [784, 1175] : [294, 220], 0.06, 0.1);
+        later(results.length < items.length ? ask : finish, ok ? 650 : 2000);
+      };
+      const timeUp = () => {
+        // Una llamada no cuenta como fallo: se espera a que vuelva.
+        if (document.hidden) timer = later(timeUp, 1000);
+        else resolve(null);
+      };
+      timer = later(timeUp, GAME_CONFIG.flashSeconds * 1000);
+      document.querySelectorAll(".flash-btn").forEach(b => { b.onclick = () => resolve(b); });
+    };
+
+    const finish = () => {
+      const hits = results.filter(Boolean).length;
+      const all = hits === items.length;
+      const coins = hits * GAME_CONFIG.flashReward;
+      state.shift.coins += coins;
+      pushAchievements();
+      if (all && state.soundEnabled) playSequence([523, 659, 784, 1046], 0.08, 0.16);
+      modal.innerHTML = `
+        <div class="modal">
+          <div class="modalCard flash-card">
+            <div class="avatar avatar--center">${Avatars.boss(all ? "streak" : hits * 2 >= items.length ? "ok" : "surprised")}</div>
+            <div class="flash-score">${hits}/${items.length}</div>
+            <div class="flash-score-label">${all ? "Ojo clínico impecable" : hits * 2 >= items.length ? "Buen triaje" : "El triaje también se entrena"}${coins ? ` · +${coins} 🪙` : ""}</div>
+            <button class="btn-action" id="btnRoundContinue" style="margin-top:16px;">Continuar la guardia</button>
+          </div>
+        </div>`;
+      bindContinue(onDone);
+    };
+
+    ask();
   }
 
   // Botones "Siguiente" / "Ver explicación" y auto-avance, comunes al
@@ -2077,7 +2205,8 @@ const Game = (() => {
       }
 
       if (/^[1-9]$/.test(e.key)) {
-        const b = document.querySelector(`.option-btn[data-index="${e.key}"]`);
+        const inFlash = document.querySelector(".flash-btn");
+        const b = document.querySelector(`${inFlash ? ".flash-btn" : ".option-btn"}[data-index="${e.key}"]`);
         if (b && !b.disabled) b.click();
       }
     });

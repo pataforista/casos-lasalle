@@ -49,6 +49,11 @@ Este documento **es** la configuración del juego. Cambia un número o una frase
   - Firmar dobla lo ganado si aciertas.
 - **Pacientes por pase de visita:** 5
   - Cada cuántos pacientes evalúa el Dr. Celada.
+- **Frases por ronda relámpago:** 5
+  - Van después de cada pase de visita. 0 = sin ronda relámpago.
+- **Segundos por frase relámpago:** 6
+  - Fallar no quita vidas ni racha.
+- **Monedas por acierto relámpago:** 10
 - **Precio de la pista:** 50
   - Descarta una opción incorrecta.
 - **Precio de una vida:** 100
@@ -62,7 +67,7 @@ Este documento **es** la configuración del juego. Cambia un número o una frase
 - **Regla:** Decide con la información disponible: no siempre tendrás el panorama completo.
 - **Regla:** Responde rápido: el reloj que te sobra se paga en monedas, y cada racha lo acorta.
 - **Regla:** Firma la nota si estás seguro: cobras el doble, o pagas la multa.
-- **Regla:** Cada {pase} pacientes el Dr. Celada pasa lista y reparte bono.
+- **Regla:** Cada {pase} pacientes el Dr. Celada pasa lista y te lanza una ronda relámpago.
 - **Cierre:** El error honesto pesa menos que una decisión mal razonada.
   - `{pase}` se sustituye por el número de «Pacientes por pase de visita».
 
@@ -217,6 +222,67 @@ Un nivel por bloque, del mejor al peor. **Desde** es el porcentaje mínimo de ac
 
   - Caras posibles: normal, habla, piensa, aprueba, euforia, preocupado, shock, agotado, sorprendido, enojado.
   - Colores posibles: perfecto, bueno, regular, malo.
+
+<!-- sección: relampago -->
+## 5.1 Ronda relámpago: ¿urgencia o puede esperar?
+
+Una frase por línea: `- situación | por qué`. La situación se lee en 6 segundos, así que corta. El porqué sólo se ve al fallar.
+
+### Es urgencia <!-- urgent -->
+- Toma clozapina y tiene fiebre de 38.7 °C | Hay que descartar agranulocitosis
+- Dejó el alcohol hace 2 días; ve insectos y no sabe dónde está | Delirium tremens
+- Inició haloperidol; está rígido, confuso y con 40 °C | Síndrome neuroléptico maligno
+- Toma litio; temblor grueso y marcha inestable | Toxicidad por litio
+- Piensa matarse hoy y tiene un arma en casa | Riesgo suicida inminente
+- Anciana que amaneció confundida y somnolienta | Delirium: busca la causa médica
+- Lleva 3 días inmóvil, en silencio, sin comer ni beber | Catatonia con riesgo vital
+- Anorexia y 38 latidos por minuto | Bradicardia grave: requiere ingreso
+- Pupilas puntiformes y 6 respiraciones por minuto | Sobredosis de opioides
+- Hace 2 semanas dio a luz; una voz le ordena dañar al bebé | Psicosis posparto
+- Tomó paracetamol de más hace una hora y «se siente bien» | El daño hepático tarda en dar síntomas
+- Fluoxetina con tramadol: clonus, sudor y fiebre | Síndrome serotoninérgico
+- Dependencia al alcohol; camina mal y mueve mal los ojos | Wernicke: tiamina ya
+- Consumió cocaína y le duele el pecho | Posible isquemia cardiaca
+- Primera dosis de haloperidol; cuello torcido y ojos hacia arriba | Distonía aguda: se trata en el momento
+- Suspendió de golpe el alprazolam y convulsionó | Abstinencia de benzodiacepinas
+- Parece pánico, pero tiene bocio, fiebre y 140 latidos por minuto | Posible tormenta tiroidea
+- Adolescente que envió mensajes de despedida esta noche | Riesgo suicida: se evalúa hoy
+- Inició lamotrigina; tiene ampollas y úlceras en la boca | Posible síndrome de Stevens-Johnson
+- Tomó amitriptilina de más y el QRS está ancho | Cardiotoxicidad: bicarbonato
+
+### Puede esperar <!-- wait -->
+- Náusea leve en el tercer día de sertralina | Suele ceder en 1 o 2 semanas
+- Boca seca con su tricíclico de siempre, sin más molestias | Efecto anticolinérgico leve
+- Le aterra exponer en clase desde la secundaria | Ansiedad social: consulta programada
+- Insomnio de 4 meses, sin otros síntomas | Terapia para insomnio en consulta
+- Olvida dónde deja las llaves; trabaja sin problemas | Sin deterioro: valoración programada
+- Niño inquieto en casa; en la escuela va muy bien | Se estudia con calma
+- Un mes de duelo; llora, pero come, duerme y ve a sus amigos | Duelo esperable: acompañar
+- Algo de sueño por las noches al iniciar quetiapina | Efecto esperable; se vigila
+- Subió 4 kg en 3 meses con olanzapina | Importa, pero se ajusta en consulta
+- Niño con parpadeos y muecas leves desde hace 2 años | Tics: consulta programada
+- Miedo intenso a las arañas | Fobia específica: exposición gradual
+- Revisa la puerta 3 veces antes de dormir; le toma 2 minutos | Sin deterioro: se conversa en consulta
+- Litio en 0.7 mEq/L y sin molestias | Está en rango de mantenimiento
+- Menos deseo sexual con paroxetina; su ánimo está bien | Se ajusta en consulta
+- Un año preocupado por todo; duerme mal y sigue trabajando | Ansiedad generalizada: consulta pronta
+- Nervios la noche antes de un examen | Ansiedad normal
+- Adulto que quiere saber si tiene TDAH | Evaluación programada
+- Niño sano que camina dormido de vez en cuando | Sonambulismo: medidas de seguridad en casa
+- Irritable antes de cada menstruación; mantiene su rutina | Registro de síntomas y consulta
+- Lleva un año bien y quiere dejar su antidepresivo | Se planea una retirada gradual
+
+<!-- sección: reflexion -->
+## 5.2 Pregunta final del Dr. Celada
+
+Sale una al azar al cerrar la guardia, sin puntos ni respuesta correcta. `{caso}` se sustituye por el título del último caso fallado.
+
+- En «{caso}», ¿qué dato te hizo decidir? ¿Y cuál dejaste pasar?
+- Si el paciente de «{caso}» volviera mañana, ¿qué le preguntarías primero?
+- ¿Qué te faltó en «{caso}»: conocimiento, tiempo o detenerte a escuchar?
+- ¿A quién le habrías pedido ayuda en «{caso}»?
+- ¿En qué paciente de hoy acertaste sin estar seguro?
+- ¿Qué le dirías a la familia del último paciente que viste?
 
 <!-- sección: casos -->
 ## 6. Casos: título y dificultad

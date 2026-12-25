@@ -23,6 +23,9 @@ const GAME_CONFIG = {
   "maxMultiplier": 3,
   "signFine": 60,
   "casesPerRound": 5,
+  "flashCount": 5,
+  "flashSeconds": 6,
+  "flashReward": 10,
   "costs": {
     "hint": 50,
     "life": 100,
@@ -37,7 +40,7 @@ const NARRATIVE = {
     "Decide con la información disponible: no siempre tendrás el panorama completo.",
     "Responde rápido: el reloj que te sobra se paga en monedas, y cada racha lo acorta.",
     "Firma la nota si estás seguro: cobras el doble, o pagas la multa.",
-    "Cada {pase} pacientes el Dr. Celada pasa lista y reparte bono."
+    "Cada {pase} pacientes el Dr. Celada pasa lista y te lanza una ronda relámpago."
   ],
   "consequence": "El error honesto pesa menos que una decisión mal razonada."
 };
@@ -212,3 +215,179 @@ const RESIDENT_LINES = {
     "Vuelve a estar estable. Estuvo cerca."
   ]
 };
+
+const LIGHTNING = {
+  "urgent": [
+    {
+      "text": "Toma clozapina y tiene fiebre de 38.7 °C",
+      "why": "Hay que descartar agranulocitosis"
+    },
+    {
+      "text": "Dejó el alcohol hace 2 días; ve insectos y no sabe dónde está",
+      "why": "Delirium tremens"
+    },
+    {
+      "text": "Inició haloperidol; está rígido, confuso y con 40 °C",
+      "why": "Síndrome neuroléptico maligno"
+    },
+    {
+      "text": "Toma litio; temblor grueso y marcha inestable",
+      "why": "Toxicidad por litio"
+    },
+    {
+      "text": "Piensa matarse hoy y tiene un arma en casa",
+      "why": "Riesgo suicida inminente"
+    },
+    {
+      "text": "Anciana que amaneció confundida y somnolienta",
+      "why": "Delirium: busca la causa médica"
+    },
+    {
+      "text": "Lleva 3 días inmóvil, en silencio, sin comer ni beber",
+      "why": "Catatonia con riesgo vital"
+    },
+    {
+      "text": "Anorexia y 38 latidos por minuto",
+      "why": "Bradicardia grave: requiere ingreso"
+    },
+    {
+      "text": "Pupilas puntiformes y 6 respiraciones por minuto",
+      "why": "Sobredosis de opioides"
+    },
+    {
+      "text": "Hace 2 semanas dio a luz; una voz le ordena dañar al bebé",
+      "why": "Psicosis posparto"
+    },
+    {
+      "text": "Tomó paracetamol de más hace una hora y «se siente bien»",
+      "why": "El daño hepático tarda en dar síntomas"
+    },
+    {
+      "text": "Fluoxetina con tramadol: clonus, sudor y fiebre",
+      "why": "Síndrome serotoninérgico"
+    },
+    {
+      "text": "Dependencia al alcohol; camina mal y mueve mal los ojos",
+      "why": "Wernicke: tiamina ya"
+    },
+    {
+      "text": "Consumió cocaína y le duele el pecho",
+      "why": "Posible isquemia cardiaca"
+    },
+    {
+      "text": "Primera dosis de haloperidol; cuello torcido y ojos hacia arriba",
+      "why": "Distonía aguda: se trata en el momento"
+    },
+    {
+      "text": "Suspendió de golpe el alprazolam y convulsionó",
+      "why": "Abstinencia de benzodiacepinas"
+    },
+    {
+      "text": "Parece pánico, pero tiene bocio, fiebre y 140 latidos por minuto",
+      "why": "Posible tormenta tiroidea"
+    },
+    {
+      "text": "Adolescente que envió mensajes de despedida esta noche",
+      "why": "Riesgo suicida: se evalúa hoy"
+    },
+    {
+      "text": "Inició lamotrigina; tiene ampollas y úlceras en la boca",
+      "why": "Posible síndrome de Stevens-Johnson"
+    },
+    {
+      "text": "Tomó amitriptilina de más y el QRS está ancho",
+      "why": "Cardiotoxicidad: bicarbonato"
+    }
+  ],
+  "wait": [
+    {
+      "text": "Náusea leve en el tercer día de sertralina",
+      "why": "Suele ceder en 1 o 2 semanas"
+    },
+    {
+      "text": "Boca seca con su tricíclico de siempre, sin más molestias",
+      "why": "Efecto anticolinérgico leve"
+    },
+    {
+      "text": "Le aterra exponer en clase desde la secundaria",
+      "why": "Ansiedad social: consulta programada"
+    },
+    {
+      "text": "Insomnio de 4 meses, sin otros síntomas",
+      "why": "Terapia para insomnio en consulta"
+    },
+    {
+      "text": "Olvida dónde deja las llaves; trabaja sin problemas",
+      "why": "Sin deterioro: valoración programada"
+    },
+    {
+      "text": "Niño inquieto en casa; en la escuela va muy bien",
+      "why": "Se estudia con calma"
+    },
+    {
+      "text": "Un mes de duelo; llora, pero come, duerme y ve a sus amigos",
+      "why": "Duelo esperable: acompañar"
+    },
+    {
+      "text": "Algo de sueño por las noches al iniciar quetiapina",
+      "why": "Efecto esperable; se vigila"
+    },
+    {
+      "text": "Subió 4 kg en 3 meses con olanzapina",
+      "why": "Importa, pero se ajusta en consulta"
+    },
+    {
+      "text": "Niño con parpadeos y muecas leves desde hace 2 años",
+      "why": "Tics: consulta programada"
+    },
+    {
+      "text": "Miedo intenso a las arañas",
+      "why": "Fobia específica: exposición gradual"
+    },
+    {
+      "text": "Revisa la puerta 3 veces antes de dormir; le toma 2 minutos",
+      "why": "Sin deterioro: se conversa en consulta"
+    },
+    {
+      "text": "Litio en 0.7 mEq/L y sin molestias",
+      "why": "Está en rango de mantenimiento"
+    },
+    {
+      "text": "Menos deseo sexual con paroxetina; su ánimo está bien",
+      "why": "Se ajusta en consulta"
+    },
+    {
+      "text": "Un año preocupado por todo; duerme mal y sigue trabajando",
+      "why": "Ansiedad generalizada: consulta pronta"
+    },
+    {
+      "text": "Nervios la noche antes de un examen",
+      "why": "Ansiedad normal"
+    },
+    {
+      "text": "Adulto que quiere saber si tiene TDAH",
+      "why": "Evaluación programada"
+    },
+    {
+      "text": "Niño sano que camina dormido de vez en cuando",
+      "why": "Sonambulismo: medidas de seguridad en casa"
+    },
+    {
+      "text": "Irritable antes de cada menstruación; mantiene su rutina",
+      "why": "Registro de síntomas y consulta"
+    },
+    {
+      "text": "Lleva un año bien y quiere dejar su antidepresivo",
+      "why": "Se planea una retirada gradual"
+    }
+  ]
+};
+
+const REFLECTIONS = [
+  "En «{caso}», ¿qué dato te hizo decidir? ¿Y cuál dejaste pasar?",
+  "Si el paciente de «{caso}» volviera mañana, ¿qué le preguntarías primero?",
+  "¿Qué te faltó en «{caso}»: conocimiento, tiempo o detenerte a escuchar?",
+  "¿A quién le habrías pedido ayuda en «{caso}»?",
+  "¿En qué paciente de hoy acertaste sin estar seguro?",
+  "¿Qué le dirías a la familia del último paciente que viste?"
+];
