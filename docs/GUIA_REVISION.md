@@ -15,7 +15,7 @@ vez para saber cuándo esa lectura caducó.
 | Parte manual de `docs/MAPA_APP.md` (arquitectura, flujos, reglas) | A mano, cuando cambie la arquitectura | Nada falla: por eso existe la huella de abajo |
 | Esta guía (checklist, trampas, deuda, registro) | A mano, al cerrar cada revisión | `npm run map` avisa ⚠️ cuando la huella del runtime ya no coincide con la anotada aquí |
 
-**Huella revisada:** `acbef71d1d83`
+**Huella revisada:** `5cf718814654`
 
 > La huella es un hash de los archivos del runtime (`index.html`, `sw.js`,
 > `manifest.webmanifest`, `assets/styles.css`, `js/*.js`). Sale en la cabecera
@@ -83,6 +83,7 @@ vez para saber cuándo esa lectura caducó.
 | Un caso fallado en la pregunta 1 y acertado en la 2 salía del repaso hoy mismo | Ascenso por pregunta, no por caso | `state.caseHadError` |
 | "Diagnóstico más probable:" sin datos a la vista | La viñeta iba plegada como si fuera teoría | `metadata.content_kind` e `isTheory()` |
 | `cache.addAll()` fallaba entera por una ruta con otro nombre | Lista de `APP_SHELL` escrita a mano | Comprobación de coherencia en `npm run check` |
+| Con un modal abierto, el tabulador llegaba al juego de atrás | Nada marcaba el fondo como inactivo | `syncModal()` pone `inert`; Esc pulsa el botón con `data-esc` |
 
 ## 4. Deuda conocida (priorizada)
 
@@ -93,7 +94,6 @@ vez para saber cuándo esa lectura caducó.
 | 3 | Preguntas de teoría cuya respuesta está casi literal en el apunte (13) | Miden lectura, no razonamiento | Editorial, medio |
 | 4 | Economía: pocas salidas para las monedas; el rango sube sólo con XP acumulado | Las monedas pierden valor tras unas guardias | Diseño, medio |
 | 5 | `js/game.js` supera las 2 000 líneas | Revisar y probar cuesta cada vez más; candidatos a módulo: repaso espaciado, feedback, HUD | Medio |
-| 6 | Los modales no atrapan el foco ni cierran con Esc | Accesibilidad con teclado | Bajo |
 | 7 | `assets/sprites/*_out.png` (entrada de `normalize_sprites.py`) se publican sin que el runtime los use | Peso de despliegue, no de carga (no están en la caché) | Bajo |
 | 8 | `case_type: "documento_educativo"` soportado pero sin contenido | Código sin uso real | Decidir |
 | 9 | Sprite de la Dra. Solis (`assets/sprites/solis_atlas.png`): pelo corto y rasgos que pueden leerse como masculinos. Decidir si se conserva o se dibuja una hoja nueva con las mismas 10 poses (5×2) | Es personaje central y sale en el menú, en los pacientes agitados y en la ronda relámpago | Arte, medio |
@@ -110,3 +110,4 @@ vez para saber cuándo esa lectura caducó.
 | 2026-12-25 | `9a8333c15856` | Revisión clínica del banco, 8 casos nuevos (103) y pago por dificultad | 15 casos «difícil» pagan 50 monedas en vez de 25. NEW_016 conserva su texto por decisión editorial: importa reconocer el internamiento, no el marco jurídico |
 | 2026-12-25 | `cd69d0a471dd` | Ritmo de la guardia | Una frase tras cada acierto, ronda relámpago tras el pase (40 frases en `EDITAR_JUEGO.md`) y pregunta final del Dr. Celada |
 | 2026-12-25 | `acbef71d1d83` | Personajes centrales | Dra. Aguilar (interconsulta: casos difíciles, pistas, rescates) y Dra. Solis (urgencias: pacientes agitados, ronda relámpago); campo «Papel» en `EDITAR_JUEGO.md` |
+| 2026-12-25 | `5cf718814654` | Menús y modales sin arte nuevo | Solis celebra el récord; Aguilar presenta los errores y cierra el repaso; foco contenido en el modal y salida con Esc |

@@ -211,6 +211,21 @@ El juego elige una al azar de cada grupo, sin repetir la última.
 - Se nos coló alguno. La próxima ronda los cachamos.
 - Tranquilidad: el triaje se aprende haciéndolo.
 
+### Urgencias: celebra un récord de guardia <!-- record -->
+- ¡Récord! Hoy la sala avanzó contigo.
+- Nunca habías atendido a tantos. Se notó.
+- Mejor guardia hasta ahora. Vete a dormir, te lo ganaste.
+
+### Interconsulta: presenta los errores al cerrar la guardia <!-- reviewMistakes -->
+- Estos se te fueron. Los vemos con calma.
+- Elige uno y piénsalo antes de irte.
+- Equivocarse aquí sale barato. Aprovéchalo.
+
+### Interconsulta: al terminar el repaso <!-- reviewDone -->
+- Volviste por los que fallaste. Eso hace la diferencia.
+- Los mismos pacientes, mejores decisiones.
+- Al día. Los demás volverán cuando les toque.
+
 <!-- sección: pase -->
 ## 5. Pase de visita del Dr. Celada
 

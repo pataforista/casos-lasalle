@@ -472,6 +472,38 @@ const Game = (() => {
 
   // Frase con la que el residente presenta el caso (según el "ritmo" del paciente).
   // A veces usa su frase personal para que cada residente tenga voz propia.
+  // Una de las dos voces centrales, con su retrato, dentro de un modal.
+  function voiceHtml(role, mood, pool, note = "") {
+    const res = byRole(role);
+    return `
+      <div class="voice-line">
+        <div class="avatar">${Avatars.resident(res.name, mood)}</div>
+        <div>
+          <div>${quoteHtml(res, pickLine(pool))}</div>
+          ${note ? `<small>${note}</small>` : ""}
+        </div>
+      </div>`;
+  }
+
+  // Mientras hay un modal abierto, lo de atrás queda inerte: ni el tabulador
+  // ni el lector de pantalla se salen de él. El foco va a la tarjeta y no a un
+  // botón, para que Enter o Espacio no respondan sin querer.
+  function syncModal() {
+    const modal = document.querySelector("#modalRoot > .modal");
+    $("#hudRoot").inert = !!modal;
+    $("#caseRoot").inert = !!modal;
+    if (!modal) return;
+    const card = modal.querySelector(".modalCard");
+    const title = modal.querySelector(".round-title, .hero-title, .flash-score");
+    card.setAttribute("role", "dialog");
+    card.setAttribute("aria-modal", "true");
+    card.setAttribute("aria-label", title ? title.textContent.trim() : "Ronda relámpago");
+    if (!modal.contains(document.activeElement)) {
+      card.tabIndex = -1;
+      card.focus({ preventScroll: true });
+    }
+  }
+
   function getResidentPresentLine(ecgClass) {
     if (state.resident?.signature && Math.random() < 0.25) return state.resident.signature;
     if (isHardCase(state.current)) return pickLine("presentHard");
@@ -803,6 +835,7 @@ const Game = (() => {
     const mistakesHtml = mistakes.length ? `
       <div class="shift-mistakes">
         <div class="stat-label" style="color:var(--miami-pink);">Para repasar</div>
+        ${voiceHtml("interconsulta", "thinking", "reviewMistakes")}
         ${mistakes.map(m => `
           <div class="shift-mistake">
             <div class="shift-mistake-title">${escapeHtml(m.title)}${m.timeout ? " · ⏰" : ""}</div>
@@ -832,7 +865,7 @@ const Game = (() => {
             ? `Atendiste a ${sh.cases} ${sh.cases === 1 ? "paciente" : "pacientes"} antes del cambio de turno.`
             : "El turno se cerró antes del primer paciente."}</div>
 
-          ${isRecord && sh.cases > 0 ? `<div class="record-flag">🏅 ¡NUEVO RÉCORD DE GUARDIA!</div>` : ""}
+          ${isRecord && sh.cases > 0 ? `<div class="record-flag">🏅 ¡NUEVO RÉCORD DE GUARDIA!</div>${voiceHtml("urgencias", "streak", "record")}` : ""}
 
           <!-- Cerrar una guardia sin saber cómo te fue es lo mismo que no
                jugarla. El resumen es la parte que se recuerda. -->
@@ -876,7 +909,7 @@ const Game = (() => {
                   : `Repaso al día (${failedList.length} en maestría)`}
               </button>
             ` : ""}
-            <button class="btn-action btn-action--ghost" id="btnMenu">Volver al menú</button>
+            <button class="btn-action btn-action--ghost" id="btnMenu" data-esc>Volver al menú</button>
           </div>
         </div>
       </div>
@@ -903,12 +936,12 @@ const Game = (() => {
     modal.innerHTML = `
       <div class="modal">
         <div class="modalCard game-over-card" style="border-color:#39ff14; box-shadow: 0 0 50px rgba(57, 255, 20, 0.25);">
-          <div class="avatar avatar--center">${Avatars.boss("streak")}</div>
-          <div class="hero-title" style="color:#39ff14;">¡ERRORES DEPURADOS!</div>
-          <div style="color:rgba(255,255,255,0.7); margin-bottom:10px;">No quedan casos pendientes de repaso por hoy. Los que aún están en maestría volverán cuando les toque.</div>
-          <div style="color:var(--miami-cyan); font-weight:700; margin-bottom:20px;">¡Excelente trabajo clínico!</div>
+          <div class="avatar avatar--center">${Avatars.resident(byRole("interconsulta").name, "streak")}</div>
+          <h2 class="hero-title" style="color:#39ff14; margin:0;">REPASO AL DÍA</h2>
+          <div style="color:var(--ink-2);">No te queda ningún caso por repasar hoy.</div>
+          <div style="margin-bottom:12px;">${quoteHtml(byRole("interconsulta"), pickLine("reviewDone"))}</div>
           <div style="display:grid; gap:10px;">
-            <button class="btn-action" id="btnSuccessMenu">Volver al Menú</button>
+            <button class="btn-action" id="btnSuccessMenu" data-esc>Volver al menú</button>
           </div>
         </div>
       </div>
@@ -1722,15 +1755,10 @@ const Game = (() => {
           ${healed ? `<div class="round-bonus round-bonus--heal">💖 <strong>Recuperas una vida.</strong></div>` : ""}
 
           ${flash ? `
-          <div class="flash-invite">
-            <div class="avatar">${Avatars.resident(byRole("urgencias").name, "speaking")}</div>
-            <div>
-              <div>${quoteHtml(byRole("urgencias"), pickLine("flashStart"))}</div>
-              <small>⚡ Ronda relámpago: ${GAME_CONFIG.flashCount} frases de ${GAME_CONFIG.flashSeconds} segundos. ¿Urgencia o puede esperar?</small>
-            </div>
-          </div>` : ""}
+          ${voiceHtml("urgencias", "speaking", "flashStart",
+            `⚡ Ronda relámpago: ${GAME_CONFIG.flashCount} frases de ${GAME_CONFIG.flashSeconds} segundos. ¿Urgencia o puede esperar?`)}` : ""}
           <button class="btn-action" id="btnRoundContinue" style="margin-top:16px;">${flash ? "⚡ ¡Vamos!" : "Continuar la guardia"}</button>
-          ${flash ? `<button class="btn-action btn-action--ghost" id="btnFlashSkip" style="margin-top:8px;">Saltar</button>` : ""}
+          ${flash ? `<button class="btn-action btn-action--ghost" id="btnFlashSkip" data-esc style="margin-top:8px;">Saltar</button>` : ""}
         </div>
       </div>
     `;
@@ -2221,6 +2249,7 @@ const Game = (() => {
   }
 
   function init() {
+    new MutationObserver(syncModal).observe($("#modalRoot"), { childList: true });
     ScreenManager.showMenu();
     document.addEventListener("visibilitychange", onVisibilityChange);
     window.addEventListener("keydown", (e) => {
@@ -2229,6 +2258,12 @@ const Game = (() => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
       const tag = e.target && e.target.tagName;
       if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
+
+      // Esc cierra el modal por su salida natural: saltar o volver al menú.
+      if (e.key === "Escape") {
+        document.querySelector("#modalRoot [data-esc]")?.click();
+        return;
+      }
 
       // Enter/Espacio avanza la retroalimentación o cierra el pase de visita.
       // Si el foco está en otro botón (p. ej. "Ver explicación"), manda ese.

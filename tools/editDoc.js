@@ -83,7 +83,10 @@ const LINE_GROUPS = [
   { key: "rescued",       label: "Interconsulta: el paciente se estabiliza" },
   { key: "flashStart",    label: "Urgencias: abre la ronda relámpago" },
   { key: "flashGood",     label: "Urgencias: tras una buena ronda" },
-  { key: "flashBad",      label: "Urgencias: tras una ronda floja" }
+  { key: "flashBad",      label: "Urgencias: tras una ronda floja" },
+  { key: "record",        label: "Urgencias: celebra un récord de guardia" },
+  { key: "reviewMistakes", label: "Interconsulta: presenta los errores al cerrar la guardia" },
+  { key: "reviewDone",    label: "Interconsulta: al terminar el repaso" }
 ];
 
 // Papeles fijos: uno y sólo un residente por papel.

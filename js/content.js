@@ -244,6 +244,21 @@ const RESIDENT_LINES = {
     "Uf. Menos mal que esta fue de práctica.",
     "Se nos coló alguno. La próxima ronda los cachamos.",
     "Tranquilidad: el triaje se aprende haciéndolo."
+  ],
+  "record": [
+    "¡Récord! Hoy la sala avanzó contigo.",
+    "Nunca habías atendido a tantos. Se notó.",
+    "Mejor guardia hasta ahora. Vete a dormir, te lo ganaste."
+  ],
+  "reviewMistakes": [
+    "Estos se te fueron. Los vemos con calma.",
+    "Elige uno y piénsalo antes de irte.",
+    "Equivocarse aquí sale barato. Aprovéchalo."
+  ],
+  "reviewDone": [
+    "Volviste por los que fallaste. Eso hace la diferencia.",
+    "Los mismos pacientes, mejores decisiones.",
+    "Al día. Los demás volverán cuando les toque."
   ]
 };
 
