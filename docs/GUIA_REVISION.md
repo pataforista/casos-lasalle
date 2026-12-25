@@ -96,6 +96,7 @@ vez para saber cuándo esa lectura caducó.
 | 6 | Los modales no atrapan el foco ni cierran con Esc | Accesibilidad con teclado | Bajo |
 | 7 | `assets/sprites/*_out.png` (entrada de `normalize_sprites.py`) se publican sin que el runtime los use | Peso de despliegue, no de carga (no están en la caché) | Bajo |
 | 8 | `case_type: "documento_educativo"` soportado pero sin contenido | Código sin uso real | Decidir |
+| 9 | Sprite de la Dra. Solis (`assets/sprites/solis_atlas.png`): pelo corto y rasgos que pueden leerse como masculinos. Decidir si se conserva o se dibuja una hoja nueva con las mismas 10 poses (5×2) | Es personaje central y sale en el menú, en los pacientes agitados y en la ronda relámpago | Arte, medio |
 
 ## 5. Registro de revisiones
 
