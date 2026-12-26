@@ -13,3 +13,10 @@ __pycache__/
 
 # Reportes y copias de seguridad de tools/apply_revision.js
 reports/
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*

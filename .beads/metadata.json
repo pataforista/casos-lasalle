@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "casos_lasalle",
+  "project_id": "4abd9080-02ca-4750-aae6-e059a1ef1300"
+}
