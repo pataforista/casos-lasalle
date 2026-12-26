@@ -569,12 +569,12 @@ const Game = (() => {
   }
 
   // Número flotante con lo que acabas de ganar o perder.
-  function floatReward(text, tone = "good") {
+  function floatReward(text, tone = "good", icon = "") {
     const root = $("#fxRoot");
     if (!root || !text) return;
     const el = document.createElement("div");
     el.className = "float-reward float-reward--" + tone;
-    el.textContent = text;
+    el.innerHTML = (icon ? uiIcon(icon, "ui-icon--sm") + " " : "") + escapeHtml(text);
     root.appendChild(el);
     setTimeout(() => { if (root.contains(el)) root.removeChild(el); }, 1500);
   }
@@ -619,6 +619,9 @@ const Game = (() => {
     showAchievementToasts(Economy.checkAchievements());
   }
 
+  const uiIcon = (name, cls = "") =>
+    `<img class="ui-icon ${cls}" src="./assets/ui/icon_${name}.png" alt="" aria-hidden="true">`;
+
   function renderMenu() {
     withTransition(() => {
       const root = $("#hudRoot");
@@ -657,11 +660,11 @@ const Game = (() => {
           </div>
           <div class="hud-stat hud-stat--coins">
             <span class="hud-stat-label">Monedas</span>
-            <span class="hud-stat-value">🪙 ${Economy.getCoins()}</span>
+            <span class="hud-stat-value">${uiIcon("monedas", "ui-icon--sm")} ${Economy.getCoins()}</span>
           </div>
           <div class="hud-stat" title="Máximo de pacientes atendidos en una sola guardia">
             <span class="hud-stat-label">Récord</span>
-            <span class="hud-stat-value">🏅 ${bestShift}</span>
+            <span class="hud-stat-value">${uiIcon("logros", "ui-icon--sm")} ${bestShift}</span>
           </div>
           ${accuracy === null ? "" : `
           <div class="hud-stat" title="Aciertos sobre decisiones tomadas en toda tu carrera">
@@ -674,7 +677,7 @@ const Game = (() => {
              el mismo aspecto y había que entrar para descubrirlo. -->
         <div class="mode-list">
           <button class="btn-action btn-mode" id="btnStart">
-            <span class="btn-mode-icon" aria-hidden="true">🚨</span>
+            <span class="btn-mode-icon" aria-hidden="true">${uiIcon("guardia", "ui-icon--mode")}</span>
             <span class="btn-mode-text">
               <span class="btn-mode-title">Iniciar guardia</span>
               <span class="btn-mode-desc">${GAME_CONFIG.maxLives} vidas y reloj corriendo · ganas monedas</span>
@@ -682,7 +685,7 @@ const Game = (() => {
           </button>
 
           <button class="btn-action btn-mode btn-mode--study" id="btnStudyMode">
-            <span class="btn-mode-icon" aria-hidden="true">📚</span>
+            <span class="btn-mode-icon" aria-hidden="true">${uiIcon("estudio", "ui-icon--mode")}</span>
             <span class="btn-mode-text">
               <span class="btn-mode-title">Modo estudio</span>
               <span class="btn-mode-desc">Sin reloj ni vidas · para aprender sin presión</span>
@@ -692,7 +695,7 @@ const Game = (() => {
           ${failedList.length > 0 ? `
             <button class="btn-action btn-mode btn-mode--review" id="btnMenuReviewFailed"
               ${dueList.length === 0 ? 'disabled' : ''}>
-              <span class="btn-mode-icon" aria-hidden="true">${dueList.length > 0 ? "🔁" : "✅"}</span>
+              <span class="btn-mode-icon" aria-hidden="true">${dueList.length > 0 ? uiIcon("repaso", "ui-icon--mode") : "✅"}</span>
               <span class="btn-mode-text">
                 <span class="btn-mode-title">${dueList.length > 0 ? "Repasar errores" : "Repaso al día"}</span>
                 <span class="btn-mode-desc">${dueList.length > 0
@@ -724,7 +727,7 @@ const Game = (() => {
       </div>
 
       <details class="miami-card menu-details">
-        <summary>🏅 Logros · ${unlockedCount}/${board.length}</summary>
+        <summary>${uiIcon("logros", "ui-icon--sm")} Logros · ${unlockedCount}/${board.length}</summary>
         <div class="achievement-shelf">
           ${board.map(a => `
             <div class="achievement-chip ${a.unlocked ? "achievement-chip--on" : ""}"
@@ -840,7 +843,7 @@ const Game = (() => {
         ${voiceHtml("interconsulta", "thinking", "reviewMistakes")}
         ${mistakes.map(m => `
           <div class="shift-mistake">
-            <div class="shift-mistake-title">${escapeHtml(m.title)}${m.timeout ? " · ⏰" : ""}</div>
+            <div class="shift-mistake-title">${escapeHtml(m.title)}${m.timeout ? ` · ${uiIcon("tiempo", "ui-icon--sm")}` : ""}</div>
             <div class="shift-mistake-answer">✔ ${escapeHtml(m.answer)}</div>
             ${m.takeHome ? `<div class="shift-mistake-take">${escapeHtml(m.takeHome)}</div>` : ""}
           </div>`).join("")}
@@ -867,7 +870,7 @@ const Game = (() => {
             ? `Atendiste a ${sh.cases} ${sh.cases === 1 ? "paciente" : "pacientes"} antes del cambio de turno.`
             : "El turno se cerró antes del primer paciente."}</div>
 
-          ${isRecord && sh.cases > 0 ? `<div class="record-flag">🏅 ¡NUEVO RÉCORD DE GUARDIA!</div>${voiceHtml("urgencias", "streak", "record")}` : ""}
+          ${isRecord && sh.cases > 0 ? `<div class="record-flag">${uiIcon("logros", "ui-icon--sm")} ¡NUEVO RÉCORD DE GUARDIA!</div>${voiceHtml("urgencias", "streak", "record")}` : ""}
 
           <!-- Cerrar una guardia sin saber cómo te fue es lo mismo que no
                jugarla. El resumen es la parte que se recuerda. -->
@@ -886,14 +889,14 @@ const Game = (() => {
              </div>
              <div class="stat-box">
                <div class="stat-value">+${sh.coins}</div>
-               <div class="stat-label">🪙 de la guardia</div>
+               <div class="stat-label">${uiIcon("monedas", "ui-icon--sm")} de la guardia</div>
              </div>
           </div>
 
           <div class="shift-extras">
             ${sh.fast ? `<span class="reward-chip reward-chip--fast">⚡ ${sh.fast === 1 ? "1 decisión veloz" : `${sh.fast} decisiones veloces`}</span>` : ""}
             ${sh.signed ? `<span class="reward-chip reward-chip--sign">✍️ ${sh.signed === 1 ? "1 nota firmada" : `${sh.signed} notas firmadas`}</span>` : ""}
-            <span class="reward-chip">🏅 Récord: ${Economy.getBestShift()} pacientes</span>
+            <span class="reward-chip">${uiIcon("logros", "ui-icon--sm")} Récord: ${Economy.getBestShift()} pacientes</span>
           </div>
           
           ${mistakesHtml}
@@ -1034,8 +1037,8 @@ const Game = (() => {
     // Vidas: los corazones se leen de un vistazo, pero sin número no se sabe
     // cuántas quedan cuando hay más de tres; el texto lo desambigua.
     const livesText = state.studyMode
-      ? `<span class="hud-lives-icons">💖</span><span class="hud-lives-count">sin límite</span>`
-      : `<span class="hud-lives-icons">${"💖".repeat(state.lives)}${"🖤".repeat(Math.max(0, GAME_CONFIG.maxLives - state.lives))}</span>` +
+      ? `<span class="hud-lives-icons">${uiIcon("vidas", "ui-icon--sm")}</span><span class="hud-lives-count">sin límite</span>`
+      : `<span class="hud-lives-icons">${uiIcon("vidas", "ui-icon--sm").repeat(state.lives)}${"🖤".repeat(Math.max(0, GAME_CONFIG.maxLives - state.lives))}</span>` +
         `<span class="hud-lives-count">${state.lives} ${state.lives === 1 ? "vida" : "vidas"}</span>`;
 
     // El multiplicador que pagará el PRÓXIMO acierto: es el dato que importa
@@ -1080,7 +1083,7 @@ const Game = (() => {
     }
     statCells.push({
       label: "Monedas",
-      value: `🪙 ${coins}`,
+      value: `${uiIcon("monedas", "ui-icon--sm")} ${coins}`,
       cls: "hud-stat--coins",
       title: `Para gastar en ayudas · rango ${Economy.getRank()}`
     });
@@ -1103,7 +1106,7 @@ const Game = (() => {
     const lockedReason = state.locked ? "La decisión ya está tomada" : "";
     const helpers = [
       {
-        id: "btnHint", icon: "💡", label: "Pista", cost: costs.hint,
+        id: "btnHint", icon: uiIcon("pista", "ui-icon--btn"), label: "Pista", cost: costs.hint,
         desc: "Descarta una opción incorrecta",
         blocked: lockedReason || (state.hintUsedInTurn ? "Ya usaste la pista en esta pregunta" : ""),
         blockedShort: state.locked ? "—" : "Usada"
@@ -1113,13 +1116,13 @@ const Game = (() => {
       ...(state.studyMode ? [] : [
         // La vida sólo aparece cuando hay una que recuperar.
         ...(state.lives >= GAME_CONFIG.maxLives ? [] : [{
-          id: "btnBuyLife", icon: "❤️", label: "Vida", cost: lifeCost(),
+          id: "btnBuyLife", icon: uiIcon("vidas", "ui-icon--btn"), label: "Vida", cost: lifeCost(),
           desc: "Recupera una vida perdida. La siguiente costará más",
           blocked: "",
           blockedShort: ""
         }]),
         {
-          id: "btnBuyTime", icon: "⏱️", label: `+${GAME_CONFIG.timeBoostSeconds}s`, cost: costs.time,
+          id: "btnBuyTime", icon: uiIcon("tiempo", "ui-icon--btn"), label: `+${GAME_CONFIG.timeBoostSeconds}s`, cost: costs.time,
           desc: `Suma ${GAME_CONFIG.timeBoostSeconds} segundos al reloj`,
           blocked: untimed ? "Este caso no tiene reloj" : lockedReason,
           blockedShort: untimed ? "Sin reloj" : "—"
@@ -1134,7 +1137,7 @@ const Game = (() => {
       // pasa a decir por qué no, que es lo único útil en ese momento.
       const detail = h.blocked
         ? `<span class="btn-help-cost btn-help-cost--reason">${escapeHtml(h.blockedShort)}</span>`
-        : `<span class="btn-help-cost ${poor ? "btn-help-cost--short" : ""}">🪙 ${h.cost}</span>`;
+        : `<span class="btn-help-cost ${poor ? "btn-help-cost--short" : ""}">${uiIcon("monedas", "ui-icon--sm")} ${h.cost}</span>`;
       return `
         <button class="btn-help" id="${h.id}" ${h.blocked || poor ? "disabled" : ""}
                 title="${escapeHtml(reason)}" aria-label="${escapeHtml(`${h.label}: ${reason}`)}">
@@ -1364,7 +1367,7 @@ const Game = (() => {
     if (isSynthetic) progressBadge += " · Sintético";
     // Las preguntas más específicas pagan más, y se avisa antes de decidir.
     const hardBadge = isHardCase(c)
-      ? `<div class="caseBadge caseBadge--hard">⭐ Difícil${isUntimed() ? "" : ` · +${GAME_CONFIG.hardReward} 🪙`}</div>`
+      ? `<div class="caseBadge caseBadge--hard">⭐ Difícil${isUntimed() ? "" : ` · +${GAME_CONFIG.hardReward} ${uiIcon("monedas", "ui-icon--sm")}`}</div>`
       : "";
 
     const ecgClass = getPatientEcgClass(c);
@@ -1410,7 +1413,7 @@ const Game = (() => {
         </div>
         ${isUrgent ? `
           <div class="case-alert" role="alert">
-            <span class="case-alert-icon" aria-hidden="true">🚨</span>
+            <span class="case-alert-icon" aria-hidden="true">${uiIcon("guardia", "ui-icon--btn")}</span>
             <span class="case-alert-text"><strong>El paciente se descompensó.</strong> Esta decisión es de rescate.</span>
           </div>` : ""}
         ${vignette ? `<div class="caseBody">${escapeHtml(vignette)}</div>` : ""}
@@ -1428,7 +1431,7 @@ const Game = (() => {
           <span class="sign-toggle-icon" aria-hidden="true">✍️</span>
           <span class="sign-toggle-text">
             <span class="sign-toggle-title">${state.signed ? "Nota firmada" : "Firmar la nota"}</span>
-            <span class="sign-toggle-desc">×2 si aciertas · −${GAME_CONFIG.signFine} 🪙 si fallas</span>
+            <span class="sign-toggle-desc">×2 si aciertas · −${GAME_CONFIG.signFine} ${uiIcon("monedas", "ui-icon--sm")} si fallas</span>
           </span>
           <span class="sign-toggle-state">${state.signed ? "ACTIVA" : "OFF"}</span>
         </button>` : ""}
@@ -1512,7 +1515,7 @@ const Game = (() => {
     if (state.paceSeconds > state.lastTurnSeconds) {
       state.lastTurnSeconds = state.paceSeconds;
     } else if (state.lastTurnSeconds - state.paceSeconds >= 3) {
-      floatReward(`⏱️ −${state.lastTurnSeconds - state.paceSeconds}s · la racha aprieta`, "clock");
+      floatReward(`−${state.lastTurnSeconds - state.paceSeconds}s · la racha aprieta`, "clock", "tiempo");
       state.lastTurnSeconds = state.paceSeconds;
     }
 
@@ -1738,6 +1741,7 @@ const Game = (() => {
     modal.innerHTML = `
       <div class="modal">
         <div class="modalCard round-card round-card--${tier.tone}">
+          <img class="modal-banner" src="./assets/ui/modal_pase_visita.png" alt="" aria-hidden="true">
           <div class="round-head">
             <div class="avatar">${Avatars.boss(tier.mood)}</div>
             <div class="round-head-text">
@@ -1759,16 +1763,16 @@ const Game = (() => {
             </div>
             <div class="stat-box">
               <div class="stat-value">${r.coins}</div>
-              <div class="stat-label">🪙 del bloque</div>
+              <div class="stat-label">${uiIcon("monedas", "ui-icon--sm")} del bloque</div>
             </div>
           </div>
 
           <div class="round-bonus ${bonus > 0 ? "" : "round-bonus--none"}">
             ${bonus > 0
-              ? `Bono del adscrito: <strong>+${bonus} 🪙</strong>`
+              ? `Bono del adscrito: <strong>+${bonus} ${uiIcon("monedas", "ui-icon--sm")}</strong>`
               : "Sin bono este bloque. El siguiente se gana en la sala."}
           </div>
-          ${healed ? `<div class="round-bonus round-bonus--heal">💖 <strong>Recuperas una vida.</strong></div>` : ""}
+          ${healed ? `<div class="round-bonus round-bonus--heal">${uiIcon("vidas", "ui-icon--sm")} <strong>Recuperas una vida.</strong></div>` : ""}
 
           ${flash ? `
           ${voiceHtml("urgencias", "speaking", "flashStart",
@@ -1852,8 +1856,8 @@ const Game = (() => {
             <div class="flash-text" aria-live="assertive">${escapeHtml(item.text)}</div>
             <div class="flash-verdict" role="status"></div>
             <div class="flash-actions">
-              <button class="flash-btn flash-btn--urgent" data-index="1" data-ok="${item.urgent ? 1 : 0}">🚨 Urgencia</button>
-              <button class="flash-btn flash-btn--wait" data-index="2" data-ok="${item.urgent ? 0 : 1}">🕒 Puede esperar</button>
+              <button class="flash-btn flash-btn--urgent" data-index="1" data-ok="${item.urgent ? 1 : 0}">${uiIcon("guardia", "ui-icon--sm")} Urgencia</button>
+              <button class="flash-btn flash-btn--wait" data-index="2" data-ok="${item.urgent ? 0 : 1}">${uiIcon("tiempo", "ui-icon--sm")} Puede esperar</button>
             </div>
           </div>
         </div>`;
@@ -1870,7 +1874,9 @@ const Game = (() => {
         Avatars.setMood($("#flashFace"), ok ? "ok" : "worried");
         const verdict = $(".flash-verdict");
         verdict.classList.add(ok ? "flash-verdict--ok" : "flash-verdict--bad");
-        verdict.textContent = ok ? `+${GAME_CONFIG.flashReward} 🪙` : `${btn ? "" : "⏰ "}${item.why}`;
+        verdict.innerHTML = ok
+          ? `+${GAME_CONFIG.flashReward} ${uiIcon("monedas", "ui-icon--sm")}`
+          : `${btn ? "" : `${uiIcon("tiempo", "ui-icon--sm")} `}${escapeHtml(item.why)}`;
         if (ok) Economy.add(GAME_CONFIG.flashReward, GAME_CONFIG.flashReward);
         if (state.soundEnabled) playSequence(ok ? [784, 1175] : [294, 220], 0.06, 0.1);
         later(results.length < items.length ? ask : finish, ok ? 650 : 2000);
@@ -1897,7 +1903,7 @@ const Game = (() => {
           <div class="modalCard flash-card">
             <div class="avatar avatar--center">${Avatars.resident(host.name, all ? "streak" : good ? "ok" : "exhausted")}</div>
             <div class="flash-score">${hits}/${items.length}</div>
-            ${coins ? `<div class="flash-score-coins">+${coins} 🪙</div>` : ""}
+            ${coins ? `<div class="flash-score-coins">+${coins} ${uiIcon("monedas", "ui-icon--sm")}</div>` : ""}
             <div class="flash-score-label">${quoteHtml(host, pickLine(good ? "flashGood" : "flashBad"))}</div>
             <button class="btn-action" id="btnRoundContinue" style="margin-top:16px;">Continuar la guardia</button>
           </div>
@@ -1972,7 +1978,7 @@ const Game = (() => {
     return `
       <div id="expandedFeedback" hidden>
         ${details.rationale && details.rationale !== details.reason ? `<div class="modalFeedback feedback-rationale">${escapeHtml(details.rationale)}</div>` : ""}
-        ${details.takeHome ? `<div class="feedback-take-home">💡 Para recordar: ${escapeHtml(details.takeHome)}</div>` : ""}
+        ${details.takeHome ? `<div class="feedback-take-home">${uiIcon("pista", "ui-icon--sm")} Para recordar: ${escapeHtml(details.takeHome)}</div>` : ""}
         ${whyNotList.length ? `
           <div class="feedback-why-not">
             <div class="modalSectionTitle feedback-why-not-title">¿Por qué otras opciones no?</div>
@@ -2018,7 +2024,9 @@ const Game = (() => {
         if (rw.signed) parts.push(`<span class="reward-chip reward-chip--sign">×2 firma</span>`);
       }
       if (rw.fine > 0) parts.push(`<span class="reward-chip reward-chip--fine">multa por firmar</span>`);
-      const total = rw.coins > 0 ? `+${rw.coins} 🪙` : `−${rw.fine} 🪙`;
+      const total = rw.coins > 0
+      ? `+${rw.coins} ${uiIcon("monedas", "ui-icon--sm")}`
+      : `−${rw.fine} ${uiIcon("monedas", "ui-icon--sm")}`;
       rewardStrip = `
         <div class="reward-strip">
           <div class="reward-total ${rw.coins > 0 ? "" : "reward-total--bad"}">${total}</div>
@@ -2071,7 +2079,7 @@ const Game = (() => {
 
   function consequenceHtml() {
     if (state.decompensated) {
-      return `<div class="feedback-consequence">🚨 <strong>El paciente se descompensó.</strong> La siguiente decisión es de rescate.</div>`;
+      return `<div class="feedback-consequence">${uiIcon("guardia", "ui-icon--sm")} <strong>El paciente se descompensó.</strong> La siguiente decisión es de rescate.</div>`;
     }
     if (state.justRescued) {
       return `<div class="feedback-consequence feedback-consequence--good">💚 <strong>Paciente estabilizado.</strong> Lo sacaste de la descompensación.</div>`;
@@ -2103,7 +2111,7 @@ const Game = (() => {
         <div class="feedback-header">
           ${feedbackFace("exhausted")}
           <div class="feedback-header-text">
-            <div class="feedback-status feedback-status--timeout">⏰ TIEMPO AGOTADO</div>
+            <div class="feedback-status feedback-status--timeout">${uiIcon("tiempo", "ui-icon--sm")} TIEMPO AGOTADO</div>
             ${timeoutLine ? `<div class="feedback-resident">${escapeHtml(res.title)} ${escapeHtml(res.name)}: “${escapeHtml(timeoutLine)}”</div>` : ""}
           </div>
         </div>
@@ -2177,7 +2185,7 @@ const Game = (() => {
         if (speed.fast) state.shift.fast++;
         if (signed) state.shift.signed++;
 
-        floatReward(`+${coins} 🪙`, signed ? "signed" : "good");
+        floatReward(`+${coins}`, signed ? "signed" : "good", "monedas");
 
         // El salto de multiplicador merece su propio momento; un acierto más
         // dentro del mismo escalón, no.
@@ -2220,7 +2228,7 @@ const Game = (() => {
         // Firmar es apostar: si la nota lleva tu nombre y estaba mal, se paga.
         if (signed) {
           fine = Economy.fine(GAME_CONFIG.signFine);
-          if (fine > 0) floatReward(`−${fine} 🪙`, "bad");
+          if (fine > 0) floatReward(`−${fine}`, "bad", "monedas");
         }
         state.round.answered++;
         state.shift.answered++;

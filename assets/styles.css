@@ -235,6 +235,53 @@ body.time-critical .urgency-fx {
   display: grid;
   margin: auto 0;
   gap: 14px;
+  background-image:
+    linear-gradient(180deg, rgba(10, 8, 28, 0.72) 0%, rgba(10, 8, 28, 0.58) 55%, rgba(10, 8, 28, 0.88) 100%),
+    url("./ui/menu_bg.png");
+  background-size: cover;
+  background-position: center bottom;
+  image-rendering: pixelated;
+}
+
+.ui-icon {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  object-fit: contain;
+  vertical-align: -0.2em;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  flex: none;
+}
+
+.ui-icon--sm {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+}
+
+.ui-icon--btn {
+  width: 22px;
+  height: 22px;
+}
+
+.ui-icon--mode {
+  width: 30px;
+  height: 30px;
+}
+
+.modal-banner {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 150px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(0, 243, 255, 0.28);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  image-rendering: pixelated;
+  display: block;
 }
 
 .hero-title {
@@ -625,6 +672,9 @@ body.time-critical .urgency-fx {
 }
 
 .hud-lives-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
   font-size: 13px;
   letter-spacing: -1px;
 }

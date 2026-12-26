@@ -135,21 +135,21 @@ Todas pasan por `SafeStore` (o por `try/catch` en `economy.js`): sin almacenamie
 <!-- AUTO:START -->
 > Bloque generado por `npm run map`. No lo edites a mano: se sobrescribe.
 
-**Huella del runtime:** `b8cc82d6b7c4` · **CACHE_VERSION:** `psycase-v1.16.2`
+**Huella del runtime:** `2c1e21b05c72` · **CACHE_VERSION:** `psycase-v1.17.0`
 
 ### Archivos del runtime
 
 | Archivo | Líneas | KB |
 |---|---|---|
 | `index.html` | 75 | 3.5 |
-| `sw.js` | 145 | 4.8 |
+| `sw.js` | 156 | 5.1 |
 | `manifest.webmanifest` | 41 | 0.9 |
-| `assets/styles.css` | 2705 | 67.0 |
+| `assets/styles.css` | 2755 | 68.0 |
 | `js/boot.js` | 115 | 4.2 |
 | `js/caseLoader.js` | 175 | 5.5 |
 | `js/content.js` | 447 | 13.6 |
 | `js/economy.js` | 169 | 6.4 |
-| `js/game.js` | 2359 | 97.5 |
+| `js/game.js` | 2367 | 98.8 |
 | `js/generator.js` | 756 | 58.9 |
 
 ### Índice de símbolos
@@ -268,47 +268,47 @@ Nivel superior y funciones internas de cada módulo, con su línea. Úsalo para 
 - `js/game.js:583` ↳ `showComboBanner()`
 - `js/game.js:596` ↳ `showAchievementToasts()`
 - `js/game.js:618` ↳ `pushAchievements()`
-- `js/game.js:622` ↳ `renderMenu()`
-- `js/game.js:816` ↳ `renderGameOver()`
-- `js/game.js:936` ↳ `showReviewSuccess()`
-- `js/game.js:960` ↳ `ensureCasesLoaded()`
-- `js/game.js:973` ↳ `startTurn()`
-- `js/game.js:1024` ↳ `renderHUD()`
-- `js/game.js:1230` ↳ `useHint()`
-- `js/game.js:1252` ↳ `lifeCost()`
-- `js/game.js:1256` ↳ `buyLife()`
-- `js/game.js:1264` ↳ `buyTime()`
-- `js/game.js:1276` ↳ `pickTask()`
-- `js/game.js:1294` ↳ `getPatientEcgClass()`
-- `js/game.js:1317` ↳ `renderCase()`
-- `js/game.js:1456` ↳ `toggleSign()`
-- `js/game.js:1473` ↳ `beginTask()`
-- `js/game.js:1495` ↳ `prepareTimer()`
-- `js/game.js:1505` ↳ `startTimer()`
-- `js/game.js:1564` ↳ `resolveTimeout()`
-- `js/game.js:1600` ↳ `hasMoreTasks()`
-- `js/game.js:1606` ↳ `recordMistake()`
-- `js/game.js:1616` ↳ `nextCase()`
-- `js/game.js:1687` ↳ `advanceNext()`
-- `js/game.js:1713` ↳ `showRoundReview()`
-- `js/game.js:1794` ↳ `bindContinue()`
-- `js/game.js:1807` ↳ `shuffled()`
-- `js/game.js:1818` ↳ `pickFlashItems()`
-- `js/game.js:1834` ↳ `startLightning()`
-- `js/game.js:1913` ↳ `bindFeedbackControls()`
-- `js/game.js:1964` ↳ `feedbackFace()`
-- `js/game.js:1971` ↳ `renderExpandedFeedback()`
-- `js/game.js:1989` ↳ `showSmartFeedback()`
-- `js/game.js:2072` ↳ `consequenceHtml()`
-- `js/game.js:2084` ↳ `nextLabel()`
-- `js/game.js:2091` ↳ `showTimeoutFeedback()`
-- `js/game.js:2128` ↳ `handleDeath()`
-- `js/game.js:2135` ↳ `checkAnswer()`
-- `js/game.js:2258` ↳ `onVisibilityChange()`
-- `js/game.js:2267` ↳ `init()`
-- `js/game.js:2315` ↳ `playSequence()`
-- `js/game.js:2321` ↳ `ensureAudio()`
-- `js/game.js:2335` ↳ `playTone()`
+- `js/game.js:625` ↳ `renderMenu()`
+- `js/game.js:819` ↳ `renderGameOver()`
+- `js/game.js:939` ↳ `showReviewSuccess()`
+- `js/game.js:963` ↳ `ensureCasesLoaded()`
+- `js/game.js:976` ↳ `startTurn()`
+- `js/game.js:1027` ↳ `renderHUD()`
+- `js/game.js:1233` ↳ `useHint()`
+- `js/game.js:1255` ↳ `lifeCost()`
+- `js/game.js:1259` ↳ `buyLife()`
+- `js/game.js:1267` ↳ `buyTime()`
+- `js/game.js:1279` ↳ `pickTask()`
+- `js/game.js:1297` ↳ `getPatientEcgClass()`
+- `js/game.js:1320` ↳ `renderCase()`
+- `js/game.js:1459` ↳ `toggleSign()`
+- `js/game.js:1476` ↳ `beginTask()`
+- `js/game.js:1498` ↳ `prepareTimer()`
+- `js/game.js:1508` ↳ `startTimer()`
+- `js/game.js:1567` ↳ `resolveTimeout()`
+- `js/game.js:1603` ↳ `hasMoreTasks()`
+- `js/game.js:1609` ↳ `recordMistake()`
+- `js/game.js:1619` ↳ `nextCase()`
+- `js/game.js:1690` ↳ `advanceNext()`
+- `js/game.js:1716` ↳ `showRoundReview()`
+- `js/game.js:1798` ↳ `bindContinue()`
+- `js/game.js:1811` ↳ `shuffled()`
+- `js/game.js:1822` ↳ `pickFlashItems()`
+- `js/game.js:1838` ↳ `startLightning()`
+- `js/game.js:1919` ↳ `bindFeedbackControls()`
+- `js/game.js:1970` ↳ `feedbackFace()`
+- `js/game.js:1977` ↳ `renderExpandedFeedback()`
+- `js/game.js:1995` ↳ `showSmartFeedback()`
+- `js/game.js:2080` ↳ `consequenceHtml()`
+- `js/game.js:2092` ↳ `nextLabel()`
+- `js/game.js:2099` ↳ `showTimeoutFeedback()`
+- `js/game.js:2136` ↳ `handleDeath()`
+- `js/game.js:2143` ↳ `checkAnswer()`
+- `js/game.js:2266` ↳ `onVisibilityChange()`
+- `js/game.js:2275` ↳ `init()`
+- `js/game.js:2323` ↳ `playSequence()`
+- `js/game.js:2329` ↳ `ensureAudio()`
+- `js/game.js:2343` ↳ `playTone()`
 
 </details>
 
@@ -328,7 +328,7 @@ Nivel superior y funciones internas de cada módulo, con su línea. Úsalo para 
 
 ### Caché offline (APP_SHELL de `sw.js`)
 
-`./` · `./index.html` · `./manifest.webmanifest` · `./assets/styles.css` · `./js/boot.js` · `./js/content.js` · `./js/economy.js` · `./js/caseLoader.js` · `./js/generator.js` · `./js/game.js` · `./assets/icons/icon-192.png` · `./assets/icons/icon-512.png` · `./data/manifest_v1.json` · `./data/packs/cases_real_v1.json` · `./assets/sprites/aguilar_atlas.png` · `./assets/sprites/castaneda_atlas.png` · `./assets/sprites/celada_atlas.png` · `./assets/sprites/ferrer_atlas.png` · `./assets/sprites/herrera_atlas.png` · `./assets/sprites/mendoza_atlas.png` · `./assets/sprites/rios_atlas.png` · `./assets/sprites/solis_atlas.png` · `./assets/sprites/valdez_atlas.png` · `./assets/sprites/pac1_atlas.png` · `./assets/sprites/pac2_atlas.png` · `./assets/sprites/pac3_atlas.png` · `./assets/sprites/pac4_atlas.png` · `./assets/sprites/pac5_atlas.png`
+`./` · `./index.html` · `./manifest.webmanifest` · `./assets/styles.css` · `./js/boot.js` · `./js/content.js` · `./js/economy.js` · `./js/caseLoader.js` · `./js/generator.js` · `./js/game.js` · `./assets/icons/icon-192.png` · `./assets/icons/icon-512.png` · `./data/manifest_v1.json` · `./data/packs/cases_real_v1.json` · `./assets/sprites/aguilar_atlas.png` · `./assets/sprites/castaneda_atlas.png` · `./assets/sprites/celada_atlas.png` · `./assets/sprites/ferrer_atlas.png` · `./assets/sprites/herrera_atlas.png` · `./assets/sprites/mendoza_atlas.png` · `./assets/sprites/rios_atlas.png` · `./assets/sprites/solis_atlas.png` · `./assets/sprites/valdez_atlas.png` · `./assets/sprites/pac1_atlas.png` · `./assets/sprites/pac2_atlas.png` · `./assets/sprites/pac3_atlas.png` · `./assets/sprites/pac4_atlas.png` · `./assets/sprites/pac5_atlas.png` · `./assets/ui/menu_bg.png` · `./assets/ui/modal_pase_visita.png` · `./assets/ui/icon_guardia.png` · `./assets/ui/icon_estudio.png` · `./assets/ui/icon_monedas.png` · `./assets/ui/icon_vidas.png` · `./assets/ui/icon_pista.png` · `./assets/ui/icon_tiempo.png` · `./assets/ui/icon_logros.png` · `./assets/ui/icon_repaso.png`
 
 ### Claves de almacenamiento local
 
