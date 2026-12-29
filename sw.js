@@ -5,7 +5,7 @@
    - Limpieza de caches: borra TODO lo que no sea el cache actual
    ============================================================================ */
 
-   const CACHE_VERSION = "psycase-v1.17.0";
+   const CACHE_VERSION = "psycase-v1.17.1";
    const CACHE_NAME = `psycase-${CACHE_VERSION}`;
    
    const APP_SHELL = [
@@ -47,6 +47,9 @@
 
      "./assets/ui/menu_bg.png",
      "./assets/ui/modal_pase_visita.png",
+     "./assets/ui/modal_ronda_relampago.png",
+     "./assets/ui/modal_fin_guardia.png",
+     "./assets/ui/modal_repaso.png",
      "./assets/ui/icon_guardia.png",
      "./assets/ui/icon_estudio.png",
      "./assets/ui/icon_monedas.png",

@@ -864,6 +864,7 @@ const Game = (() => {
     modal.innerHTML = `
       <div class="modal">
         <div class="modalCard game-over-card">
+          <img class="modal-banner" src="./assets/ui/modal_fin_guardia.png" alt="" aria-hidden="true">
           <div class="avatar avatar--center">${Avatars.boss(accuracy >= 80 ? "ok" : accuracy >= 50 ? "exhausted" : "worried")}</div>
           <h2 class="hero-title" style="color:#ff0055; margin:0;">GUARDIA TERMINADA</h2>
           <div style="color:var(--ink-2);">${sh.cases > 0
@@ -941,6 +942,7 @@ const Game = (() => {
     modal.innerHTML = `
       <div class="modal">
         <div class="modalCard game-over-card" style="border-color:#39ff14; box-shadow: 0 0 50px rgba(57, 255, 20, 0.25);">
+          <img class="modal-banner" src="./assets/ui/modal_repaso.png" alt="" aria-hidden="true">
           <div class="avatar avatar--center">${Avatars.resident(byRole("interconsulta").name, "streak")}</div>
           <h2 class="hero-title" style="color:#39ff14; margin:0;">REPASO AL DÍA</h2>
           <div style="color:var(--ink-2);">No te queda ningún caso por repasar hoy.</div>
@@ -1848,6 +1850,7 @@ const Game = (() => {
       modal.innerHTML = `
         <div class="modal">
           <div class="modalCard flash-card">
+            <img class="modal-banner" src="./assets/ui/modal_ronda_relampago.png" alt="" aria-hidden="true">
             <div class="avatar avatar--center" id="flashFace">${Avatars.resident(host.name, "speaking")}</div>
             <div class="flash-dots" role="img" aria-label="Frase ${i + 1} de ${items.length}">
               ${items.map((_, k) => `<span class="flash-dot ${k === i ? "flash-dot--now" : k < i ? (results[k] ? "flash-dot--ok" : "flash-dot--bad") : ""}"></span>`).join("")}
@@ -1901,6 +1904,7 @@ const Game = (() => {
       modal.innerHTML = `
         <div class="modal">
           <div class="modalCard flash-card">
+            <img class="modal-banner" src="./assets/ui/modal_ronda_relampago.png" alt="" aria-hidden="true">
             <div class="avatar avatar--center">${Avatars.resident(host.name, all ? "streak" : good ? "ok" : "exhausted")}</div>
             <div class="flash-score">${hits}/${items.length}</div>
             ${coins ? `<div class="flash-score-coins">+${coins} ${uiIcon("monedas", "ui-icon--sm")}</div>` : ""}
