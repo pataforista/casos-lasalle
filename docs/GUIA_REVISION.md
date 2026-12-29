@@ -15,7 +15,7 @@ vez para saber cuándo esa lectura caducó.
 | Parte manual de `docs/MAPA_APP.md` (arquitectura, flujos, reglas) | A mano, cuando cambie la arquitectura | Nada falla: por eso existe la huella de abajo |
 | Esta guía (checklist, trampas, deuda, registro) | A mano, al cerrar cada revisión | `npm run map` avisa ⚠️ cuando la huella del runtime ya no coincide con la anotada aquí |
 
-**Huella revisada:** `2c1e21b05c72`
+**Huella revisada:** `7d46b603a445`
 
 > La huella es un hash de los archivos del runtime (`index.html`, `sw.js`,
 > `manifest.webmanifest`, `assets/styles.css`, `js/*.js`). Sale en la cabecera
@@ -93,7 +93,6 @@ vez para saber cuándo esa lectura caducó.
 | 5 | `js/game.js` supera las 2 000 líneas | Revisar y probar cuesta cada vez más; candidatos a módulo: repaso espaciado, feedback, HUD | Medio |
 | 7 | `assets/sprites/*_out.png` (entrada de `normalize_sprites.py`) se publican sin que el runtime los use | Peso de despliegue, no de carga (no están en la caché) | Bajo |
 | 8 | `case_type: "documento_educativo"` soportado pero sin contenido | Código sin uso real | Decidir |
-| 10 | Faltan 3 ilustraciones pixel art de modal (`modal_ronda_relampago.png`, `modal_fin_guardia.png`, `modal_repaso.png`); el fondo del menú, los 8 iconos UI y `modal_pase_visita.png` ya están integrados y cacheados en `sw.js`. Seguimiento en `beads`: `casos-lasalle-h6m` | Completa la estética pixel coherente en todos los modales | Arte, bajo (cuota de generación pendiente) |
 
 ## 5. Registro de revisiones
 
@@ -111,4 +110,4 @@ vez para saber cuándo esa lectura caducó.
 | 2026-12-25 | `08cba812cdd8` | Explicaciones de la segunda pregunta | Las 17 ya tienen `rationale` propio (16 lo tenían; la nota de deuda estaba vencida). 8 abren ahora con el porqué en una frase |
 | 2026-12-25 | `1be7c3f11153` | Preguntas de teoría y economía | Leídas las 70: 18 de definición pasan a miniescenas con el apunte cerrado. Vidas a 100, 200, 400 por guardia; rangos a 500, 2 000, 5 000 y 12 000 sin bajar a nadie (`rankFloor`). La correcta no repite posición más de dos veces seguidas |
 | 2026-12-25 | `b8cc82d6b7c4` | Precisión en tres explicaciones | SUI_001 (preparativos), DELIR_001 (atención) y SLEEP_001 (recuerdo del sueño) |
-| 2026-12-25 | `06dac757946f` | Nuevo sprite 5×2 de la Dra. Solis, arte UI (fondo menú, 8 iconos, banner pase de visita) e instalación de `beads` | Resuelve #9 y el grueso de #10; `CACHE_VERSION` → `psycase-v1.17.0`. Quedan 3 banners de modal en `casos-lasalle-h6m` |
+| 2026-12-25 | `7d46b603a445` | Nuevo sprite 5×2 de la Dra. Solis, arte UI completo (fondo menú, 8 iconos, 4 banners de modal) e instalación de `beads` | Resuelve #9 y #10 por completo (`casos-lasalle-h6m` cerrado); `CACHE_VERSION` → `psycase-v1.17.1` |
